@@ -2413,9 +2413,15 @@
       }
       saveCart(cart);
       openCart();
+      if (typeof window.sdTrack === 'function') {
+        window.sdTrack('add_to_cart', { pack: selectedPackId, price: selectedPackPrice });
+      }
     }
 
     async function startStripeSession(payload, btn, errEl) {
+      if (typeof window.sdTrack === 'function') {
+        window.sdTrack('begin_checkout', payload);
+      }
       const prev = btn.textContent;
       btn.disabled = true;
       btn.textContent = 'Redirecting to Checkout...';
@@ -2678,5 +2684,7 @@
       <span>About</span>
     </a>
   </nav>
+  <script defer src="analytics.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -125,7 +125,12 @@
       const el = document.getElementById('orderRef');
       el.style.display = 'inline-block';
       el.textContent = 'Order Reference: ' + sid;
+      if (typeof window.sdTrack === 'function') {
+        window.sdTrack('purchase', { sessionId: sid });
+      }
     }
   </script>
+  <script defer src="analytics.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
