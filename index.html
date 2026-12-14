@@ -2029,6 +2029,8 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
+      white-space: nowrap;
+      max-width: 100%;
     }
     .shop-hero-heading {
       font-family: var(--font-serif);
@@ -2154,6 +2156,11 @@
       .feature-circles-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; }
     }
     @media (max-width: 560px) {
+      .shop-hero-pill {
+        font-size: clamp(0.52rem, 2.45vw, 0.68rem);
+        letter-spacing: 0.04em;
+        padding: 0.42rem 0.75rem;
+      }
       .feature-circles-grid { grid-template-columns: repeat(2, 1fr); }
       .feature-circle-ring { width: 66px; height: 66px; }
       .feature-circle-ring svg { width: 26px; height: 26px; }
