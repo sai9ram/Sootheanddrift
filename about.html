@@ -1288,6 +1288,70 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* Brand Story Editorial Enhancements (PDF Pages 10-12) */
+    .pillars-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+    .pillar-card {
+      background: var(--color-bg-card);
+      border: 1px solid rgba(229, 192, 123, 0.22);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: var(--transition-smooth);
+    }
+    .pillar-card:hover {
+      border-color: rgba(229, 192, 123, 0.5);
+      transform: translateY(-4px);
+    }
+    .pillar-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: var(--color-gold-light);
+    }
+    .pillar-card p {
+      font-size: 0.92rem;
+      color: var(--color-text-main);
+      line-height: 1.68;
+    }
+    .brand-signature-box {
+      margin-top: 2rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid rgba(229, 192, 123, 0.25);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .brand-signature-box .sig-name {
+      font-size: 0.9rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 700;
+    }
+    .brand-signature-box .sig-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.45rem;
+      color: var(--color-text-bright);
+    }
+    .brand-signature-box .sig-motto {
+      font-size: 0.95rem;
+      color: var(--color-gold-light);
+      font-weight: 600;
+    }
+    @media (max-width: 1024px) {
+      .pillars-4grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .pillars-4grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -1323,171 +1387,148 @@
   </header>
 
   <main>
-    <!-- About Intro Section -->
+    <!-- 1. ABOUT SOOTHE & DRIFT — THE ART OF TAKING A PAUSE (PDF Pages 10-11) -->
     <section class="about-section">
       <div class="container">
         <div class="about-title-block">
-          <div class="tagline">Our Philosophy</div>
-          <h1>Redefining <span class="highlight">Nocturnal Rest</span></h1>
+          <div class="tagline">About Soothe &amp; Drift</div>
+          <h1>The Art of <span class="highlight">Taking a Pause.</span></h1>
         </div>
 
-        <!-- Bento Grid Block -->
         <div class="story-grid">
           <div class="story-card-text reveal-fade-left">
-            <h2>The Art of Taking a Pause</h2>
-            <p>At SOOTHE &amp; DRIFT, we believe that taking a pause isn't a luxury&mdash;it's a little reminder to make space for yourself. Whether it's the end of a long day, a quiet evening, or a moment between life's busy schedules, we craft simple rituals that make every pause count.</p>
-            <p>Our Self-Heating Steam Eye Mask activates gently on contact with air&mdash;no microwave, no cords, no fuss&mdash;delivering up to 60 minutes of soothing moist warmth (104&ndash;113&deg;F) to relieve dry, tired eyes and guide your body back to calm.</p>
+            <h2>One Little Pause at a Time</h2>
+            <p>The world moves fast. Days get busy. Screens keep us connected, schedules keep us occupied, and somewhere between everything we do, we forget to make time for ourselves.</p>
+            <p>At SOOTHE &amp; DRIFT, we believe that taking a moment to pause isn&rsquo;t a luxury. It&rsquo;s something we all deserve.</p>
+            <p>We created SOOTHE &amp; DRIFT around a simple idea: make everyday moments of relaxation feel a little more special.</p>
+            <p>Through thoughtfully designed self-care essentials, comforting warmth and a world of calming original music, we invite you to slow down, unwind and reconnect with yourself &mdash; one little pause at a time.</p>
           </div>
           <div class="story-card-hud reveal-fade-right" style="position: relative; overflow: hidden; padding: 0; height: auto; min-height: 0; display: block; border-radius: 24px;">
-            <img width="1600" height="656" loading="lazy" decoding="async" src="storyboard/Artboard-6.jpg" alt="Wherever Life Moves You, Let Yourself Drift &mdash; Soothe & Drift" style="width: 100%; height: auto; display: block; object-fit: contain;">
+            <img width="1600" height="656" loading="lazy" decoding="async" src="storyboard/Artboard-1.jpg" alt="Soothe & Drift — The Art of Taking a Pause" style="width: 100%; height: auto; display: block; object-fit: contain;">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Timeline Milestones Section -->
-    <section class="timeline-section">
-      <div class="container">
-        <div class="timeline-header reveal-fade-up">
-          <div class="tagline">Milestones</div>
-          <h2 style="font-size: clamp(2rem, 5vw, 3rem); text-align: center;">Evolution of Somnify</h2>
-        </div>
-
-        <div class="timeline-container">
-          <!-- Item 1: Left -->
-          <div class="timeline-item left reveal-fade-left">
-            <div class="timeline-node"></div>
-            <span class="timeline-year">2024</span>
-            <div class="timeline-content-card">
-              <h3 class="timeline-card-title">The First Prototype</h3>
-              <p class="timeline-card-desc">Began research into organic thermal circulation loops embedded in lightweight contour sleep masks.</p>
-            </div>
-          </div>
-
-          <!-- Item 2: Right -->
-          <div class="timeline-item right reveal-fade-right">
-            <div class="timeline-node"></div>
-            <span class="timeline-year">2025</span>
-            <div class="timeline-content-card">
-              <h3 class="timeline-card-title">Laboratory Validation</h3>
-              <p class="timeline-card-desc">Conducted acoustic testing with integrated bone-conduction speakers to test delta wave audio induction.</p>
-            </div>
-          </div>
-
-          <!-- Item 3: Left -->
-          <div class="timeline-item left reveal-fade-left">
-            <div class="timeline-node"></div>
-            <span class="timeline-year">2026</span>
-            <div class="timeline-content-card">
-              <h3 class="timeline-card-title">Soothe & Drift Launch</h3>
-              <p class="timeline-card-desc">Officially released the Somnify smart mask suite to sleepers seeking modern acoustic-thermal rest solutions.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    </section>
-
-    <!-- Detail Section 1: The Science of Sync -->
-    <section class="details-section">
+    <!-- 2. A LITTLE MORE CALM. A LITTLE MORE YOU. (PDF Page 11) -->
+    <section class="details-section" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04);">
       <div class="container">
         <div class="details-featured-grid">
           <div class="reveal-fade-left">
-            <div class="tagline">Neurological Alignment</div>
-            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; line-height: 1.2;">The Science <span class="highlight">of Sync</span></h2>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.5rem;">Soothe & Drift integrates three pillars of biological synchrony to assist the brain&rsquo;s transition into rest states. By employing absolute blackout chambers, we shut down external light stimulation to support natural melatonin synthesis.</p>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.7;">Simultaneously, bone-conduction audio transducers emit low-frequency binaural delta beats. These waves match the baseline rhythms of deep sleep stages, facilitating structural synchronization that helps quiet hyperactive neuronal noise.</p>
+            <div class="tagline">Effortless Comfort</div>
+            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; line-height: 1.2;">A Little More Calm. <span class="highlight">A Little More You.</span></h2>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">We believe wellness doesn&rsquo;t have to be complicated. Sometimes, it begins with something as simple as closing your eyes, letting go of the day&rsquo;s distractions and giving yourself a few moments of stillness.</p>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">Whether it&rsquo;s after a long day, between busy moments, after hours in front of a screen or as part of your bedtime routine, SOOTHE &amp; DRIFT is here to make those moments feel more intentional.</p>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">Our self-heating steam eye masks are designed to bring gentle warmth and effortless comfort into your everyday routine.</p>
+            <p style="color: var(--color-gold-light); font-size: 1.08rem; font-weight: 600;">No complicated setup. No extra effort. Just open, wear and drift.</p>
           </div>
           <div class="details-featured-visual reveal-fade-right">
-            <img width="1080" height="1080" loading="lazy" decoding="async" src="listing-images/7.jpg" alt="Soothing Steam in Minutes" style="width: 100%; height: auto; display: block; object-fit: contain;">
+            <img width="1080" height="1080" loading="lazy" decoding="async" src="listing-images/7.jpg" alt="Gentle Warmth and Effortless Comfort" style="width: 100%; height: auto; display: block; object-fit: contain;">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Detail Section 2: Handcrafted Luxury -->
-    <section class="details-section" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.02); border-bottom: 1px solid rgba(255,255,255,0.02);">
-      <div class="container">
-        <div style="text-align: center; max-width: 600px; margin: 0 auto 3.5rem;">
-          <div class="tagline">Premium Ergonomics</div>
-          <h2 style="font-size: clamp(2rem, 5vw, 2.8rem);">Handcrafted <span class="highlight">Luxury</span></h2>
-          <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-top: 0.5rem;">Every component is selected to provide zero-pressure protection to your facial nerves.</p>
-        </div>
-
-        <div class="details-grid-bento">
-          <!-- Bento item 1 -->
-          <div class="details-card-glass reveal-fade-up" style="display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div class="details-card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <h3 class="details-card-title">Mulberry Silk</h3>
-              <p class="details-card-desc">Breathable, hypoallergenic 22-momme organic silk that regulates temperature naturally while remaining ultra-gentle on the skin.</p>
-            </div>
-            <div style="width: 100%; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; margin-top: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
-              <img width="1080" height="1080" loading="lazy" decoding="async" src="listing-images/8.jpg" alt="Natural Soothing Ingredients & Breathable Base Layer" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-          </div>
-
-          <!-- Bento item 2 -->
-          <div class="details-card-glass reveal-fade-up" style="animation-delay: 0.15s; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div class="details-card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              </div>
-              <h3 class="details-card-title">Single Clean Use</h3>
-              <p class="details-card-desc">Individually sealed, hygienic sachets activate on contact with air&mdash;no microwave, no cords, and no maintenance.</p>
-            </div>
-            <div style="width: 100%; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; margin-top: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
-              <img width="1080" height="1080" loading="lazy" decoding="async" src="listing-images/4.jpg" alt="Single Clean Use & Portable Travel Ready" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-          </div>
-
-          <!-- Bento item 3 -->
-          <div class="details-card-glass reveal-fade-up" style="animation-delay: 0.3s; display: flex; flex-direction: column; justify-content: space-between;">
-            <div>
-              <div class="details-card-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-              </div>
-              <h3 class="details-card-title">Anywhere, Anytime</h3>
-              <p class="details-card-desc">Crafted for flights, desk breaks, spa evenings, meditation, and bedtime across every part of your day.</p>
-            </div>
-            <div style="width: 100%; aspect-ratio: 1/1; border-radius: 12px; overflow: hidden; margin-top: 1.5rem; border: 1px solid rgba(255,255,255,0.05);">
-              <img width="1080" height="1080" loading="lazy" decoding="async" src="listing-images/2.jpg" alt="Wherever Life Moves You, Let Yourself Drift" style="width: 100%; height: 100%; object-fit: cover;">
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Detail Section 3: Consciously Crafted -->
+    <!-- 3. MORE THAN A MOMENT OF WARMTH. (PDF Page 11) -->
     <section class="details-section">
       <div class="container">
         <div class="details-featured-grid" style="direction: rtl;">
           <div class="reveal-fade-right" style="direction: ltr;">
-            <div class="tagline">Sustainability</div>
-            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; line-height: 1.2;">Consciously <span class="highlight">Crafted</span></h2>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.7; margin-bottom: 1.5rem;">Rest is a natural cycle, and we believe protecting it shouldn't come at the environment's expense. Soothe & Drift relies on certified organic fabrications, choosing OEKO-TEX materials that exclude harmful synthetic chemicals.</p>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.7;">From using 100% recyclable, zero-plastic packaging to partnering with carbon-offset logistics, our design footprints are minimized, so you can sleep peacefully knowing your mask protects both you and the earth.</p>
+            <div class="tagline">Original Soundscapes</div>
+            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; line-height: 1.2;">More Than a <span class="highlight">Moment of Warmth.</span></h2>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">Relaxation is more than what you feel. It&rsquo;s also what you hear, what surrounds you and how you make space for yourself.</p>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">That&rsquo;s why we&rsquo;ve created something special beyond our products: an original musical experience made exclusively for SOOTHE &amp; DRIFT.</p>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">From calming melodies to peaceful soundscapes, our music is created to complement your moments of rest, relaxation and reflection.</p>
+            <p style="color: var(--color-gold-light); font-size: 1.05rem; font-style: italic; margin-bottom: 1.75rem;">Because sometimes, the perfect pause deserves its own soundtrack.</p>
+            <a href="music.html" class="btn btn-outline">Explore Our Soundscapes &rarr;</a>
           </div>
           <div class="details-featured-visual reveal-fade-left" style="direction: ltr;">
-            <img width="1080" height="1080" loading="lazy" decoding="async" src="listing-images/9.jpg" alt="The Perfect Gift &mdash; Soothe & Drift" style="width: 100%; height: auto; display: block; object-fit: contain;">
+            <img width="1600" height="656" loading="lazy" decoding="async" src="storyboard/Artboard-6.jpg" alt="Original Musical Experience — Soothe & Drift" style="width: 100%; height: auto; display: block; object-fit: contain;">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Glowing Moon Final CTA (COMMON WITH INDEX) -->
+    <!-- 4. THOUGHTFULLY MADE FOR EVERYDAY MOMENTS. (PDF Pages 11-12) -->
+    <section class="details-section" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04);">
+      <div class="container">
+        <div style="text-align: center; max-width: 680px; margin: 0 auto 3.5rem;">
+          <div class="tagline">Our Pillars</div>
+          <h2 style="font-size: clamp(2rem, 5vw, 2.8rem);">Thoughtfully Made for <span class="highlight">Everyday Moments.</span></h2>
+          <p style="color: var(--color-text-muted); font-size: 1rem; margin-top: 0.75rem;">At SOOTHE &amp; DRIFT, we are inspired by the little things that make a difference.</p>
+        </div>
+
+        <div class="pillars-4grid">
+          <div class="pillar-card reveal-fade-up">
+            <div class="details-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
+            <h3>Simplicity</h3>
+            <p>Easy-to-enjoy self-care that fits naturally into everyday life.</p>
+          </div>
+
+          <div class="pillar-card reveal-fade-up" style="animation-delay: 0.1s;">
+            <div class="details-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3>Comfort</h3>
+            <p>Thoughtfully designed experiences centred around warmth and relaxation.</p>
+          </div>
+
+          <div class="pillar-card reveal-fade-up" style="animation-delay: 0.2s;">
+            <div class="details-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h3>Mindful Moments</h3>
+            <p>Encouraging you to slow down and make time for yourself.</p>
+          </div>
+
+          <div class="pillar-card reveal-fade-up" style="animation-delay: 0.3s;">
+            <div class="details-card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <h3>Everyday Luxury</h3>
+            <p>Bringing a little more intention and indulgence into your daily routine.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. WHEREVER LIFE MOVES YOU, LET YOURSELF DRIFT. (PDF Page 12) -->
+    <section class="details-section">
+      <div class="container">
+        <div class="details-featured-grid">
+          <div class="reveal-fade-left">
+            <div class="tagline">Our Invitation</div>
+            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; line-height: 1.2;">Wherever Life Moves You, <span class="highlight">Let Yourself Drift.</span></h2>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">You don&rsquo;t need a special occasion to take a pause. You don&rsquo;t need to wait until the day is over. And you don&rsquo;t need to earn a moment of rest.</p>
+            <p style="color: var(--color-gold-light); font-size: 1.08rem; font-weight: 600; margin-bottom: 1.25rem;">Make it part of your everyday.</p>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">A quiet morning. A little break after screen time. A peaceful evening. A moment before sleep.</p>
+            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75;">Wherever you are and whatever the day brings, let SOOTHE &amp; DRIFT remind you to take a breath, close your eyes and drift into your own moment of calm.</p>
+
+            <div class="brand-signature-box">
+              <span class="sig-name">SOOTHE &amp; DRIFT</span>
+              <span class="sig-line">The Art of Taking a Pause.</span>
+              <span class="sig-motto">Better Rest. Brighter People.</span>
+            </div>
+          </div>
+          <div class="details-featured-visual reveal-fade-right">
+            <img width="1080" height="1080" loading="lazy" decoding="async" src="listing-images/2.jpg" alt="Wherever Life Moves You, Let Yourself Drift — Anywhere, Anytime" style="width: 100%; height: auto; display: block; object-fit: contain;">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glowing Moon Final CTA -->
     <section class="final-cta-section">
       <div class="container final-cta-container">
         <div class="moon-large-glow reveal-fade-up">
           <div class="moon-large"></div>
           <div class="cta-moon-orbit"></div>
           <div class="cta-inner-text">
-            <h2>Relax.<br>Recharge.<br><span class="highlight">Drift away.</span></h2>
-            <p>Join thousands of sleepers waking up refreshed every morning.</p>
-            <a href="index.html" class="btn btn-primary" style="padding: 1.25rem 3.5rem;">Shop Now</a>
+            <h2>Better Rest.<br><span class="highlight">Brighter People.</span></h2>
+            <p>Experience soothing, air-activated moist steam warmth anywhere, anytime.</p>
+            <a href="index.html#shop" class="btn btn-primary" style="padding: 1.25rem 3.5rem;">Shop Steam Eye Mask</a>
           </div>
         </div>
       </div>

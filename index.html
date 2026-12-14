@@ -2165,6 +2165,662 @@
       .feature-circle-ring { width: 66px; height: 66px; }
       .feature-circle-ring svg { width: 26px; height: 26px; }
     }
+
+    /* ============================================================
+       CLIENT CONTENT DIRECTION — LUXURY DTC STOREFRONT SECTIONS
+       ============================================================ */
+    .sd-section {
+      padding: 84px 0;
+      position: relative;
+    }
+    .sd-section-alt {
+      background: rgba(5, 11, 22, 0.52);
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .sd-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 3rem;
+    }
+    .sd-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-weight: 400;
+      color: var(--color-text-bright);
+      line-height: 1.12;
+      margin-bottom: 0.85rem;
+    }
+    .sd-head p {
+      color: var(--color-text-main);
+      font-size: 1rem;
+      line-height: 1.72;
+    }
+    .sd-cta-wrap {
+      text-align: center;
+      margin-top: 2.5rem;
+    }
+    .sd-cta-sub {
+      margin-top: 0.65rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 600;
+    }
+
+    /* 1. Lifestyle 5-Card Showcase */
+    .lifestyle-5grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.1rem;
+      margin-bottom: 1.75rem;
+    }
+    .lifestyle-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .lifestyle-img-wrap {
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.24);
+      background: #050b16;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+    .lifestyle-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .lifestyle-card:hover .lifestyle-img-wrap img {
+      transform: scale(1.05);
+    }
+    .lifestyle-label-pill {
+      text-align: center;
+      padding: 0.58rem 0.65rem;
+      border-radius: 10px;
+      background: rgba(11, 22, 42, 0.78);
+      border: 1px solid rgba(229, 192, 123, 0.22);
+      color: var(--color-gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .occasion-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.65rem 1.25rem;
+      padding: 0.95rem 1.5rem;
+      border-radius: 14px;
+      background: rgba(2, 5, 11, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: var(--color-text-main);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+    .occasion-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .occasion-strip span::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      display: inline-block;
+    }
+
+    /* 2. Science 3-Circle Row & 4-Card Targeted Warmth */
+    .science-3grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 760px;
+      margin: 2.5rem auto 4.25rem;
+      text-align: center;
+    }
+    .science-circle-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .science-circle-ring {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      border: 1.5px solid var(--color-gold);
+      background: radial-gradient(circle at 35% 30%, rgba(229, 192, 123, 0.16) 0%, rgba(11, 22, 42, 0.7) 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-gold-light);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+    .science-circle-ring svg {
+      width: 34px;
+      height: 34px;
+    }
+    .science-circle-item strong {
+      font-size: 0.9rem;
+      color: var(--color-text-bright);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+    .warmth-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .warmth-card {
+      background: var(--color-bg-card);
+      border: 1px solid rgba(229, 192, 123, 0.2);
+      border-radius: 20px;
+      padding: 1.8rem 1.35rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+      transition: var(--transition-smooth);
+    }
+    .warmth-card:hover {
+      border-color: rgba(229, 192, 123, 0.5);
+      transform: translateY(-4px);
+      background: var(--color-bg-card-hover);
+    }
+    .warmth-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(229, 192, 123, 0.45);
+      background: rgba(229, 192, 123, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-gold-light);
+    }
+    .warmth-icon svg {
+      width: 26px;
+      height: 26px;
+    }
+    .warmth-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--color-text-bright);
+    }
+    .warmth-card p {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    /* 3. QR Soundtrack Banner */
+    .soundtrack-stage {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.28);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.6);
+      background: #050b16;
+    }
+    .soundtrack-stage img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .soundtrack-overlay-card {
+      position: absolute;
+      right: 2.25rem;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 390px;
+      padding: 1.85rem 2rem;
+      border-radius: 20px;
+      background: rgba(2, 5, 11, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 192, 123, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .soundtrack-overlay-card p {
+      color: var(--color-text-bright);
+      font-size: 1rem;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+    .soundtrack-moods {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.9rem;
+      margin-top: 1.25rem;
+    }
+    .soundtrack-mood-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      background: rgba(11, 22, 42, 0.72);
+      border: 1px solid rgba(229, 192, 123, 0.26);
+      color: var(--color-gold-light);
+      font-size: 0.88rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+    .soundtrack-mood-pill:hover {
+      background: rgba(229, 192, 123, 0.16);
+      border-color: var(--color-gold);
+      transform: translateY(-2px);
+    }
+
+    /* 4. Benefit Ticker Strip & Why You'll Love It */
+    .benefit-ticker-bar {
+      border-top: 1px solid rgba(229, 192, 123, 0.22);
+      border-bottom: 1px solid rgba(229, 192, 123, 0.22);
+      background: rgba(11, 22, 42, 0.65);
+      padding: 0.9rem 0;
+      overflow: hidden;
+    }
+    .benefit-ticker-track {
+      display: flex;
+      width: max-content;
+      gap: 2rem;
+      animation: sdTicker 34s linear infinite;
+    }
+    .benefit-ticker-track span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--color-gold-light);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .benefit-ticker-track span::after {
+      content: "\2726";
+      color: var(--color-gold);
+      font-size: 0.7rem;
+    }
+    @keyframes sdTicker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .why-love-box {
+      padding: 1.35rem 1.45rem;
+      border-radius: 16px;
+      background: rgba(11, 22, 42, 0.55);
+      border: 1px solid rgba(229, 192, 123, 0.2);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .why-love-box h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--color-gold-light);
+    }
+    .why-love-box p {
+      font-size: 0.86rem;
+      color: var(--color-text-main);
+      line-height: 1.65;
+    }
+    .acc-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      padding: 0;
+      margin: 0;
+    }
+    .acc-bullets li {
+      position: relative;
+      padding-left: 1.15rem;
+    }
+    .acc-bullets li::before {
+      content: "\2022";
+      color: var(--color-gold);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+
+    /* 5. UGC Customer Stories (4 Video Cards) & 4 Written Reviews */
+    .ugc-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 4.5rem;
+    }
+    .ugc-video-card {
+      background: var(--color-bg-card);
+      border: 1px solid rgba(229, 192, 123, 0.2);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    }
+    .ugc-video-wrap {
+      aspect-ratio: 9 / 14;
+      background: #02050b;
+      position: relative;
+      overflow: hidden;
+    }
+    .ugc-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ugc-video-meta {
+      padding: 0.95rem 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .ugc-video-meta strong {
+      color: var(--color-text-bright);
+      font-size: 0.86rem;
+    }
+    .ugc-video-meta span {
+      color: var(--color-gold);
+      font-size: 0.74rem;
+      font-weight: 600;
+    }
+    .reviews-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .review-card-v2 {
+      background: var(--color-bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 20px;
+      padding: 1.65rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .review-card-v2 h3 {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 500;
+      color: var(--color-text-bright);
+      margin-bottom: 0.45rem;
+    }
+    .review-card-v2 p {
+      font-size: 0.86rem;
+      color: var(--color-text-main);
+      line-height: 1.65;
+    }
+    .review-author {
+      font-size: 0.78rem;
+      color: var(--color-gold-light);
+      font-weight: 600;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* 6. 3-Step Visual Ritual (OPEN / WEAR / DRIFT AWAY) */
+    .ritual-photo-3grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.75rem;
+    }
+    .ritual-photo-card {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.26);
+      background: #050b16;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+    .ritual-photo-stage {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+    }
+    .ritual-photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ritual-photo-bar {
+      padding: 0.85rem 1rem;
+      text-align: center;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #02050b;
+      background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+    }
+    .ritual-steps-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      padding: 1.5rem;
+      border-radius: 22px;
+      background: rgba(2, 5, 11, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ritual-step-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      padding: 1.1rem;
+      border-radius: 16px;
+      background: rgba(11, 22, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .ritual-step-num {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .ritual-step-box h4 {
+      font-size: 0.94rem;
+      color: var(--color-text-bright);
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+    .ritual-step-box p {
+      font-size: 0.82rem;
+      color: var(--color-text-muted);
+      line-height: 1.55;
+    }
+
+    /* 7. What's Inside (4 Natural Ingredient Cards) */
+    .ingredients-4grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+    .ingredient-card {
+      background: var(--color-bg-card);
+      border: 1px solid rgba(229, 192, 123, 0.22);
+      border-radius: 20px;
+      padding: 1.75rem 1.35rem;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.85rem;
+    }
+    .ingredient-orb {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(229, 192, 123, 0.24), rgba(11, 22, 42, 0.9));
+      border: 1.5px solid rgba(229, 192, 123, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-gold-light);
+    }
+    .ingredient-orb svg {
+      width: 30px;
+      height: 30px;
+    }
+    .ingredient-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--color-gold-light);
+    }
+    .ingredient-card p {
+      font-size: 0.85rem;
+      color: var(--color-text-main);
+      line-height: 1.62;
+    }
+
+    /* 8. Showcase Frames (Comparison, Precision Comfort, Gift Banner) */
+    .showcase-frame {
+      max-width: 960px;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.28);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+      background: #050b16;
+    }
+    .showcase-frame.narrow {
+      max-width: 760px;
+    }
+    .showcase-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .precision-stack {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* 9. FAQ Accordion & Join the Moment of Calm Bar */
+    .faq-wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .calm-signup-box {
+      max-width: 760px;
+      margin: 4rem auto 0;
+      padding: 2.5rem 2.25rem;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(11, 22, 42, 0.85), rgba(5, 11, 22, 0.92));
+      border: 1px solid rgba(229, 192, 123, 0.3);
+      text-align: center;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.5);
+    }
+    .calm-signup-box h3 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 3.2vw, 2.35rem);
+      font-weight: 400;
+      color: var(--color-text-bright);
+      margin-bottom: 0.5rem;
+    }
+    .calm-signup-box p {
+      color: var(--color-text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+    }
+    .calm-signup-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .calm-signup-form input {
+      flex: 1;
+      padding: 0.95rem 1.35rem;
+      border-radius: 999px;
+      border: 1px solid rgba(229, 192, 123, 0.35);
+      background: rgba(2, 5, 11, 0.75);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .calm-signup-form input:focus {
+      border-color: var(--color-gold);
+    }
+    .calm-signup-form button {
+      padding: 0.95rem 1.85rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+      color: #02050b;
+      font-weight: 700;
+      font-size: 0.88rem;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+    .calm-signup-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(229, 192, 123, 0.3);
+    }
+    .calm-signup-msg {
+      margin-top: 0.9rem;
+      font-size: 0.86rem;
+      color: var(--color-gold-light);
+      display: none;
+    }
+
+    @media (max-width: 1024px) {
+      .lifestyle-5grid { grid-template-columns: repeat(3, 1fr); }
+      .warmth-4grid, .ugc-4grid, .reviews-4grid, .ingredients-4grid { grid-template-columns: repeat(2, 1fr); }
+      .soundtrack-overlay-card {
+        position: static;
+        transform: none;
+        max-width: none;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+      }
+    }
+    @media (max-width: 720px) {
+      .sd-section { padding: 60px 0; }
+      .lifestyle-5grid { grid-template-columns: repeat(2, 1fr); }
+      .science-3grid { grid-template-columns: 1fr; gap: 1.4rem; }
+      .warmth-4grid, .ugc-4grid, .reviews-4grid, .ingredients-4grid,
+      .ritual-photo-3grid, .ritual-steps-strip { grid-template-columns: 1fr; }
+      .soundtrack-moods { grid-template-columns: repeat(2, 1fr); }
+      .calm-signup-form { flex-direction: column; }
+      .calm-signup-box { padding: 2rem 1.35rem; }
+    }
   </style>
 </head>
 <body>
@@ -2315,7 +2971,178 @@
       </div>
     </section>
 
-    <!-- 1. DTC PRODUCT BUY-BOX (trylumidew-style) -->
+    <!-- 1. LIFESTYLE SHOWCASE (PDF Page 1) -->
+    <section class="sd-section" id="lifestyle">
+      <div class="container">
+        <div class="sd-head">
+          <div class="tagline centered">Simple Self-Care for Modern Lifestyles</div>
+          <h2>We&rsquo;re Excited to Show You What a <span class="highlight">Luxurious Pause</span> Can Be</h2>
+        </div>
+
+        <div class="lifestyle-5grid">
+          <div class="lifestyle-card">
+            <div class="lifestyle-img-wrap">
+              <img src="Woman_relaxing_using_eye_mask_202608211233.jpeg" alt="Daily Eye Relaxation" loading="lazy" decoding="async">
+            </div>
+            <div class="lifestyle-label-pill">Daily Eye Relaxation</div>
+          </div>
+          <div class="lifestyle-card">
+            <div class="lifestyle-img-wrap">
+              <img src="Woman_resting_with_eye_mask_202608211224.jpeg" alt="After Screen Time" loading="lazy" decoding="async">
+            </div>
+            <div class="lifestyle-label-pill">After Screen Time</div>
+          </div>
+          <div class="lifestyle-card">
+            <div class="lifestyle-img-wrap">
+              <img src="Woman_wearing_eye_mask_on_202608211228.jpeg" alt="During Flight & Travel" loading="lazy" decoding="async">
+            </div>
+            <div class="lifestyle-label-pill">During Flight &amp; Travel</div>
+          </div>
+          <div class="lifestyle-card">
+            <div class="lifestyle-img-wrap">
+              <img src="Woman_sleeping_peacefully_in_bed_202608201426.jpeg" alt="For Deeper Sleep" loading="lazy" decoding="async">
+            </div>
+            <div class="lifestyle-label-pill">For Deeper Sleep</div>
+          </div>
+          <div class="lifestyle-card">
+            <div class="lifestyle-img-wrap">
+              <img src="Woman_wearing_eye_mask_relaxing_202608211222.jpeg" alt="Spa-Like Self-Care" loading="lazy" decoding="async">
+            </div>
+            <div class="lifestyle-label-pill">Spa-Like Self-Care</div>
+          </div>
+        </div>
+
+        <div class="occasion-strip">
+          <span>Daily Eye Relaxation</span>
+          <span>After Screen Time</span>
+          <span>During Flight &amp; Travel</span>
+          <span>For Deeper Sleep</span>
+          <span>Spa-Like Self-Care</span>
+          <span>Anniversary &amp; Birthday Gifts</span>
+        </div>
+
+        <div class="sd-cta-wrap">
+          <a href="#shop" class="shop-hero-cta">Start My Ritual &rarr;</a>
+          <div class="sd-cta-sub">Anywhere &middot; Anytime</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THE SCIENCE OF SELF-HEATING & TARGETED WARMTH (PDF Pages 1-2) -->
+    <section class="sd-section sd-section-alt" id="science">
+      <div class="container">
+        <div class="sd-head">
+          <div class="tagline centered">The Clear Choice</div>
+          <h2><em>The Science of <span class="highlight">Self-Heating</span></em></h2>
+          <p>Warmth around the eyes is one of the oldest at-home remedies. The self-heating technology helps loosen oils and calm irritation around the eyelids &mdash; delivers soothing moist heat that helps eyes look and feel more refreshed, rested and revitalized.</p>
+        </div>
+
+        <div class="science-3grid">
+          <div class="science-circle-item">
+            <div class="science-circle-ring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <strong>Improves Tear Flow</strong>
+          </div>
+          <div class="science-circle-item">
+            <div class="science-circle-ring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <strong>Relaxes Eye Muscles</strong>
+          </div>
+          <div class="science-circle-item">
+            <div class="science-circle-ring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            </div>
+            <strong>Restores Comfort &amp; Clarity</strong>
+          </div>
+        </div>
+
+        <div class="sd-head" style="margin-bottom: 2.25rem;">
+          <h2>Targeted Warmth for <span class="highlight"><em>Dry, Tired Eyes</em></span></h2>
+        </div>
+
+        <div class="warmth-4grid">
+          <div class="warmth-card">
+            <div class="warmth-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Relieves Eye Strain</h3>
+            <p>Unwinds overworked ocular muscles after long hours on laptops, phones, or late-night reading.</p>
+          </div>
+          <div class="warmth-card">
+            <div class="warmth-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></svg>
+            </div>
+            <h3>Reduces Redness</h3>
+            <p>Gentle 104&ndash;113&deg;F moist steam hydrates dry eyelids and calms visible irritation naturally.</p>
+          </div>
+          <div class="warmth-card">
+            <div class="warmth-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+            </div>
+            <h3>Eases Puffiness</h3>
+            <p>Encourages soothing warmth circulation around the eyes for a fresher, well-rested morning look.</p>
+          </div>
+          <div class="warmth-card">
+            <div class="warmth-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            </div>
+            <h3>Deeply Relaxing</h3>
+            <p>Signals your mind and body to slow down, releasing tension so you can drift off effortlessly.</p>
+          </div>
+        </div>
+
+        <div class="sd-cta-wrap">
+          <a href="#shop" class="shop-hero-cta">Try Steam Eye Mask &ndash; Risk Free &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. QR SOUNDTRACK SECTION (PDF Page 2) -->
+    <section class="sd-section" id="soundtrack">
+      <div class="container">
+        <div class="sd-head">
+          <div class="tagline centered">More Than Warmth &middot; A World of Calm</div>
+          <h2>Your Moment of Calm <span class="highlight"><em>Has a Soundtrack.</em></span></h2>
+        </div>
+
+        <div class="soundtrack-stage">
+          <img src="storyboard/Artboard-6.jpg" alt="Your Moment of Calm Has a Soundtrack — Scan Thank You QR Card" width="1600" height="656" loading="lazy" decoding="async">
+          <div class="soundtrack-overlay-card">
+            <p>Scan Thank You QR card included inside pack to pair curated audio designed to elevate your 60-minute warm eye ritual.</p>
+            <a href="music.html" class="shop-hero-cta" style="width: 100%; justify-content: center;">Click here to Pair Music &rarr;</a>
+          </div>
+        </div>
+
+        <div class="soundtrack-moods">
+          <a href="music.html" class="soundtrack-mood-pill">&#9835; Relaxation</a>
+          <a href="music.html" class="soundtrack-mood-pill">&#9835; Meditation</a>
+          <a href="music.html" class="soundtrack-mood-pill">&#9835; Stress Relief</a>
+          <a href="music.html" class="soundtrack-mood-pill">&#9835; Sleep</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4A. BENEFIT TICKER STRIP (PDF Page 3) -->
+    <div class="benefit-ticker-bar" aria-label="Soothe & Drift Benefits">
+      <div class="benefit-ticker-track">
+        <span>A Moment of Calm.</span>
+        <span>More Restful Nights.</span>
+        <span>Comfort After Screen Time.</span>
+        <span>Gentle, Moist Warmth.</span>
+        <span>A Fresh, Rested Look.</span>
+        <span>Pure Relaxation.</span>
+        <span>A Moment of Calm.</span>
+        <span>More Restful Nights.</span>
+        <span>Comfort After Screen Time.</span>
+        <span>Gentle, Moist Warmth.</span>
+        <span>A Fresh, Rested Look.</span>
+        <span>Pure Relaxation.</span>
+      </div>
+    </div>
+
+    <!-- 4B. DTC PRODUCT BUY-BOX (PDF Pages 3-4) -->
     <section class="dtc-shop-hero" id="shop">
       <div class="container">
         <div class="dtc-buy-grid">
@@ -2340,12 +3167,12 @@
           <div class="dtc-buybox">
             <div class="dtc-rating-row">
               <span style="color: var(--color-gold); letter-spacing: 2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-              <span><strong>4.9</strong> &middot; 1,240+ Verified Sleepers</span>
+              <span><strong>4.9</strong> &middot; 10,000+ Verified Sleepers</span>
             </div>
 
             <div>
-              <div class="tagline" style="margin-bottom: 0.35rem;">Soothe &amp; Drift&trade; &middot; Unscented</div>
-              <h1 class="dtc-title">Self-Heating Steam Eye Mask</h1>
+              <div class="tagline" style="margin-bottom: 0.35rem;">SOOTHE &amp; DRIFT STEAM EYE MASK</div>
+              <h2 class="dtc-title">Self-Heating Steam Eye Mask</h2>
             </div>
 
             <div class="dtc-price-row">
@@ -2355,10 +3182,12 @@
             </div>
 
             <div class="dtc-benefits">
-              <span><b>&#10004;</b> Relieves dry, strained eyes</span>
-              <span><b>&#10004;</b> Air-activated in ~5 mins</span>
-              <span><b>&#10004;</b> Up to 60 mins moist steam</span>
-              <span><b>&#10004;</b> No microwave or cords</span>
+              <span><b>&#10004;</b> A Moment of Calm.</span>
+              <span><b>&#10004;</b> More Restful Nights.</span>
+              <span><b>&#10004;</b> Comfort After Screen Time.</span>
+              <span><b>&#10004;</b> Gentle, Moist Warmth.</span>
+              <span><b>&#10004;</b> A Fresh, Rested Look.</span>
+              <span><b>&#10004;</b> Pure Relaxation.</span>
             </div>
 
             <!-- Radio Bundle Tiers -->
@@ -2380,7 +3209,7 @@
                   <span class="dtc-radio"></span>
                   <div>
                     <strong style="color:#fff; display:block; font-size:0.95rem;">The Gift Duo &middot; 2 Boxes (30 Masks)</strong>
-                    <span style="color:var(--color-text-muted); font-size:0.78rem;">$1.40 per session &middot; Ideal for couples</span>
+                    <span style="color:var(--color-text-muted); font-size:0.78rem;">$1.40 per session &middot; Perfect for couples</span>
                   </div>
                 </div>
                 <div style="text-align:right;">
@@ -2458,23 +3287,55 @@
             </div>
             <p id="checkout-confirm-msg" style="display: none; padding: 0.9rem 1.1rem; border-radius: 12px; background: rgba(229,192,123,0.12); border: 1px solid rgba(229,192,123,0.4); color: var(--color-gold-light); font-size: 0.85rem;"></p>
 
-            <!-- Collapsible Accordions -->
+            <!-- Why You'll Love It (PDF Page 3) -->
+            <div class="why-love-box">
+              <h3>Why You&rsquo;ll Love It:</h3>
+              <p>Open the pouch and the mask warms on its own instantly to a soothing 104&ndash;113&deg;F, lasts up to 60 minutes to soothe dry &amp; tired eyes, helps in better sleep, relax eye strain, reduce puffiness. It&rsquo;s the perfect way to unwind after screen time, travel, or long days and melts away your daily stress giving Spa comfort anywhere, anytime.</p>
+              <p>Warmth over the eyes is one of the oldest spa rituals. Soothe &amp; Drift makes it effortless: no washcloths, no batteries, no microwave, no mess. Just steady, soothing steam wherever you are.</p>
+              <p>Each pack has 15 single use hygienic individually wrapped masks: one pack for the starter pause, two pack for the gift duo (Perfect for couples), three pack for the ritual trio to share.</p>
+            </div>
+
+            <!-- Collapsible Accordions (PDF Page 4 Exact Copy) -->
             <div class="dtc-accordions">
               <div class="dtc-acc-item open">
                 <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>What&rsquo;s Included</span><span>&minus;</span></button>
                 <div class="dtc-acc-panel">15 individually sealed, single-use hygienic Self-Heating Steam Eye Masks per box + QR code card unlocking our Relaxation, Meditation, Stress Relief &amp; Sleep audio library.</div>
               </div>
               <div class="dtc-acc-item">
+                <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Benefits</span><span>+</span></button>
+                <div class="dtc-acc-panel">
+                  <ul class="acc-bullets">
+                    <li>Soothes tired eyes after long screen days</li>
+                    <li>Helps the eye area relax and look rested</li>
+                    <li>A cozy wind-down ritual before bed</li>
+                    <li>Moist steam, not dry heat</li>
+                    <li>Self-heating: no microwave, cords or batteries</li>
+                    <li>Skin-friendly and gentle on lash extensions</li>
+                    <li>Individually wrapped for travel and gifting</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="dtc-acc-item">
                 <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>How to Use (3 Simple Steps)</span><span>+</span></button>
-                <div class="dtc-acc-panel">1) Tear open the airtight sachet (oxygen activates warmth instantly). 2) Unfold &amp; loop the soft elastic earhooks over your ears. 3) Relax for up to 60 minutes of 104&ndash;113&deg;F moist steam.</div>
+                <div class="dtc-acc-panel">
+                  <p style="margin-bottom:0.65rem;">1) Tear open the airtight sachet (oxygen activates warmth instantly). 2) Unfold &amp; loop the soft elastic earhooks over your ears. 3) Relax for up to 60 minutes of 104&ndash;113&deg;F moist steam.</p>
+                  <p style="font-size:0.8rem; color:var(--color-gold-light);">* Discard the mask after use. Do not reuse. Each mask is designed for single-use to ensure optimal hygiene and effectiveness.</p>
+                </div>
               </div>
               <div class="dtc-acc-item">
                 <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Natural Ingredients</span><span>+</span></button>
                 <div class="dtc-acc-panel">Iron Powder, Activated Carbon, Vermiculite, Inorganic Salt, and Purified Water wrapped in breathable, unscented non-woven cotton.</div>
               </div>
               <div class="dtc-acc-item">
-                <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Shipping &amp; 30-Day Guarantee</span><span>+</span></button>
-                <div class="dtc-acc-panel">Free US shipping on every order (dispatched within 1&ndash;2 business days). Backed by our 30-Day Money-Back Sleep Guarantee.</div>
+                <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Shipping</span><span>+</span></button>
+                <div class="dtc-acc-panel">
+                  <p style="margin-bottom:0.5rem;">Currently, SOOTHE &amp; DRIFT ships exclusively within the United States. Once your order has shipped, you will receive a shipping confirmation email with tracking information, where available.</p>
+                  <p>You can use the tracking details provided to follow your shipment.</p>
+                </div>
+              </div>
+              <div class="dtc-acc-item">
+                <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Do you offer a guarantee?</span><span>+</span></button>
+                <div class="dtc-acc-panel">Yes. Every order is covered by our 30-day money-back guarantee. If you&rsquo;re not happy, contact us and we&rsquo;ll make it right.</div>
               </div>
             </div>
           </div>
@@ -2482,128 +3343,272 @@
       </div>
     </section>
 
-    <!-- 2. REAL STORIES, REAL CALM -->
-    <section class="dtc-band">
+    <!-- 5. CUSTOMER STORIES & REVIEWS (PDF Page 5) -->
+    <section class="sd-section sd-section-alt" id="reviews">
       <div class="container">
-        <div class="dtc-band-header">
-          <div class="tagline centered">Verified Reviews</div>
-          <h2>Real Stories, <span class="highlight">Real Calm.</span></h2>
-          <p>Why thousands of screen workers, travelers, and light sleepers keep Soothe &amp; Drift on their nightstand.</p>
+        <div class="sd-head">
+          <div class="tagline centered">Customer Stories</div>
+          <h2>Loved by Screen Workers, <span class="highlight">Travelers &amp; Sleepers.</span></h2>
         </div>
-        <div class="dtc-3col">
-          <div class="dtc-glass-card">
-            <div style="color:var(--color-gold); margin-bottom:0.5rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <h3>&ldquo;Brings my eyes back to life&rdquo;</h3>
-            <p>&ldquo;After 9 hours staring at spreadsheets, 20 minutes with this warm steam mask completely erases the burning and redness.&rdquo; &mdash; <strong>Hannah K.</strong></p>
-          </div>
-          <div class="dtc-glass-card">
-            <div style="color:var(--color-gold); margin-bottom:0.5rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <h3>&ldquo;Now it&rsquo;s our nightly ritual&rdquo;</h3>
-            <p>&ldquo;We got the 2-Box Gift Duo. No cords, no microwave, just tear open and drift off while listening to the QR soundscapes.&rdquo; &mdash; <strong>Marcus &amp; Priya</strong></p>
-          </div>
-          <div class="dtc-glass-card">
-            <div style="color:var(--color-gold); margin-bottom:0.5rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <h3>&ldquo;Red-eye flight essential&rdquo;</h3>
-            <p>&ldquo;TSA friendly and individually sealed. I keep two in my carry-on and land looking rested instead of puffy.&rdquo; &mdash; <strong>David P.</strong></p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 3. REAL STEAM & SIMPLE INGREDIENTS -->
-    <section class="dtc-band" style="background: rgba(5, 11, 22, 0.45);">
-      <div class="container">
-        <div class="dtc-2col">
-          <div>
-            <div class="tagline">5 Natural Ingredients</div>
-            <h2 style="font-family:var(--font-serif); font-size:clamp(2rem,4vw,2.9rem); color:#fff; font-weight:400; line-height:1.12; margin-bottom:1rem;">Real Steam. <span class="highlight">Real Comfort.</span></h2>
-            <p style="color:var(--color-text-main); line-height:1.7; margin-bottom:1.5rem;">Unlike bulky electric or microwave masks that give harsh dry heat, Soothe &amp; Drift releases gentle, moist micro-steam (104&ndash;113&deg;F) that hydrates delicate under-eye skin and relaxes ocular tension.</p>
-            <div class="dtc-benefits" style="margin-bottom:1.5rem;">
-              <span><b>&#10004;</b> Moist steam, not dry heat</span>
-              <span><b>&#10004;</b> Warms up in ~5 minutes</span>
-              <span><b>&#10004;</b> Up to 60 mins steady warmth</span>
-              <span><b>&#10004;</b> Fresh &amp; hygienic every time</span>
+        <div class="ugc-4grid">
+          <div class="ugc-video-card">
+            <div class="ugc-video-wrap">
+              <video controls muted playsinline preload="metadata" poster="Woman_relaxing_using_eye_mask_202608211233.jpeg">
+                <source src="Woman_talking_about_eye_mask_202608211331.mp4" type="video/mp4">
+              </video>
             </div>
-            <a href="#shop" class="btn btn-primary">Choose Your Pack</a>
+            <div class="ugc-video-meta">
+              <strong>After Screen Time</strong>
+              <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
           </div>
-          <div style="border-radius:24px; overflow:hidden; border:1px solid rgba(229,192,123,0.25);">
-            <img src="listing-images/7.jpg" alt="Soothing Steam in Minutes" width="1080" height="1080" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;">
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- 4. WHAT'S INSIDE -->
-    <section class="dtc-band" id="whats-inside">
-      <div class="container">
-        <div class="dtc-2col">
-          <div style="border-radius:24px; overflow:hidden; border:1px solid rgba(229,192,123,0.25);">
-            <img src="listing-images/8.jpg" alt="Inside Soothe & Drift Steam Eye Mask — Layers & Natural Ingredients" width="1080" height="1080" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;">
+          <div class="ugc-video-card">
+            <div class="ugc-video-wrap">
+              <video controls muted playsinline preload="metadata" poster="Woman_wearing_eye_mask_on_202608211228.jpeg">
+                <source src="Man_talking_on_airplane_202608211346.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="ugc-video-meta">
+              <strong>Flight &amp; Travel</strong>
+              <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
           </div>
-          <div>
-            <div class="tagline">What&rsquo;s Inside</div>
-            <h2 style="font-family:var(--font-serif); font-size:clamp(2rem,4vw,2.9rem); color:#fff; font-weight:400; line-height:1.12; margin-bottom:1rem;">Pure Layers. <span class="highlight">Nothing Artificial.</span></h2>
-            <p style="color:var(--color-text-main); line-height:1.7; margin-bottom:1.35rem;">Every pouch contains 15 individually sealed, single-use hygienic masks plus your QR code pass to the Soothe &amp; Drift&trade; calming soundtrack library.</p>
-            <div style="display:flex; flex-direction:column; gap:0.75rem; margin-bottom:1.5rem;">
-              <div class="dtc-glass-card" style="padding:1rem 1.2rem;">
-                <strong style="color:var(--color-gold-light); display:block; font-size:0.92rem;">Light-Blocking Outer Layer</strong>
-                <span style="font-size:0.82rem; color:var(--color-text-muted);">Soft, breathable non-woven cotton engineered to shield ambient light gently.</span>
-              </div>
-              <div class="dtc-glass-card" style="padding:1rem 1.2rem;">
-                <strong style="color:var(--color-gold-light); display:block; font-size:0.92rem;">Continuous Moist Steam Core</strong>
-                <span style="font-size:0.82rem; color:var(--color-text-muted);">Air-activated Purified Water, Activated Carbon, Vermiculite, Iron Powder &amp; Inorganic Salts.</span>
-              </div>
-              <div class="dtc-glass-card" style="padding:1rem 1.2rem;">
-                <strong style="color:var(--color-gold-light); display:block; font-size:0.92rem;">Zero-Irritation Base &amp; Elastic Earloops</strong>
-                <span style="font-size:0.82rem; color:var(--color-text-muted);">Ultra-soft eye touch comfort with flexible, pressure-free earhooks for any face shape.</span>
-              </div>
+
+          <div class="ugc-video-card">
+            <div class="ugc-video-wrap">
+              <video controls muted playsinline preload="metadata" poster="Person_showcasing_product_pouch_2K_202608201551.jpeg">
+                <source src="Woman_holding_SOTHE_DRIFT_pouch_202608211406.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="ugc-video-meta">
+              <strong>Nightly Wind-Down</strong>
+              <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+            </div>
+          </div>
+
+          <div class="ugc-video-card">
+            <div class="ugc-video-wrap">
+              <video controls muted playsinline preload="metadata" poster="Woman_resting_with_eye_mask_202608211224.jpeg">
+                <source src="Man_talking_about_eye_mask_202608211416.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="ugc-video-meta">
+              <strong>Deep Eye Relief</strong>
+              <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- 5. YOUR NIGHTLY RITUAL -->
-    <section class="dtc-band" id="nightly-ritual" style="background: rgba(5, 11, 22, 0.45);">
-      <div class="container">
-        <div class="dtc-2col">
-          <div>
-            <div class="tagline">Your Nightly Ritual</div>
-            <h2 style="font-family:var(--font-serif); font-size:clamp(2rem,4vw,2.9rem); color:#fff; font-weight:400; line-height:1.12; margin-bottom:1rem;">Four Effortless Steps to <span class="highlight">Deep Calm.</span></h2>
-            <p style="color:var(--color-text-main); line-height:1.7; margin-bottom:1.5rem;">Whether you&rsquo;re winding down after screens, resting on a flight, or preparing for bed, your 60-minute pause takes seconds to start.</p>
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.85rem; margin-bottom:1.5rem;">
-              <div class="dtc-glass-card" style="padding:1.1rem;">
-                <span style="color:var(--color-gold); font-size:0.74rem; font-weight:700; letter-spacing:0.1em;">01 &middot; OPEN</span>
-                <p style="margin-top:0.3rem; font-size:0.83rem; color:#fff;">Tear open the airtight sachet with the white side facing up.</p>
-              </div>
-              <div class="dtc-glass-card" style="padding:1.1rem;">
-                <span style="color:var(--color-gold); font-size:0.74rem; font-weight:700; letter-spacing:0.1em;">02 &middot; ACTIVATE</span>
-                <p style="margin-top:0.3rem; font-size:0.83rem; color:#fff;">Oxygen triggers gentle moist steam in seconds&mdash;no microwave needed.</p>
-              </div>
-              <div class="dtc-glass-card" style="padding:1.1rem;">
-                <span style="color:var(--color-gold); font-size:0.74rem; font-weight:700; letter-spacing:0.1em;">03 &middot; WEAR</span>
-                <p style="margin-top:0.3rem; font-size:0.83rem; color:#fff;">Loop the soft earhooks and rest the mask over closed eyes.</p>
-              </div>
-              <div class="dtc-glass-card" style="padding:1.1rem;">
-                <span style="color:var(--color-gold); font-size:0.74rem; font-weight:700; letter-spacing:0.1em;">04 &middot; DRIFT</span>
-                <p style="margin-top:0.3rem; font-size:0.83rem; color:#fff;">Scan the QR card for Relaxation &amp; Sleep audio and unwind up to 60 mins.</p>
-              </div>
+        <div class="sd-head" style="margin-bottom: 2.25rem;">
+          <h2>They Felt the Drift, <span class="highlight">You Will Too&hellip;</span></h2>
+        </div>
+
+        <div class="reviews-4grid">
+          <div class="review-card-v2">
+            <div>
+              <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <h3>&ldquo;Brings my eyes back to life&rdquo;</h3>
+              <p>&ldquo;After 9 hours staring at spreadsheets, 20 minutes with this warm steam mask completely erases the burning and redness.&rdquo;</p>
             </div>
-            <a href="music.html" class="btn btn-outline">Preview QR Soundscapes &rarr;</a>
+            <div class="review-author">Hannah K. &middot; Verified Buyer</div>
           </div>
-          <div style="border-radius:24px; overflow:hidden; border:1px solid rgba(229,192,123,0.25);">
-            <img src="listing-images/6.jpg" alt="Your Nightly Ritual &mdash; Open, Wear, Place Over Closed Eyes, Drift Into Relaxation" width="1080" height="1080" loading="lazy" decoding="async" style="width:100%; height:auto; display:block;">
+
+          <div class="review-card-v2">
+            <div>
+              <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <h3>&ldquo;Now it&rsquo;s our nightly ritual&rdquo;</h3>
+              <p>&ldquo;We got the 2-Box Gift Duo. No cords, no microwave, just tear open and drift off while listening to the QR soundscapes.&rdquo;</p>
+            </div>
+            <div class="review-author">Marcus &amp; Priya &middot; Verified Buyers</div>
+          </div>
+
+          <div class="review-card-v2">
+            <div>
+              <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <h3>&ldquo;Red-eye flight essential&rdquo;</h3>
+              <p>&ldquo;TSA friendly and individually sealed. I keep two in my carry-on and land looking rested instead of puffy.&rdquo;</p>
+            </div>
+            <div class="review-author">David P. &middot; Verified Buyer</div>
+          </div>
+
+          <div class="review-card-v2">
+            <div>
+              <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <h3>&ldquo;Gentle on lash extensions&rdquo;</h3>
+              <p>&ldquo;So soft and completely unscented. The moist warmth stays steady for nearly an hour without pressing on my lashes.&rdquo;</p>
+            </div>
+            <div class="review-author">Elena R. &middot; Verified Buyer</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. SHARE THE CALM. STOCK UP. SAVE MORE. -->
-    <section class="dtc-band" id="stock-up">
+    <!-- 6. THREE SIMPLE STEPS — OPEN, WEAR, DRIFT AWAY (PDF Page 5) -->
+    <section class="sd-section" id="nightly-ritual">
       <div class="container">
-        <div class="dtc-band-header">
+        <div class="sd-head">
+          <div class="tagline centered">No Microwave &middot; No Cords &middot; No Fuss</div>
+          <h2>Every Part of Your Day, <span class="highlight"><em>Three Simple Steps.</em></span></h2>
+        </div>
+
+        <div class="ritual-photo-3grid">
+          <div class="ritual-photo-card">
+            <div class="ritual-photo-stage">
+              <img src="Person_showcasing_product_pouch_2K_202608201551.jpeg" alt="Step 1: Open Soothe & Drift Sachet" loading="lazy" decoding="async">
+            </div>
+            <div class="ritual-photo-bar">OPEN</div>
+          </div>
+          <div class="ritual-photo-card">
+            <div class="ritual-photo-stage">
+              <img src="Woman_relaxing_with_eye_mask_202608211242.jpeg" alt="Step 2: Wear the Self-Heating Mask" loading="lazy" decoding="async">
+            </div>
+            <div class="ritual-photo-bar">WEAR</div>
+          </div>
+          <div class="ritual-photo-card">
+            <div class="ritual-photo-stage">
+              <img src="Woman_sleeping_peacefully_in_bed_202608201426.jpeg" alt="Step 3: Drift Away in Warm Steam" loading="lazy" decoding="async">
+            </div>
+            <div class="ritual-photo-bar">DRIFT AWAY</div>
+          </div>
+        </div>
+
+        <div class="ritual-steps-strip">
+          <div class="ritual-step-box">
+            <span class="ritual-step-num">1</span>
+            <div>
+              <h4>Tear Open Airtight Sachet</h4>
+              <p>Air immediately activates the natural mineral heating pads inside each individually sealed mask.</p>
+            </div>
+          </div>
+          <div class="ritual-step-box">
+            <span class="ritual-step-num">2</span>
+            <div>
+              <h4>Unfold &amp; Place Over Eyes</h4>
+              <p>Slip the soft elastic earhooks around your ears and rest the contoured mask over closed eyes.</p>
+            </div>
+          </div>
+          <div class="ritual-step-box">
+            <span class="ritual-step-num">3</span>
+            <div>
+              <h4>Relax Up to 60 Minutes</h4>
+              <p>Breathe deeply as soothing moist warmth melts away strain, redness, and tension.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. WHAT'S INSIDE — 4 NATURAL INGREDIENTS (PDF Page 6) -->
+    <section class="sd-section sd-section-alt" id="whats-inside">
+      <div class="container">
+        <div class="sd-head">
+          <div class="tagline centered">What&rsquo;s Inside</div>
+          <h2>Simple Ingredients. <span class="highlight"><em>Pure Natural Warmth.</em></span></h2>
+          <p>A natural reaction with air creates the warmth.</p>
+        </div>
+
+        <div class="ingredients-4grid">
+          <div class="ingredient-card">
+            <div class="ingredient-orb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 4-7 6-11z"/></svg>
+            </div>
+            <h3>Iron powder</h3>
+            <p>The heat source. Reacts gently with air the moment you open the pouch, warming the mask in seconds.</p>
+          </div>
+
+          <div class="ingredient-card">
+            <div class="ingredient-orb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg>
+            </div>
+            <h3>Activated carbon</h3>
+            <p>Spreads the warmth evenly across both eyes so there are no hot spots, just steady comfort.</p>
+          </div>
+
+          <div class="ingredient-card">
+            <div class="ingredient-orb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </div>
+            <h3>Vermiculite &amp; water</h3>
+            <p>Holds moisture and releases it as soft steam. Moist heat, not the dry heat of microwave masks.</p>
+          </div>
+
+          <div class="ingredient-card">
+            <div class="ingredient-orb">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <h3>Natural salt</h3>
+            <p>Keeps the reaction slow and steady, so warmth lasts up to 30&ndash;60 minutes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. THE CLEAR CHOICE — COMPARISON CHART (PDF Page 6) -->
+    <section class="sd-section" id="comparison">
+      <div class="container">
+        <div class="sd-head">
+          <div class="tagline centered">The Clear Choice</div>
+          <h2>Why Soothe &amp; Drift <span class="highlight"><em>Beats Ordinary Masks.</em></span></h2>
+          <p>No microwave prep, no charging cables, and no bacteria-trapping reusable pads&mdash;just clean, air-activated relief ready whenever you are.</p>
+        </div>
+
+        <div class="showcase-frame narrow">
+          <img src="listing-images/5.jpg" alt="Why Soothe & Drift vs Other Warm Eye Masks" width="1080" height="1080" loading="lazy" decoding="async">
+        </div>
+
+        <div class="sd-cta-wrap">
+          <a href="#shop" class="shop-hero-cta">Try Risk Free Today</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. PRECISION COMFORT (PDF Page 7) -->
+    <section class="sd-section sd-section-alt" id="precision-comfort">
+      <div class="container">
+        <div class="sd-head">
+          <div class="tagline centered">Precision Comfort</div>
+          <h2>Thoughtfully Designed for <span class="highlight"><em>Real Eye Relief.</em></span></h2>
+          <p>Every layer is calibrated for skin-friendly softness, rapid self-heating activation, and zero-pressure wear.</p>
+        </div>
+
+        <div class="precision-stack">
+          <div class="showcase-frame">
+            <img src="listing-images/8.jpg" alt="Soothe & Drift Multi-Layer Steam Mask Anatomy" width="1080" height="1080" loading="lazy" decoding="async">
+          </div>
+          <div class="showcase-frame">
+            <img src="storyboard/Artboard-3.jpg" alt="Just Opened to After 5 Minutes, Soft-Touch Cotton, Consistent 104-113F Heat Curve, Elastic Earhook" width="1600" height="656" loading="lazy" decoding="async">
+          </div>
+        </div>
+
+        <div class="sd-cta-wrap">
+          <a href="#shop" class="shop-hero-cta">Relieve Tired Eyes Tonight &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. THOUGHTFUL GIFT CHOICE (PDF Page 8) -->
+    <section class="sd-section" id="gifting">
+      <div class="container">
+        <div class="sd-head">
+          <div class="tagline centered">Thoughtful Gift Choice</div>
+          <h2>Individually wrapped, <span class="highlight"><em>so one pack fills several stockings.</em></span></h2>
+          <p>From screen recovery, dry eyes, long flights to thoughtful anniversary, birthday, and holiday gifting &mdash; Share the gift of true rest.</p>
+        </div>
+
+        <div class="showcase-frame">
+          <img src="storyboard/Artboard-5.jpg" alt="The Perfect Gift for You and Your Loved One — Soothe & Drift" width="1600" height="656" loading="lazy" decoding="async">
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. BUNDLE & SAVE — SHARE THE CALM. STOCK UP. SAVE MORE. (PDF Page 8) -->
+    <section class="sd-section sd-section-alt" id="stock-up">
+      <div class="container">
+        <div class="sd-head">
           <div class="tagline centered">Bundle &amp; Save</div>
-          <h2>Share the Calm. <span class="highlight">Stock Up. Save More.</span></h2>
+          <h2>Share the Calm. <span class="highlight"><em>Stock Up. Save More.</em></span></h2>
           <p>Keep a box by your bed, one at your desk, or gift a pouch to someone who deserves a quiet pause.</p>
         </div>
 
@@ -2648,16 +3653,74 @@
       </div>
     </section>
 
-    <!-- 7. RISK-FREE GUARANTEE -->
-    <section class="final-cta-section">
+    <!-- 12. FREQUENTLY ASKED QUESTIONS & JOIN THE MOMENT OF CALM (PDF Page 9) -->
+    <section class="sd-section" id="faq">
+      <div class="container">
+        <div class="sd-head">
+          <div class="tagline centered">Questions &amp; Answers</div>
+          <h2>Frequently Asked <span class="highlight">Questions</span></h2>
+        </div>
+
+        <div class="faq-wrap">
+          <div class="dtc-acc-item open">
+            <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>How do these self-heating eye masks work?</span><span>&minus;</span></button>
+            <div class="dtc-acc-panel">SOOTHE &amp; DRIFT masks contain natural minerals that activate upon exposure to air, creating gentle steam heat up to 104&deg;F for about 20 minutes. No microwaves, no chargers, no fuss.</div>
+          </div>
+          <div class="dtc-acc-item">
+            <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>How do I use one?</span><span>+</span></button>
+            <div class="dtc-acc-panel">Tear open the pouch, hook the loops over your ears with the soft side over your eyes, and relax for 15 minutes or more. Each mask warms to about 104&ndash;113&deg;F and stays warm for around 30&ndash;40 minutes. Throw it away after use.</div>
+          </div>
+          <div class="dtc-acc-item">
+            <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Who can benefit from these masks?</span><span>+</span></button>
+            <div class="dtc-acc-panel">People with: &bull; Digital eye strain &bull; Dry eyes &bull; Sleep issues &bull; Stress &bull; Puffy eyes/dark circles &bull; Headaches &bull; Travel fatigue.</div>
+          </div>
+          <div class="dtc-acc-item">
+            <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Can I sleep with them on?</span><span>+</span></button>
+            <div class="dtc-acc-panel">Yes, it&rsquo;s safe to fall asleep wearing the eye masks. The warming effect will gradually and safely dissipate over time. Many users find the gentle warmth helps them drift off to sleep naturally.</div>
+          </div>
+          <div class="dtc-acc-item">
+            <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Are the masks reusable?</span><span>+</span></button>
+            <div class="dtc-acc-panel">No, each mask is single-use for optimal hygiene and effectiveness.</div>
+          </div>
+          <div class="dtc-acc-item">
+            <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Are they safe for contact lens wearers?</span><span>+</span></button>
+            <div class="dtc-acc-panel">Yes, but remove contacts before use for best results.</div>
+          </div>
+          <div class="dtc-acc-item">
+            <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>How long does the warming effect last?</span><span>+</span></button>
+            <div class="dtc-acc-panel">Approximately 30&ndash;60 minutes of consistent warmth.</div>
+          </div>
+          <div class="dtc-acc-item">
+            <button type="button" class="dtc-acc-btn" onclick="toggleAcc(this)"><span>Are they safe for daily use?</span><span>+</span></button>
+            <div class="dtc-acc-panel">Yes, they&rsquo;re gentle enough for daily use.</div>
+          </div>
+        </div>
+
+        <div class="calm-signup-box">
+          <h3>Join the moment of calm</h3>
+          <p>New product updates, restocks and the occasional offers. No spam.</p>
+          <form class="calm-signup-form" id="calmSignupForm">
+            <input type="email" id="calmSignupEmail" placeholder="Enter Your Email" required aria-label="Enter Your Email">
+            <button type="submit" id="calmSignupBtn">Join Now</button>
+          </form>
+          <p class="calm-signup-msg" id="calmSignupMsg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 13. 30-DAY HAPPINESS GUARANTEE (PDF Page 10) -->
+    <section class="final-cta-section" id="guarantee">
       <div class="container final-cta-container">
-        <div class="moon-large-glow reveal-fade-up">
+        <div class="moon-large-glow reveal-fade-up" style="max-width: 780px; width: 100%; height: auto; min-height: 460px; padding: 3.5rem 2.25rem; border-radius: 32px;">
           <div class="moon-large"></div>
           <div class="cta-moon-orbit"></div>
-          <div class="cta-inner-text">
-            <h2>Try It Risk-Free.<br><span class="highlight">30-Day Guarantee.</span></h2>
-            <p>Experience deeper rest and refreshed eyes—or get a full refund within 30 days, no questions asked.</p>
-            <a href="#shop" class="btn btn-primary" style="padding: 1.25rem 3.5rem;">Shop Steam Eye Mask</a>
+          <div class="cta-inner-text" style="max-width: 620px;">
+            <div class="tagline centered" style="margin-bottom: 0.75rem;">30-Day Guarantee</div>
+            <h2>Your Happiness Matters.<br><span class="highlight">That&rsquo;s Our Promise.</span></h2>
+            <p style="margin-bottom: 0.75rem;">We want every SOOTHE &amp; DRIFT moment to feel special. That&rsquo;s why we offer a 30-Day Happiness Guarantee. If you&rsquo;re not satisfied with your purchase, reach out to our customer care team within 30 days of delivery.</p>
+            <p style="margin-bottom: 0.75rem;">We&rsquo;ll listen, help and guide you through the refund process in accordance with our guarantee terms. Because discovering your moment of calm should feel just as reassuring as experiencing it.</p>
+            <p style="color: var(--color-gold-light); font-weight: 600; margin-bottom: 1.75rem;">30 Days. No Worries. Just a Little More Peace of Mind.</p>
+            <a href="#shop" class="btn btn-primary" style="padding: 1.15rem 3.2rem;">Shop Steam Eye Mask</a>
           </div>
         </div>
       </div>
@@ -3111,6 +4174,34 @@
         document.getElementById('buy-now-btn').textContent = `Buy Now \u2014 $${total}`;
       }
     }
+
+    // Inline "Join the moment of calm" Email Capture wired to /api/subscribe
+    document.addEventListener('DOMContentLoaded', () => {
+      const calmForm = document.getElementById('calmSignupForm');
+      if (!calmForm) return;
+      calmForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const emailInput = document.getElementById('calmSignupEmail');
+        const btn = document.getElementById('calmSignupBtn');
+        const msg = document.getElementById('calmSignupMsg');
+        const email = emailInput.value.trim();
+        if (!email) return;
+        btn.disabled = true;
+        btn.textContent = 'Joining...';
+        try {
+          await fetch('/api/subscribe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, source: 'faq_moment_of_calm' })
+          });
+        } catch (_) {}
+        emailInput.value = '';
+        btn.disabled = false;
+        btn.textContent = 'Joined';
+        msg.textContent = 'Welcome to Soothe & Drift! You are on the list for restocks & calm updates.';
+        msg.style.display = 'block';
+      });
+    });
   </script>
 
   <!-- Discount Popup Form Markup -->
