@@ -1964,6 +1964,33 @@
     .shop-top-hero {
       padding: 132px 0 56px;
       position: relative;
+      overflow: hidden;
+    }
+    .shop-hero-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .shop-hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(2, 5, 11, 0.55) 0%, rgba(2, 5, 11, 0.4) 55%, rgba(2, 5, 11, 0.96) 100%),
+        linear-gradient(90deg, rgba(2, 5, 11, 0.82) 0%, rgba(2, 5, 11, 0.5) 55%, rgba(2, 5, 11, 0.65) 100%);
+      pointer-events: none;
+    }
+    .shop-top-hero > .container {
+      position: relative;
+      z-index: 2;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shop-hero-bg-video { display: none; }
     }
     .shop-hero-grid {
       display: grid;
@@ -2179,8 +2206,12 @@
   </header>
 
   <main>
-    <!-- 0. TOP HERO SECTION (Client Wireframe Layout) -->
+    <!-- 0. TOP HERO SECTION (Client Wireframe Layout + Background Video) -->
     <section class="shop-top-hero" id="top">
+      <video class="shop-hero-bg-video" autoplay loop muted playsinline preload="auto" poster="storyboard/Artboard-1.jpg" aria-hidden="true">
+        <source src="Hero Section background Video.mp4" type="video/mp4">
+      </video>
+      <div class="shop-hero-bg-overlay" aria-hidden="true"></div>
       <div class="container">
         <div class="shop-hero-grid">
           <div class="shop-hero-left">
