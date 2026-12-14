@@ -2180,21 +2180,35 @@
     }
     .sd-head {
       text-align: center;
-      max-width: 780px;
+      max-width: 100%;
       margin: 0 auto 3rem;
     }
     .sd-head h2 {
       font-family: var(--font-serif);
-      font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+      font-size: clamp(1.1rem, 2.7vw, 2.65rem);
       font-weight: 400;
       color: var(--color-text-bright);
-      line-height: 1.12;
+      line-height: 1.15;
       margin-bottom: 0.85rem;
+      white-space: nowrap;
+    }
+    .sd-head h2.title-wide {
+      font-size: clamp(0.82rem, 2.15vw, 2.25rem);
     }
     .sd-head p {
       color: var(--color-text-main);
       font-size: 1rem;
       line-height: 1.72;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+    .dtc-title {
+      white-space: nowrap;
+      font-size: clamp(1.45rem, 2.4vw, 2.35rem) !important;
+    }
+    #guarantee .cta-inner-text h2 {
+      white-space: nowrap;
+      font-size: clamp(1.15rem, 2.8vw, 2.45rem);
     }
     .sd-cta-wrap {
       text-align: center;
@@ -3169,7 +3183,7 @@
       <div class="container">
         <div class="sd-head">
           <div class="tagline centered">Simple Self-Care for Modern Lifestyles</div>
-          <h2>We&rsquo;re Excited to Show You What a <span class="highlight">Luxurious Pause</span> Can Be</h2>
+          <h2 class="title-wide">We&rsquo;re Excited to Show You What a <span class="highlight">Luxurious Pause</span> Can Be</h2>
         </div>
 
         <div class="lifestyle-5grid">
@@ -3909,7 +3923,7 @@
       <div class="container">
         <div class="sd-head">
           <div class="tagline centered">Thoughtful Gift Choice</div>
-          <h2>Individually wrapped, <span class="highlight"><em>so one pack fills several stockings.</em></span></h2>
+          <h2 class="title-wide">Individually wrapped, <span class="highlight"><em>so one pack fills several stockings.</em></span></h2>
           <p>From screen recovery, dry eyes, long flights to thoughtful anniversary, birthday, and holiday gifting &mdash; Share the gift of true rest.</p>
         </div>
 
@@ -4027,12 +4041,12 @@
     <!-- 13. 30-DAY HAPPINESS GUARANTEE (PDF Page 10) -->
     <section class="final-cta-section" id="guarantee">
       <div class="container final-cta-container">
-        <div class="moon-large-glow reveal-fade-up" style="max-width: 780px; width: 100%; height: auto; min-height: 460px; padding: 3.5rem 2.25rem; border-radius: 32px;">
+        <div class="moon-large-glow reveal-fade-up" style="max-width: 860px; width: 100%; height: auto; min-height: 460px; padding: 3.5rem 2.25rem; border-radius: 32px;">
           <div class="moon-large"></div>
           <div class="cta-moon-orbit"></div>
-          <div class="cta-inner-text" style="max-width: 620px;">
+          <div class="cta-inner-text" style="max-width: 760px;">
             <div class="tagline centered" style="margin-bottom: 0.75rem;">30-Day Guarantee</div>
-            <h2>Your Happiness Matters.<br><span class="highlight">That&rsquo;s Our Promise.</span></h2>
+            <h2>Your Happiness Matters. <span class="highlight">That&rsquo;s Our Promise.</span></h2>
             <p style="margin-bottom: 0.75rem;">We want every SOOTHE &amp; DRIFT moment to feel special. That&rsquo;s why we offer a 30-Day Happiness Guarantee. If you&rsquo;re not satisfied with your purchase, reach out to our customer care team within 30 days of delivery.</p>
             <p style="margin-bottom: 0.75rem;">We&rsquo;ll listen, help and guide you through the refund process in accordance with our guarantee terms. Because discovering your moment of calm should feel just as reassuring as experiencing it.</p>
             <p style="color: var(--color-gold-light); font-weight: 600; margin-bottom: 1.75rem;">30 Days. No Worries. Just a Little More Peace of Mind.</p>

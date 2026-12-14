@@ -1346,6 +1346,22 @@
       color: var(--color-gold-light);
       font-weight: 600;
     }
+    .about-title-block h1,
+    .story-card-text h2,
+    .details-section h2,
+    .cta-inner-text h2 {
+      white-space: nowrap;
+    }
+    .about-title-block h1 {
+      font-size: clamp(1.6rem, 4.2vw, 3.6rem);
+    }
+    .story-card-text h2,
+    .details-section h2 {
+      font-size: clamp(1.15rem, 2.35vw, 2.35rem) !important;
+    }
+    .cta-inner-text h2 {
+      font-size: clamp(1.4rem, 3.2vw, 2.8rem);
+    }
     @media (max-width: 1024px) {
       .pillars-4grid { grid-template-columns: repeat(2, 1fr); }
     }
@@ -1452,9 +1468,9 @@
     <!-- 4. THOUGHTFULLY MADE FOR EVERYDAY MOMENTS. (PDF Pages 11-12) -->
     <section class="details-section" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04);">
       <div class="container">
-        <div style="text-align: center; max-width: 680px; margin: 0 auto 3.5rem;">
+        <div style="text-align: center; max-width: 100%; margin: 0 auto 3.5rem;">
           <div class="tagline">Our Pillars</div>
-          <h2 style="font-size: clamp(2rem, 5vw, 2.8rem);">Thoughtfully Made for <span class="highlight">Everyday Moments.</span></h2>
+          <h2>Thoughtfully Made for <span class="highlight">Everyday Moments.</span></h2>
           <p style="color: var(--color-text-muted); font-size: 1rem; margin-top: 0.75rem;">At SOOTHE &amp; DRIFT, we are inspired by the little things that make a difference.</p>
         </div>
 
@@ -1526,7 +1542,7 @@
           <div class="moon-large"></div>
           <div class="cta-moon-orbit"></div>
           <div class="cta-inner-text">
-            <h2>Better Rest.<br><span class="highlight">Brighter People.</span></h2>
+            <h2>Better Rest. <span class="highlight">Brighter People.</span></h2>
             <p>Experience soothing, air-activated moist steam warmth anywhere, anytime.</p>
             <a href="index.html#shop" class="btn btn-primary" style="padding: 1.25rem 3.5rem;">Shop Steam Eye Mask</a>
           </div>
