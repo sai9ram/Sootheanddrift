@@ -2724,6 +2724,183 @@
       gap: 1.25rem;
     }
 
+    /* 8B. Custom Luxury Comparison Table (Why Soothe & Drift Beats Ordinary Masks) */
+    .compare-board {
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 26px;
+      background: linear-gradient(180deg, rgba(11, 22, 42, 0.72) 0%, rgba(5, 11, 22, 0.88) 100%);
+      border: 1px solid rgba(229, 192, 123, 0.24);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .compare-head {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      background: rgba(2, 5, 11, 0.78);
+      border-bottom: 1px solid rgba(229, 192, 123, 0.18);
+      gap: 1rem;
+    }
+    .compare-col-title {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      text-align: center;
+    }
+    .compare-col-title.sd-win {
+      color: var(--color-gold-light);
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .compare-col-title.sd-win::before {
+      content: "\2726";
+      color: var(--color-gold);
+      font-size: 0.9rem;
+    }
+    .compare-col-title.sd-other {
+      color: var(--color-text-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .compare-vs-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+      color: #02050b;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 24px rgba(229, 192, 123, 0.35);
+    }
+    .compare-rows {
+      display: flex;
+      flex-direction: column;
+    }
+    .compare-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: background 0.25s ease;
+    }
+    .compare-row:last-child {
+      border-bottom: none;
+    }
+    .compare-row:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .compare-cell {
+      padding: 1.45rem 1.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.1rem;
+    }
+    .compare-cell.sd-cell {
+      background: linear-gradient(90deg, rgba(229, 192, 123, 0.09) 0%, rgba(229, 192, 123, 0.02) 100%);
+      border-right: 1px solid rgba(229, 192, 123, 0.16);
+    }
+    .compare-cell-main {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .compare-icon {
+      width: 46px;
+      height: 46px;
+      min-width: 46px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .compare-cell.sd-cell .compare-icon {
+      background: rgba(229, 192, 123, 0.14);
+      border: 1px solid rgba(229, 192, 123, 0.45);
+      color: var(--color-gold-light);
+    }
+    .compare-cell.other-cell .compare-icon {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--color-text-muted);
+    }
+    .compare-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+    .compare-text strong {
+      display: block;
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+    .compare-cell.sd-cell .compare-text strong {
+      color: var(--color-text-bright);
+    }
+    .compare-cell.other-cell .compare-text strong {
+      color: var(--color-text-main);
+    }
+    .compare-text span {
+      display: block;
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: var(--color-text-muted);
+    }
+    .compare-status {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .compare-status.yes {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      color: #4ade80;
+    }
+    .compare-status.no {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #f87171;
+    }
+    .compare-mobile-tag {
+      display: none;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+    @media (max-width: 780px) {
+      .compare-head { display: none; }
+      .compare-row { grid-template-columns: 1fr; }
+      .compare-cell { padding: 1.15rem 1.25rem; }
+      .compare-cell.sd-cell {
+        border-right: none;
+        border-bottom: 1px dashed rgba(229, 192, 123, 0.18);
+      }
+      .compare-mobile-tag { display: block; }
+      .compare-cell.sd-cell .compare-mobile-tag { color: var(--color-gold); }
+      .compare-cell.other-cell .compare-mobile-tag { color: var(--color-text-muted); }
+    }
+
     /* 9. FAQ Accordion & Join the Moment of Calm Bar */
     .faq-wrap {
       max-width: 820px;
@@ -3545,7 +3722,7 @@
       </div>
     </section>
 
-    <!-- 8. THE CLEAR CHOICE — COMPARISON CHART (PDF Page 6) -->
+    <!-- 8. THE CLEAR CHOICE — CUSTOM COMPARISON TABLE (PDF Page 6) -->
     <section class="sd-section" id="comparison">
       <div class="container">
         <div class="sd-head">
@@ -3554,8 +3731,164 @@
           <p>No microwave prep, no charging cables, and no bacteria-trapping reusable pads&mdash;just clean, air-activated relief ready whenever you are.</p>
         </div>
 
-        <div class="showcase-frame narrow">
-          <img src="listing-images/5.jpg" alt="Why Soothe & Drift vs Other Warm Eye Masks" width="1080" height="1080" loading="lazy" decoding="async">
+        <div class="compare-board" role="table" aria-label="Soothe & Drift vs Other Warm Eye Masks">
+          <div class="compare-head" role="row">
+            <div class="compare-col-title sd-win" role="columnheader">Soothe &amp; Drift</div>
+            <div class="compare-vs-badge" aria-hidden="true">VS</div>
+            <div class="compare-col-title sd-other" role="columnheader">Other Warm Eye Masks</div>
+          </div>
+
+          <div class="compare-rows" role="rowgroup">
+            <!-- Row 1 -->
+            <div class="compare-row" role="row">
+              <div class="compare-cell sd-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/><path d="M12 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/><path d="M16 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
+                    <strong>Self-Heating</strong>
+                    <span>Gentle, consistent warmth &mdash; Air Activated in Seconds</span>
+                  </div>
+                </div>
+                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
+              </div>
+              <div class="compare-cell other-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><rect x="6" y="9" width="8" height="6" rx="1"/><line x1="18" y1="9" x2="18" y2="9.01"/><line x1="18" y1="13" x2="18" y2="13.01"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
+                    <strong>Needs Charging or Microwave</strong>
+                    <span>Extra prep, not always convenient</span>
+                  </div>
+                </div>
+                <span class="compare-status no" aria-label="No">&#10005;</span>
+              </div>
+            </div>
+
+            <!-- Row 2 -->
+            <div class="compare-row" role="row">
+              <div class="compare-cell sd-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
+                    <strong>Soft &amp; Lightweight</strong>
+                    <span>Ultra-comfortable fit for any position</span>
+                  </div>
+                </div>
+                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
+              </div>
+              <div class="compare-cell other-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
+                    <strong>Bulky &amp; Less Comfortable</strong>
+                    <span>Heavier material, can feel tight</span>
+                  </div>
+                </div>
+                <span class="compare-status no" aria-label="No">&#10005;</span>
+              </div>
+            </div>
+
+            <!-- Row 3 -->
+            <div class="compare-row" role="row">
+              <div class="compare-cell sd-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
+                    <strong>Travel Friendly</strong>
+                    <span>No cords, no charging, use anywhere</span>
+                  </div>
+                </div>
+                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
+              </div>
+              <div class="compare-cell other-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
+                    <strong>Not Travel Friendly</strong>
+                    <span>May require power source or accessories</span>
+                  </div>
+                </div>
+                <span class="compare-status no" aria-label="No">&#10005;</span>
+              </div>
+            </div>
+
+            <!-- Row 4 -->
+            <div class="compare-row" role="row">
+              <div class="compare-cell sd-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
+                    <strong>Relieves Puffy Eyes</strong>
+                    <span>Soothes tired, dry and strained eyes</span>
+                  </div>
+                </div>
+                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
+              </div>
+              <div class="compare-cell other-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
+                    <strong>Limited Relief</strong>
+                    <span>Inconsistent warmth, less effective</span>
+                  </div>
+                </div>
+                <span class="compare-status no" aria-label="No">&#10005;</span>
+              </div>
+            </div>
+
+            <!-- Row 5 -->
+            <div class="compare-row" role="row">
+              <div class="compare-cell sd-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
+                    <strong>Clean &amp; Ready to Use</strong>
+                    <span>Individually sealed, single-use for hygiene</span>
+                  </div>
+                </div>
+                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
+              </div>
+              <div class="compare-cell other-cell" role="cell">
+                <div class="compare-cell-main">
+                  <div class="compare-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  </div>
+                  <div class="compare-text">
+                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
+                    <strong>Reusable, Needs Cleaning</strong>
+                    <span>Can trap bacteria, requires maintenance</span>
+                  </div>
+                </div>
+                <span class="compare-status no" aria-label="No">&#10005;</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="sd-cta-wrap">
