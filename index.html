@@ -3353,9 +3353,9 @@
             </div>
 
             <div class="dtc-price-row">
-              <span class="dtc-price-now" id="total-price">$24</span>
-              <span class="dtc-price-was" id="compare-price">$32</span>
-              <span class="dtc-save-pill" id="save-pill">Free US Shipping</span>
+              <span class="dtc-price-now" id="total-price">$42</span>
+              <span class="dtc-price-was" id="compare-price">$48</span>
+              <span class="dtc-save-pill" id="save-pill">Save $6 &middot; Free US Shipping</span>
             </div>
 
             <div class="dtc-benefits">
@@ -3369,7 +3369,7 @@
 
             <!-- Radio Bundle Tiers -->
             <div class="dtc-tier-list">
-              <button type="button" class="dtc-tier pack-option active" data-pack="1" data-price="24" data-was="32" data-label="1 Box (15 Masks)" onclick="selectPack(1)">
+              <button type="button" class="dtc-tier pack-option" data-pack="1" data-price="24" data-was="32" data-label="1 Box (15 Masks)" onclick="selectPack(1)">
                 <div class="dtc-tier-left">
                   <span class="dtc-radio"></span>
                   <div>
@@ -3380,7 +3380,7 @@
                 <strong style="color:var(--color-gold-light); font-size:1.08rem;">$24</strong>
               </button>
 
-              <button type="button" class="dtc-tier pack-option" data-pack="2" data-price="42" data-was="48" data-label="2 Boxes (30 Masks)" onclick="selectPack(2)">
+              <button type="button" class="dtc-tier pack-option active" data-pack="2" data-price="42" data-was="48" data-label="2 Boxes (30 Masks)" onclick="selectPack(2)">
                 <span class="dtc-tier-badge">Most Popular &middot; Save $6</span>
                 <div class="dtc-tier-left">
                   <span class="dtc-radio"></span>
@@ -3411,51 +3411,10 @@
               </button>
             </div>
 
-            <!-- Optional Add-ons -->
-            <div class="config-strip-list">
-              <label class="config-strip" id="strip-gift">
-                <div class="strip-meta">
-                  <div class="strip-icon-box">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line></svg>
-                  </div>
-                  <div class="strip-details">
-                    <span class="strip-name">Signature Gift Box &amp; Ribbon</span>
-                    <span class="strip-desc">Navy &amp; gold presentation box for gifting.</span>
-                  </div>
-                </div>
-                <div class="strip-action-zone">
-                  <span class="strip-price">+$5</span>
-                  <div class="hud-switch">
-                    <input type="checkbox" id="add-gift" value="5" onchange="updateSummary()">
-                    <span class="hud-slider"></span>
-                  </div>
-                </div>
-              </label>
-
-              <label class="config-strip" id="strip-case">
-                <div class="strip-meta">
-                  <div class="strip-icon-box">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
-                  </div>
-                  <div class="strip-details">
-                    <span class="strip-name">Flight Carry-On Pouch</span>
-                    <span class="strip-desc">Holds 5 sachets for flights &amp; travel.</span>
-                  </div>
-                </div>
-                <div class="strip-action-zone">
-                  <span class="strip-price">+$6</span>
-                  <div class="hud-switch">
-                    <input type="checkbox" id="add-case" value="6" onchange="updateSummary()">
-                    <span class="hud-slider"></span>
-                  </div>
-                </div>
-              </label>
-            </div>
-
             <!-- Dual Action Buttons -->
             <div class="dtc-cta-stack">
               <button type="button" class="dtc-btn-cart" onclick="addSelectionToCart()">Add to Cart</button>
-              <button type="button" class="dtc-btn-buy" id="buy-now-btn" onclick="instantCheckout()">Buy Now &mdash; $24</button>
+              <button type="button" class="dtc-btn-buy" id="buy-now-btn" onclick="instantCheckout()">Buy Now &mdash; $42</button>
             </div>
 
             <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.65rem;">
@@ -4085,7 +4044,7 @@
     <div class="sticky-atc-inner">
       <div>
         <strong style="color:#fff; font-size:0.92rem; display:block;">Soothe &amp; Drift&trade; Steam Eye Mask</strong>
-        <span id="stickyPackText" style="color:var(--color-gold); font-size:0.78rem;">1 Box (15 Masks) &middot; $24</span>
+        <span id="stickyPackText" style="color:var(--color-gold); font-size:0.78rem;">2 Boxes (30 Masks) &middot; $42</span>
       </div>
       <div style="display:flex; gap:0.6rem;">
         <button type="button" class="dtc-btn-cart" onclick="addSelectionToCart()" style="padding:0.6rem 1.1rem; font-size:0.82rem;">Add to Cart</button>
@@ -4448,10 +4407,10 @@
       }
     });
 
-    let selectedPackId = 1;
-    let selectedPackPrice = 24;
-    let selectedPackWas = 32;
-    let selectedPackLabel = '1 Box (15 Masks)';
+    let selectedPackId = 2;
+    let selectedPackPrice = 42;
+    let selectedPackWas = 48;
+    let selectedPackLabel = '2 Boxes (30 Masks)';
 
     function selectPack(packNum) {
       selectedPackId = packNum;
@@ -4460,10 +4419,15 @@
         btn.classList.toggle('active', isMatch);
         if (isMatch) {
           selectedPackPrice = parseInt(btn.dataset.price, 10);
-          selectedPackWas = parseInt(btn.dataset.was || '32', 10);
+          selectedPackWas = parseInt(btn.dataset.was || '48', 10);
           selectedPackLabel = btn.dataset.label;
         }
       });
+      const savePill = document.getElementById('save-pill');
+      if (savePill) {
+        const diff = selectedPackWas - selectedPackPrice;
+        savePill.textContent = packNum === 1 ? 'Free US Shipping' : `Save $${diff} \u00B7 Free US Shipping`;
+      }
       updateSummary();
     }
 
