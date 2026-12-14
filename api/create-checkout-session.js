@@ -96,7 +96,7 @@ module.exports = async (req, res) => {
         enabled: true
       },
       success_url: `${origin}/success.html?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${origin}/shop.html`,
+      cancel_url: `${origin}/`,
       metadata: {
         items: JSON.stringify(requestedItems),
         discountClaimed: String(discountClaimed)

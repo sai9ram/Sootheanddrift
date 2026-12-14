@@ -1,4 +1,11 @@
 {
+  "redirects": [
+    {
+      "source": "/shop.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)\\.(jpg|jpeg|png|webp|svg|ico|mp4)",

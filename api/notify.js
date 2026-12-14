@@ -48,7 +48,7 @@ module.exports = async (req, res) => {
             <div style="font-family: Arial, sans-serif; background:#02050b; color:#f6ebd0; padding:32px; border-radius:16px;">
               <h2 style="color:#e5c07b; margin-top:0;">Soothe &amp; Drift&trade;</h2>
               <p style="color:#d1d5db; line-height:1.7; white-space:pre-line;">${message}</p>
-              <a href="https://soothe-and-drift.vercel.app/shop.html" style="display:inline-block; margin-top:16px; padding:12px 24px; background:#e5c07b; color:#02050b; font-weight:bold; text-decoration:none; border-radius:999px;">Shop Steam Eye Mask</a>
+              <a href="https://soothe-and-drift.vercel.app/" style="display:inline-block; margin-top:16px; padding:12px 24px; background:#e5c07b; color:#02050b; font-weight:bold; text-decoration:none; border-radius:999px;">Shop Steam Eye Mask</a>
             </div>
           `
         })

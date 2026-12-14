@@ -56,7 +56,7 @@ module.exports = async (req, res) => {
             <div style="font-family: Arial, sans-serif; background:#02050b; color:#f6ebd0; padding:32px; border-radius:16px;">
               <h1 style="color:#e5c07b; margin-top:0;">Welcome to Soothe &amp; Drift&trade;</h1>
               <p style="color:#d1d5db; line-height:1.6;">Enjoy <strong>15% OFF</strong> your first Self-Heating Steam Eye Mask order with code <strong style="color:#e5c07b;">DRIFT15</strong>.</p>
-              <a href="https://soothe-and-drift.vercel.app/shop.html" style="display:inline-block; margin-top:16px; padding:12px 24px; background:#e5c07b; color:#02050b; font-weight:bold; text-decoration:none; border-radius:999px;">Shop 15-Pack Now</a>
+              <a href="https://soothe-and-drift.vercel.app/" style="display:inline-block; margin-top:16px; padding:12px 24px; background:#e5c07b; color:#02050b; font-weight:bold; text-decoration:none; border-radius:999px;">Shop 15-Pack Now</a>
             </div>
           `
         })
