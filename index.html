@@ -2301,18 +2301,31 @@
     }
     .occasion-strip {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.65rem 1.25rem;
-      padding: 0.95rem 1.5rem;
+      flex-wrap: nowrap;
+      justify-content: safe center;
+      gap: 1.35rem;
+      padding: 0.95rem 1.35rem;
       border-radius: 14px;
       background: rgba(2, 5, 11, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--color-text-main);
       font-size: 0.82rem;
       font-weight: 500;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      cursor: grab;
+      user-select: none;
+    }
+    .occasion-strip::-webkit-scrollbar {
+      display: none;
+    }
+    .occasion-strip.dragging {
+      cursor: grabbing;
     }
     .occasion-strip span {
+      flex: 0 0 auto;
+      white-space: nowrap;
       display: inline-flex;
       align-items: center;
       gap: 0.45rem;
@@ -4554,10 +4567,9 @@
       }
     }
 
-    // Inline "Join the moment of calm" Email Capture + Desktop Drag-Scroll for Feature Circles
+    // Inline "Join the moment of calm" Email Capture + Desktop Drag-Scroll for Horizontal Strips
     document.addEventListener('DOMContentLoaded', () => {
-      const strip = document.querySelector('.feature-circles-grid');
-      if (strip) {
+      document.querySelectorAll('.feature-circles-grid, .occasion-strip').forEach((strip) => {
         let isDown = false, startX = 0, scrollLeft = 0;
         strip.addEventListener('mousedown', (e) => {
           isDown = true; strip.classList.add('dragging');
@@ -4570,7 +4582,7 @@
           e.preventDefault();
           strip.scrollLeft = scrollLeft - (e.pageX - strip.offsetLeft - startX) * 1.4;
         });
-      }
+      });
       const calmForm = document.getElementById('calmSignupForm');
       if (!calmForm) return;
       calmForm.addEventListener('submit', async (e) => {
