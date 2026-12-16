@@ -3186,9 +3186,6 @@
         <a href="#shop" class="btn btn-primary btn-sm mobile-shop-btn">Shop Now</a>
       </nav>
       <div class="header-actions">
-        <button type="button" class="cart-trigger-btn" onclick="openCart()" aria-label="Open Cart">
-          Cart <span class="cart-count-pill" id="headerCartCount">0</span>
-        </button>
         <a href="#shop" class="btn btn-primary btn-sm">Shop Now</a>
         <button class="mobile-toggle" aria-label="Toggle Menu" id="mobileToggle">
           <span></span>
@@ -3548,15 +3545,9 @@
               </button>
             </div>
 
-            <!-- Dual Action Buttons -->
-            <div class="dtc-cta-stack">
-              <button type="button" class="dtc-btn-cart" onclick="addSelectionToCart()">Add to Cart</button>
-              <button type="button" class="dtc-btn-buy" id="buy-now-btn" onclick="instantCheckout()">Buy Now &mdash; $42</button>
-            </div>
-
-            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.65rem;">
-              <span style="font-size:0.74rem; color:var(--color-text-muted);">Apple Pay &middot; Google Pay &middot; Visa &middot; Mastercard &middot; Amex &middot; Discover &middot; Klarna &middot; Afterpay &middot; PayPal &middot; ACH</span>
-              <a href="https://www.amazon.com/Unscented-Minutes-Warmth-Friendly-Breathable/dp/B0HBTF62ZV/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vtKydHRlMcwiglaWHAw6jQVGBY7INbyYyyyQQDvlgxRegn7zXW_IoBVR30egV5yOTKK6SFL5rbDS52LTT1Ud2CAkxAIBjYNbf4qidwwR8X0k5kLNn7bdRSO6viE970VjhWyBqkbOULE73kxF3UdNDHum3TLD0N7byTU4dSxe91I38UqwdLv-MkvqQpgCz13uR_jLXc-dxS6copuDl1ZfCduQF8Qh0knqJe2KbennwORZ2kUpcdWhmLG1AP2Tln3WclUnVIb-YZOA2i858_twRpDPMCi506LvlVWo5y5E8Vk.uUMlaBz6FwfnRR4560pK6v8s4Dz1OtTQ7D6qdtE7Yq0&dib_tag=se&keywords=Soothe+%26+Drift&qid=1795584141&sr=8-1" target="_blank" rel="noopener noreferrer" style="font-size:0.8rem; color:var(--color-gold); text-decoration:none; font-weight:600;">Or Buy on Amazon &nearr;</a>
+            <!-- Primary Buy Now CTA (Amazon Direct) -->
+            <div style="width:100%;">
+              <a href="https://www.amazon.com/Unscented-Minutes-Warmth-Friendly-Breathable/dp/B0HBTF62ZV/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vtKydHRlMcwiglaWHAw6jQVGBY7INbyYyyyQQDvlgxRegn7zXW_IoBVR30egV5yOTKK6SFL5rbDS52LTT1Ud2CAkxAIBjYNbf4qidwwR8X0k5kLNn7bdRSO6viE970VjhWyBqkbOULE73kxF3UdNDHum3TLD0N7byTU4dSxe91I38UqwdLv-MkvqQpgCz13uR_jLXc-dxS6copuDl1ZfCduQF8Qh0knqJe2KbennwORZ2kUpcdWhmLG1AP2Tln3WclUnVIb-YZOA2i858_twRpDPMCi506LvlVWo5y5E8Vk.uUMlaBz6FwfnRR4560pK6v8s4Dz1OtTQ7D6qdtE7Yq0&dib_tag=se&keywords=Soothe+%26+Drift&qid=1795584141&sr=8-1" target="_blank" rel="noopener noreferrer" class="dtc-btn-buy" id="buy-now-btn" style="width:100%; display:block; text-align:center; text-decoration:none;">Buy Now &mdash; $42 &nearr;</a>
             </div>
             <p id="checkout-confirm-msg" style="display: none; padding: 0.9rem 1.1rem; border-radius: 12px; background: rgba(229,192,123,0.12); border: 1px solid rgba(229,192,123,0.4); color: var(--color-gold-light); font-size: 0.85rem;"></p>
 
@@ -4006,7 +3997,7 @@
               <h3 style="margin-top:0.2rem;">1 Pack &mdash; $24</h3>
               <p>Two weeks of soothing evening relief ($1.60/session) with Free US Shipping.</p>
             </div>
-            <button type="button" class="dtc-btn-cart" onclick="selectPack(1); addSelectionToCart();" style="width:100%;">Add 1 Pack to Cart</button>
+            <a href="https://www.amazon.com/Unscented-Minutes-Warmth-Friendly-Breathable/dp/B0HBTF62ZV/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vtKydHRlMcwiglaWHAw6jQVGBY7INbyYyyyQQDvlgxRegn7zXW_IoBVR30egV5yOTKK6SFL5rbDS52LTT1Ud2CAkxAIBjYNbf4qidwwR8X0k5kLNn7bdRSO6viE970VjhWyBqkbOULE73kxF3UdNDHum3TLD0N7byTU4dSxe91I38UqwdLv-MkvqQpgCz13uR_jLXc-dxS6copuDl1ZfCduQF8Qh0knqJe2KbennwORZ2kUpcdWhmLG1AP2Tln3WclUnVIb-YZOA2i858_twRpDPMCi506LvlVWo5y5E8Vk.uUMlaBz6FwfnRR4560pK6v8s4Dz1OtTQ7D6qdtE7Yq0&dib_tag=se&keywords=Soothe+%26+Drift&qid=1795584141&sr=8-1" target="_blank" rel="noopener noreferrer" class="dtc-btn-cart" style="width:100%; display:block; text-align:center; text-decoration:none;">Buy Now &nearr;</a>
           </div>
 
           <div class="dtc-glass-card" style="position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:1rem; border-color:var(--color-gold); background:linear-gradient(180deg, rgba(229,192,123,0.12) 0%, rgba(11,22,42,0.85) 100%); box-shadow:0 24px 60px rgba(0,0,0,0.5);">
@@ -4019,7 +4010,7 @@
               <h3 style="margin-top:0.2rem;">2 Packs &mdash; $42</h3>
               <p>30 individually sealed masks ($1.40/session). Perfect for couples or gifting.</p>
             </div>
-            <button type="button" class="dtc-btn-buy" onclick="selectPack(2); addSelectionToCart();" style="width:100%;">Add 2 Packs to Cart</button>
+            <a href="https://www.amazon.com/Unscented-Minutes-Warmth-Friendly-Breathable/dp/B0HBTF62ZV/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vtKydHRlMcwiglaWHAw6jQVGBY7INbyYyyyQQDvlgxRegn7zXW_IoBVR30egV5yOTKK6SFL5rbDS52LTT1Ud2CAkxAIBjYNbf4qidwwR8X0k5kLNn7bdRSO6viE970VjhWyBqkbOULE73kxF3UdNDHum3TLD0N7byTU4dSxe91I38UqwdLv-MkvqQpgCz13uR_jLXc-dxS6copuDl1ZfCduQF8Qh0knqJe2KbennwORZ2kUpcdWhmLG1AP2Tln3WclUnVIb-YZOA2i858_twRpDPMCi506LvlVWo5y5E8Vk.uUMlaBz6FwfnRR4560pK6v8s4Dz1OtTQ7D6qdtE7Yq0&dib_tag=se&keywords=Soothe+%26+Drift&qid=1795584141&sr=8-1" target="_blank" rel="noopener noreferrer" class="dtc-btn-buy" style="width:100%; display:block; text-align:center; text-decoration:none;">Buy Now &nearr;</a>
           </div>
 
           <div class="dtc-glass-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
@@ -4031,7 +4022,7 @@
               <h3 style="margin-top:0.2rem;">3 Packs &mdash; $58</h3>
               <p>45 masks ($1.28/session) for home, office &amp; carry-on travel.</p>
             </div>
-            <button type="button" class="dtc-btn-cart" onclick="selectPack(3); addSelectionToCart();" style="width:100%;">Add 3 Packs to Cart</button>
+            <a href="https://www.amazon.com/Unscented-Minutes-Warmth-Friendly-Breathable/dp/B0HBTF62ZV/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vtKydHRlMcwiglaWHAw6jQVGBY7INbyYyyyQQDvlgxRegn7zXW_IoBVR30egV5yOTKK6SFL5rbDS52LTT1Ud2CAkxAIBjYNbf4qidwwR8X0k5kLNn7bdRSO6viE970VjhWyBqkbOULE73kxF3UdNDHum3TLD0N7byTU4dSxe91I38UqwdLv-MkvqQpgCz13uR_jLXc-dxS6copuDl1ZfCduQF8Qh0knqJe2KbennwORZ2kUpcdWhmLG1AP2Tln3WclUnVIb-YZOA2i858_twRpDPMCi506LvlVWo5y5E8Vk.uUMlaBz6FwfnRR4560pK6v8s4Dz1OtTQ7D6qdtE7Yq0&dib_tag=se&keywords=Soothe+%26+Drift&qid=1795584141&sr=8-1" target="_blank" rel="noopener noreferrer" class="dtc-btn-cart" style="width:100%; display:block; text-align:center; text-decoration:none;">Buy Now &nearr;</a>
           </div>
         </div>
       </div>
@@ -4139,8 +4130,7 @@
         <span id="stickyPackText" style="color:var(--color-gold); font-size:0.78rem;">2 Packs (30 Masks) &middot; $42</span>
       </div>
       <div style="display:flex; gap:0.6rem;">
-        <button type="button" class="dtc-btn-cart" onclick="addSelectionToCart()" style="padding:0.6rem 1.1rem; font-size:0.82rem;">Add to Cart</button>
-        <button type="button" class="dtc-btn-buy" onclick="instantCheckout()" style="padding:0.6rem 1.2rem; font-size:0.82rem;">Buy Now</button>
+        <a href="https://www.amazon.com/Unscented-Minutes-Warmth-Friendly-Breathable/dp/B0HBTF62ZV/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vtKydHRlMcwiglaWHAw6jQVGBY7INbyYyyyQQDvlgxRegn7zXW_IoBVR30egV5yOTKK6SFL5rbDS52LTT1Ud2CAkxAIBjYNbf4qidwwR8X0k5kLNn7bdRSO6viE970VjhWyBqkbOULE73kxF3UdNDHum3TLD0N7byTU4dSxe91I38UqwdLv-MkvqQpgCz13uR_jLXc-dxS6copuDl1ZfCduQF8Qh0knqJe2KbennwORZ2kUpcdWhmLG1AP2Tln3WclUnVIb-YZOA2i858_twRpDPMCi506LvlVWo5y5E8Vk.uUMlaBz6FwfnRR4560pK6v8s4Dz1OtTQ7D6qdtE7Yq0&dib_tag=se&keywords=Soothe+%26+Drift&qid=1795584141&sr=8-1" target="_blank" rel="noopener noreferrer" class="dtc-btn-buy" style="padding:0.6rem 1.35rem; font-size:0.84rem; text-decoration:none; display:inline-block;">Buy Now &nearr;</a>
       </div>
     </div>
   </div>
@@ -4569,10 +4559,10 @@
       if (isDiscountClaimed) {
         const discountedTotal = Math.round(total * 0.85);
         document.getElementById('total-price').textContent = `$${discountedTotal}`;
-        document.getElementById('buy-now-btn').textContent = `Buy Now \u2014 $${discountedTotal}`;
+        document.getElementById('buy-now-btn').textContent = `Buy Now \u2014 $${discountedTotal} \u2197`;
       } else {
         document.getElementById('total-price').textContent = `$${total}`;
-        document.getElementById('buy-now-btn').textContent = `Buy Now \u2014 $${total}`;
+        document.getElementById('buy-now-btn').textContent = `Buy Now \u2014 $${total} \u2197`;
       }
     }
 
