@@ -2653,7 +2653,8 @@
       aspect-ratio: 4 / 3;
       overflow: hidden;
     }
-    .ritual-photo-stage img {
+    .ritual-photo-stage img,
+    .ritual-photo-stage video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -3721,19 +3722,25 @@
         <div class="ritual-photo-3grid">
           <div class="ritual-photo-card">
             <div class="ritual-photo-stage">
-              <img src="Person_showcasing_product_pouch_2K_202608201551.jpeg" alt="Step 1: Open Soothe & Drift Sachet" loading="lazy" decoding="async">
+              <video autoplay loop muted playsinline preload="metadata" poster="Person_showcasing_product_pouch_2K_202608201551.jpeg">
+                <source src="OPEN.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="ritual-photo-bar">OPEN</div>
           </div>
           <div class="ritual-photo-card">
             <div class="ritual-photo-stage">
-              <img src="Woman_relaxing_with_eye_mask_202608211242.jpeg" alt="Step 2: Wear the Self-Heating Mask" loading="lazy" decoding="async">
+              <video autoplay loop muted playsinline preload="metadata" poster="Woman_relaxing_with_eye_mask_202608211242.jpeg">
+                <source src="WEAR.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="ritual-photo-bar">WEAR</div>
           </div>
           <div class="ritual-photo-card">
             <div class="ritual-photo-stage">
-              <img src="Woman_sleeping_peacefully_in_bed_202608201426.jpeg" alt="Step 3: Drift Away in Warm Steam" loading="lazy" decoding="async">
+              <video autoplay loop muted playsinline preload="metadata" poster="Woman_sleeping_peacefully_in_bed_202608201426.jpeg">
+                <source src="DRIFT AWAY.mp4" type="video/mp4">
+              </video>
             </div>
             <div class="ritual-photo-bar">DRIFT AWAY</div>
           </div>
