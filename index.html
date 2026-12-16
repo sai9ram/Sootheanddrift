@@ -2917,6 +2917,24 @@
     }
     .br-cell.br-us .br-sub-note { color: var(--color-gold-light); }
 
+    .dtc-tier-list {
+      gap: 0.6rem !important;
+    }
+    .dtc-tier {
+      padding: 0.72rem 1rem !important;
+      border-radius: 13px !important;
+      min-height: 0 !important;
+    }
+    .dtc-tier-badge {
+      font-size: 0.62rem !important;
+      padding: 0.16rem 0.55rem !important;
+      top: -9px !important;
+    }
+    .dtc-radio {
+      width: 17px !important;
+      height: 17px !important;
+      min-width: 17px !important;
+    }
     /* 9-Thumb Horizontal Strip for Product Gallery */
     .dtc-buy-grid > *,
     .dtc-gallery,
@@ -3495,31 +3513,25 @@
               <span><b>&#10004;</b> Pure Relaxation.</span>
             </div>
 
-            <!-- Radio Bundle Tiers -->
+            <!-- Radio Bundle Tiers (Minimal Compact Tabs) -->
             <div class="dtc-tier-list">
               <button type="button" class="dtc-tier pack-option" data-pack="1" data-price="24" data-was="32" data-label="1 Pack (15 Masks)" onclick="selectPack(1)">
                 <div class="dtc-tier-left">
                   <span class="dtc-radio"></span>
-                  <div>
-                    <strong style="color:#fff; display:block; font-size:0.95rem;">1 Pack (15 Masks)</strong>
-                    <span style="color:var(--color-text-muted); font-size:0.78rem;">$1.60 per soothing session</span>
-                  </div>
+                  <strong style="color:#fff; font-size:0.9rem; font-weight:600;">1 Pack <span style="color:var(--color-text-muted); font-weight:400; font-size:0.8rem;">(15 Masks)</span></strong>
                 </div>
-                <strong style="color:var(--color-gold-light); font-size:1.08rem;">$24</strong>
+                <strong style="color:var(--color-gold-light); font-size:0.98rem;">$24</strong>
               </button>
 
               <button type="button" class="dtc-tier pack-option active" data-pack="2" data-price="42" data-was="48" data-label="2 Packs (30 Masks)" onclick="selectPack(2)">
                 <span class="dtc-tier-badge">Most Popular &middot; Save $6</span>
                 <div class="dtc-tier-left">
                   <span class="dtc-radio"></span>
-                  <div>
-                    <strong style="color:#fff; display:block; font-size:0.95rem;">2 Packs (30 Masks)</strong>
-                    <span style="color:var(--color-text-muted); font-size:0.78rem;">$1.40 per session &middot; Perfect for couples</span>
-                  </div>
+                  <strong style="color:#fff; font-size:0.9rem; font-weight:600;">2 Packs <span style="color:var(--color-text-muted); font-weight:400; font-size:0.8rem;">(30 Masks)</span></strong>
                 </div>
-                <div style="text-align:right;">
-                  <span style="color:var(--color-text-muted); text-decoration:line-through; font-size:0.8rem; margin-right:5px;">$48</span>
-                  <strong style="color:var(--color-gold-light); font-size:1.08rem;">$42</strong>
+                <div style="text-align:right; white-space:nowrap;">
+                  <span style="color:var(--color-text-muted); text-decoration:line-through; font-size:0.78rem; margin-right:5px;">$48</span>
+                  <strong style="color:var(--color-gold-light); font-size:0.98rem;">$42</strong>
                 </div>
               </button>
 
@@ -3527,14 +3539,11 @@
                 <span class="dtc-tier-badge">Best Value &middot; Save $14</span>
                 <div class="dtc-tier-left">
                   <span class="dtc-radio"></span>
-                  <div>
-                    <strong style="color:#fff; display:block; font-size:0.95rem;">3 Packs (45 Masks)</strong>
-                    <span style="color:var(--color-text-muted); font-size:0.78rem;">$1.28 per session &middot; Priority Shipping</span>
-                  </div>
+                  <strong style="color:#fff; font-size:0.9rem; font-weight:600;">3 Packs <span style="color:var(--color-text-muted); font-weight:400; font-size:0.8rem;">(45 Masks)</span></strong>
                 </div>
-                <div style="text-align:right;">
-                  <span style="color:var(--color-text-muted); text-decoration:line-through; font-size:0.8rem; margin-right:5px;">$72</span>
-                  <strong style="color:var(--color-gold-light); font-size:1.08rem;">$58</strong>
+                <div style="text-align:right; white-space:nowrap;">
+                  <span style="color:var(--color-text-muted); text-decoration:line-through; font-size:0.78rem; margin-right:5px;">$72</span>
+                  <strong style="color:var(--color-gold-light); font-size:0.98rem;">$58</strong>
                 </div>
               </button>
             </div>
