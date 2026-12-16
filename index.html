@@ -3140,6 +3140,199 @@
       .moon-large { width: 280px !important; height: 280px !important; }
       .cta-moon-orbit { width: 320px !important; height: 320px !important; }
     }
+
+    /* ============================================================
+       BODY RESTORE-STYLE MYSTERY GIFT POPUP (MIDNIGHT & GOLD)
+       ============================================================ */
+    .discount-popup-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(2, 5, 11, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .discount-popup-overlay.active { opacity: 1; }
+    .discount-popup-card.mystery-card {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      background: radial-gradient(circle at 50% 18%, rgba(22, 42, 78, 0.96) 0%, rgba(5, 11, 22, 0.98) 72%);
+      border: 1px solid rgba(229, 192, 123, 0.34);
+      border-radius: 26px;
+      padding: 2rem 1.65rem 1.7rem;
+      text-align: center;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.72), 0 0 40px rgba(229, 192, 123, 0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+    .mystery-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 1.25rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .mystery-close:hover {
+      background: rgba(229, 192, 123, 0.2);
+      border-color: var(--color-gold);
+      color: var(--color-gold-light);
+    }
+    .mystery-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .mystery-brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(229, 192, 123, 0.55);
+    }
+    .mystery-brand span {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--color-text-bright);
+      letter-spacing: 0.04em;
+    }
+    .mystery-pill {
+      display: inline-block;
+      padding: 0.34rem 1.05rem;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+      color: #02050b;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .mystery-heading {
+      font-family: var(--font-sans);
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      margin-bottom: 0.35rem;
+    }
+    .mystery-heading .gold-line {
+      display: block;
+      color: var(--color-gold);
+    }
+    .mystery-gift-stage {
+      width: 156px;
+      height: 156px;
+      margin: 0.25rem auto 0.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: mysteryFloat 3.6s ease-in-out infinite;
+    }
+    @keyframes mysteryFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .mystery-prompt {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--color-text-bright);
+      margin-bottom: 0.85rem;
+    }
+    .mystery-form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+    .mystery-input {
+      width: 100%;
+      padding: 0.92rem 1.2rem;
+      border-radius: 14px;
+      border: 1.5px solid rgba(229, 192, 123, 0.38);
+      background: rgba(2, 5, 11, 0.78);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mystery-input::placeholder { color: var(--color-text-muted); }
+    .mystery-input:focus {
+      border-color: var(--color-gold);
+      box-shadow: 0 0 0 3px rgba(229, 192, 123, 0.16);
+    }
+    .mystery-cta {
+      width: 100%;
+      padding: 0.96rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+      color: #02050b;
+      font-family: var(--font-sans);
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      box-shadow: 0 12px 28px rgba(229, 192, 123, 0.28);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .mystery-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(229, 192, 123, 0.4);
+    }
+    .mystery-rating {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      color: var(--color-text-main);
+    }
+    .mystery-rating .stars-g { color: #f5b942; letter-spacing: 1px; }
+    .mystery-fineprint {
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      margin-top: 0.35rem;
+    }
+    .mystery-dismiss {
+      margin-top: 0.75rem;
+      background: transparent;
+      border: none;
+      color: var(--color-text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .mystery-dismiss:hover { color: var(--color-gold-light); }
+
   </style>
 </head>
 <body>
@@ -4608,37 +4801,89 @@
     });
   </script>
 
-  <!-- Discount Popup Form Markup -->
+  <!-- Mystery Gift Discount Popup (Body Restore Style) -->
   <div id="discountPopup" class="discount-popup-overlay" aria-hidden="true" style="display: none;">
-    <div class="discount-popup-card">
-      <button class="discount-popup-close" id="closeDiscountPopup" aria-label="Close popup">&times;</button>
-      <div class="discount-popup-content">
-        <!-- Left side visual / offer display -->
-        <div class="discount-popup-brand">
-          <img src="logo-sm.jpg" alt="Soothe & Drift Logo" class="discount-popup-logo" width="64" height="64" loading="lazy" decoding="async">
-          <span class="discount-popup-badge">LIMITED TIME</span>
-          <h3 class="discount-popup-offer-title">15% OFF</h3>
-          <p class="discount-popup-offer-subtitle">YOUR FIRST SLEEP MASK SUITE</p>
-        </div>
-        <!-- Right side form -->
-        <div class="discount-popup-form-container">
-          <h4 class="discount-popup-title">Unlock Serenity</h4>
-          <p class="discount-popup-text">Join our circle. Subscribe to receive your exclusive 15% discount code and updates on sleep science.</p>
-          
-          <form id="discountForm" class="discount-form">
-            <input type="email" id="discountEmail" placeholder="Enter your email address" required aria-label="Email address" class="discount-input">
-            <button type="submit" class="discount-submit-btn">Get My 15% Off</button>
-          </form>
-          
-          <div id="discountSuccessMessage" class="discount-success-msg" style="display: none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="success-icon">
-              <polyline points="20 6 9 17 4 12"></polyline>
-            </svg>
-            <p>Your code <strong>DRIFT15</strong> is on the way to your inbox!</p>
-          </div>
-        </div>
+    <div class="discount-popup-card mystery-card">
+      <button type="button" class="mystery-close" id="closeDiscountPopup" aria-label="Close popup">&times;</button>
+
+      <div class="mystery-brand">
+        <img src="logo-sm.jpg" alt="Soothe & Drift" width="26" height="26" loading="lazy" decoding="async">
+        <span>soothe &amp; drift</span>
       </div>
+
+      <span class="mystery-pill">Welcome Gift Inside</span>
+
+      <h3 class="mystery-heading">
+        You&rsquo;ve Got A
+        <span class="gold-line">Mystery Gift</span>
+      </h3>
+
+      <div class="mystery-gift-stage" aria-hidden="true">
+        <svg viewBox="0 0 200 200" width="156" height="156" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sdBoxBody" x1="40" y1="80" x2="160" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1b3460"/>
+              <stop offset="100%" stop-color="#0b1830"/>
+            </linearGradient>
+            <linearGradient id="sdBoxLid" x1="35" y1="62" x2="165" y2="95" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#264780"/>
+              <stop offset="100%" stop-color="#102244"/>
+            </linearGradient>
+            <linearGradient id="sdGoldRibbon" x1="60" y1="30" x2="140" y2="175" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f6ebd0"/>
+              <stop offset="50%" stop-color="#e5c07b"/>
+              <stop offset="100%" stop-color="#b89858"/>
+            </linearGradient>
+          </defs>
+          <ellipse cx="100" cy="176" rx="58" ry="10" fill="rgba(229,192,123,0.16)"/>
+          <!-- Sparkles -->
+          <path d="M36 62 L39 70 L47 73 L39 76 L36 84 L33 76 L25 73 L33 70 Z" fill="#f6ebd0" opacity="0.85"/>
+          <path d="M164 56 L166 62 L172 64 L166 66 L164 72 L162 66 L156 64 L162 62 Z" fill="#e5c07b" opacity="0.9"/>
+          <circle cx="168" cy="108" r="5" fill="#e5c07b" opacity="0.35"/>
+          <circle cx="32" cy="122" r="4" fill="#f6ebd0" opacity="0.4"/>
+          <!-- Gift Box Base -->
+          <rect x="44" y="88" width="112" height="80" rx="12" fill="url(#sdBoxBody)" stroke="#e5c07b" stroke-opacity="0.45" stroke-width="1.5"/>
+          <!-- Vertical Gold Ribbon -->
+          <rect x="90" y="88" width="20" height="80" fill="url(#sdGoldRibbon)"/>
+          <!-- Gift Box Lid -->
+          <rect x="36" y="64" width="128" height="28" rx="9" fill="url(#sdBoxLid)" stroke="#e5c07b" stroke-opacity="0.55" stroke-width="1.5"/>
+          <rect x="90" y="64" width="20" height="28" fill="url(#sdGoldRibbon)"/>
+          <!-- Luxury Bow -->
+          <path d="M100 66 C82 32, 46 38, 60 64 C66 72, 86 68, 100 66 Z" fill="url(#sdGoldRibbon)"/>
+          <path d="M100 66 C118 32, 154 38, 140 64 C134 72, 114 68, 100 66 Z" fill="url(#sdGoldRibbon)"/>
+          <circle cx="100" cy="64" r="9" fill="#f6ebd0" stroke="#b89858" stroke-width="2"/>
+          <!-- Hanging ? Tag -->
+          <line x1="108" y1="68" x2="122" y2="96" stroke="#f6ebd0" stroke-width="2"/>
+          <g transform="rotate(-10 126 116)">
+            <rect x="110" y="92" width="36" height="46" rx="7" fill="#f6ebd0" stroke="#b89858" stroke-width="1.5"/>
+            <circle cx="128" cy="100" r="2.5" fill="#0b1830"/>
+            <text x="128" y="128" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="25" font-weight="800" fill="#0b1830">?</text>
+          </g>
+        </svg>
+      </div>
+
+      <p class="mystery-prompt">Enter your email to unwrap it.</p>
+
+      <form id="discountForm" class="mystery-form">
+        <input type="email" id="discountEmail" placeholder="Your email" required aria-label="Email address" class="mystery-input">
+        <button type="submit" class="mystery-cta">Unwrap my gift &#127873;</button>
+      </form>
+
+      <div id="discountSuccessMessage" class="discount-success-msg" style="display: none; margin-top: 0.75rem;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="success-icon">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <p style="color:#fff;">You unwrapped <strong style="color:var(--color-gold-light);">15% OFF</strong>! Use code <strong style="color:var(--color-gold);">DRIFT15</strong>.</p>
+      </div>
+
+      <div class="mystery-rating">
+        <span class="stars-g">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+        <span>Loved by 10,000+ sleepers</span>
+      </div>
+      <div class="mystery-fineprint">One per customer &middot; Not valid with other offers</div>
+      <button type="button" class="mystery-dismiss" onclick="document.getElementById('closeDiscountPopup').click()">No thanks, I&rsquo;ll pay full price</button>
     </div>
+  </div>
   </div>
 
   <!-- Mobile Bottom Navigation Bar -->
