@@ -2754,181 +2754,154 @@
       gap: 1.25rem;
     }
 
-    /* 8B. Custom Luxury Comparison Table (Why Soothe & Drift Beats Ordinary Masks) */
-    .compare-board {
-      max-width: 980px;
+    /* 8B. Body Restore-Style Side-by-Side Comparison Matrix (Desktop + Mobile) */
+    .br-compare-card {
+      max-width: 920px;
       margin: 0 auto;
-      border-radius: 26px;
-      background: linear-gradient(180deg, rgba(11, 22, 42, 0.72) 0%, rgba(5, 11, 22, 0.88) 100%);
+      border-radius: 24px;
+      background: linear-gradient(180deg, rgba(11, 22, 42, 0.72) 0%, rgba(5, 11, 22, 0.9) 100%);
       border: 1px solid rgba(229, 192, 123, 0.24);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
       overflow: hidden;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
     }
-    .compare-head {
+    .br-row {
       display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      padding: 1.5rem 2rem;
-      background: rgba(2, 5, 11, 0.78);
-      border-bottom: 1px solid rgba(229, 192, 123, 0.18);
-      gap: 1rem;
+      grid-template-columns: minmax(0, 1.8fr) minmax(88px, 0.85fr) minmax(88px, 0.85fr);
+      align-items: stretch;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
-    .compare-col-title {
+    .br-row:last-child { border-bottom: none; }
+    .br-head {
+      background: rgba(2, 5, 11, 0.85);
+      border-bottom: 1px solid rgba(229, 192, 123, 0.22);
+    }
+    .br-cell {
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      align-items: center;
+    }
+    .br-cell.br-feat {
+      gap: 0.9rem;
+    }
+    .br-feat-icon {
+      width: 40px;
+      height: 40px;
+      min-width: 40px;
+      border-radius: 50%;
+      background: rgba(229, 192, 123, 0.12);
+      border: 1px solid rgba(229, 192, 123, 0.35);
+      color: var(--color-gold-light);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
-      text-align: center;
     }
-    .compare-col-title.sd-win {
-      color: var(--color-gold-light);
-      font-family: var(--font-serif);
-      font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+    .br-feat-icon svg { width: 18px; height: 18px; }
+    .br-feat-copy strong {
+      display: block;
+      color: var(--color-text-bright);
+      font-size: 0.96rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      line-height: 1.3;
     }
-    .compare-col-title.sd-win::before {
-      content: "\2726";
-      color: var(--color-gold);
-      font-size: 0.9rem;
-    }
-    .compare-col-title.sd-other {
+    .br-feat-copy span {
+      display: block;
       color: var(--color-text-muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      margin-top: 0.18rem;
     }
-    .compare-vs-badge {
-      width: 44px;
-      height: 44px;
+    .br-cell.br-us {
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      background: linear-gradient(180deg, rgba(229, 192, 123, 0.15) 0%, rgba(229, 192, 123, 0.07) 100%);
+      border-left: 1px solid rgba(229, 192, 123, 0.28);
+      border-right: 1px solid rgba(229, 192, 123, 0.28);
+    }
+    .br-cell.br-them {
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.01);
+    }
+    .br-head .br-cell.br-us {
+      background: linear-gradient(180deg, rgba(229, 192, 123, 0.26) 0%, rgba(229, 192, 123, 0.14) 100%);
+    }
+    .br-brand-pill {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--color-gold-light);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+    .br-other-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--color-text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      line-height: 1.25;
+    }
+    .br-mark {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .br-mark.yes {
       background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
       color: #02050b;
-      font-weight: 800;
-      font-size: 0.82rem;
-      letter-spacing: 0.06em;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 0 24px rgba(229, 192, 123, 0.35);
+      box-shadow: 0 0 18px rgba(229, 192, 123, 0.35);
     }
-    .compare-rows {
-      display: flex;
-      flex-direction: column;
-    }
-    .compare-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-      transition: background 0.25s ease;
-    }
-    .compare-row:last-child {
-      border-bottom: none;
-    }
-    .compare-row:hover {
-      background: rgba(255, 255, 255, 0.02);
-    }
-    .compare-cell {
-      padding: 1.45rem 1.85rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1.1rem;
-    }
-    .compare-cell.sd-cell {
-      background: linear-gradient(90deg, rgba(229, 192, 123, 0.09) 0%, rgba(229, 192, 123, 0.02) 100%);
-      border-right: 1px solid rgba(229, 192, 123, 0.16);
-    }
-    .compare-cell-main {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-    .compare-icon {
-      width: 46px;
-      height: 46px;
-      min-width: 46px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .compare-cell.sd-cell .compare-icon {
-      background: rgba(229, 192, 123, 0.14);
-      border: 1px solid rgba(229, 192, 123, 0.45);
-      color: var(--color-gold-light);
-    }
-    .compare-cell.other-cell .compare-icon {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: var(--color-text-muted);
-    }
-    .compare-icon svg {
-      width: 20px;
-      height: 20px;
-    }
-    .compare-text strong {
-      display: block;
-      font-size: 0.98rem;
-      font-weight: 600;
-      margin-bottom: 0.2rem;
-    }
-    .compare-cell.sd-cell .compare-text strong {
-      color: var(--color-text-bright);
-    }
-    .compare-cell.other-cell .compare-text strong {
-      color: var(--color-text-main);
-    }
-    .compare-text span {
-      display: block;
-      font-size: 0.82rem;
-      line-height: 1.48;
-      color: var(--color-text-muted);
-    }
-    .compare-status {
-      width: 30px;
-      height: 30px;
-      min-width: 30px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 700;
-    }
-    .compare-status.yes {
-      background: rgba(34, 197, 94, 0.16);
-      border: 1px solid rgba(74, 222, 128, 0.45);
-      color: #4ade80;
-    }
-    .compare-status.no {
-      background: rgba(239, 68, 68, 0.12);
-      border: 1px solid rgba(248, 113, 113, 0.35);
+    .br-mark.no {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(248, 113, 113, 0.32);
       color: #f87171;
     }
-    .compare-mobile-tag {
-      display: none;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 0.25rem;
+    .br-sub-note {
+      font-size: 0.72rem;
+      color: var(--color-text-muted);
+      margin-top: 0.35rem;
+      line-height: 1.3;
     }
-    @media (max-width: 780px) {
-      .compare-head { display: none; }
-      .compare-row { grid-template-columns: 1fr; }
-      .compare-cell { padding: 1.15rem 1.25rem; }
-      .compare-cell.sd-cell {
-        border-right: none;
-        border-bottom: 1px dashed rgba(229, 192, 123, 0.18);
-      }
-      .compare-mobile-tag { display: block; }
-      .compare-cell.sd-cell .compare-mobile-tag { color: var(--color-gold); }
-      .compare-cell.other-cell .compare-mobile-tag { color: var(--color-text-muted); }
+    .br-cell.br-us .br-sub-note { color: var(--color-gold-light); }
+
+    /* 9-Thumb Horizontal Strip for Product Gallery */
+    .dtc-thumbs {
+      display: flex !important;
+      gap: 0.55rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(229, 192, 123, 0.35) transparent;
+    }
+    .dtc-thumbs .dtc-thumb {
+      flex: 0 0 68px;
+      width: 68px;
+      height: 68px;
+      scroll-snap-align: start;
+    }
+
+    /* Mobile Swipe Indicator (Hidden on Desktop) */
+    .mobile-swipe-hint {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin: -1.4rem auto 1.25rem;
+      opacity: 0.9;
     }
 
     /* 9. FAQ Accordion & Join the Moment of Calm Bar */
@@ -3018,15 +2991,79 @@
         border-bottom: none;
       }
     }
-    @media (max-width: 720px) {
-      .sd-section { padding: 60px 0; }
-      .lifestyle-5grid { grid-template-columns: repeat(2, 1fr); }
-      .science-3grid { grid-template-columns: 1fr; gap: 1.4rem; }
-      .warmth-4grid, .ugc-4grid, .reviews-4grid, .ingredients-4grid,
-      .ritual-photo-3grid, .ritual-steps-strip { grid-template-columns: 1fr; }
+    @media (max-width: 768px) {
+      .sd-section { padding: 54px 0; }
+      .sd-head { margin-bottom: 2.1rem; }
+      .sd-head h2,
+      .sd-head h2.title-wide,
+      .dtc-title,
+      #guarantee .cta-inner-text h2 {
+        white-space: normal !important;
+        font-size: clamp(1.65rem, 6.2vw, 2.2rem) !important;
+        line-height: 1.18;
+      }
+      .mobile-swipe-hint { display: flex; }
+
+      /* Lumidew / Body Restore Horizontal Sliding Carousels on Mobile */
+      .lifestyle-5grid,
+      .warmth-4grid,
+      .ugc-4grid,
+      .reviews-4grid,
+      .ritual-photo-3grid,
+      .ingredients-4grid,
+      #stock-up .dtc-3col {
+        display: flex !important;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.9rem;
+        padding: 0.25rem 0.25rem 0.85rem;
+        margin-left: -0.25rem;
+        margin-right: -0.25rem;
+        scrollbar-width: none;
+      }
+      .lifestyle-5grid::-webkit-scrollbar,
+      .warmth-4grid::-webkit-scrollbar,
+      .ugc-4grid::-webkit-scrollbar,
+      .reviews-4grid::-webkit-scrollbar,
+      .ritual-photo-3grid::-webkit-scrollbar,
+      .ingredients-4grid::-webkit-scrollbar,
+      #stock-up .dtc-3col::-webkit-scrollbar {
+        display: none;
+      }
+      .lifestyle-5grid > * { flex: 0 0 66%; scroll-snap-align: center; }
+      .warmth-4grid > * { flex: 0 0 76%; scroll-snap-align: center; }
+      .ugc-4grid > * { flex: 0 0 74%; scroll-snap-align: center; }
+      .reviews-4grid > * { flex: 0 0 82%; scroll-snap-align: center; }
+      .ritual-photo-3grid > * { flex: 0 0 80%; scroll-snap-align: center; }
+      .ingredients-4grid > * { flex: 0 0 74%; scroll-snap-align: center; }
+      #stock-up .dtc-3col > * { flex: 0 0 84%; scroll-snap-align: center; }
+
+      .ugc-4grid { margin-bottom: 3rem; }
+      .science-3grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.75rem auto 2.75rem; }
+      .science-circle-ring { width: 64px; height: 64px; }
+      .science-circle-ring svg { width: 24px; height: 24px; }
+      .science-circle-item strong { font-size: 0.75rem; line-height: 1.25; }
+      .ritual-steps-strip { grid-template-columns: 1fr; padding: 1rem; gap: 0.85rem; }
       .soundtrack-moods { grid-template-columns: repeat(2, 1fr); }
       .calm-signup-form { flex-direction: column; }
-      .calm-signup-box { padding: 2rem 1.35rem; }
+      .calm-signup-box { padding: 1.85rem 1.25rem; }
+
+      /* Body Restore Compact Side-by-Side Matrix on Mobile */
+      .br-row {
+        grid-template-columns: minmax(0, 1.55fr) 78px 74px;
+      }
+      .br-cell { padding: 0.85rem 0.6rem; }
+      .br-cell.br-feat { gap: 0.55rem; padding-left: 0.85rem; }
+      .br-feat-icon { width: 30px; height: 30px; min-width: 30px; }
+      .br-feat-icon svg { width: 14px; height: 14px; }
+      .br-feat-copy strong { font-size: 0.82rem; }
+      .br-feat-copy span { font-size: 0.68rem; line-height: 1.3; }
+      .br-brand-pill { font-size: 0.76rem; letter-spacing: 0.03em; }
+      .br-other-pill { font-size: 0.62rem; letter-spacing: 0.03em; }
+      .br-mark { width: 26px; height: 26px; font-size: 0.78rem; }
+      .br-sub-note { display: none; }
     }
   </style>
 </head>
@@ -3185,6 +3222,7 @@
           <div class="tagline centered">Simple Self-Care for Modern Lifestyles</div>
           <h2 class="title-wide">We&rsquo;re Excited to Show You What a <span class="highlight">Luxurious Pause</span> Can Be</h2>
         </div>
+        <div class="mobile-swipe-hint" aria-hidden="true">&larr; Swipe to explore &rarr;</div>
 
         <div class="lifestyle-5grid">
           <div class="lifestyle-card">
@@ -3353,20 +3391,23 @@
     <section class="dtc-shop-hero" id="shop">
       <div class="container">
         <div class="dtc-buy-grid">
-          <!-- Left: Sticky 1:1 Gallery -->
+          <!-- Left: Sticky 1:1 Gallery (All 9 Listing Images) -->
           <div class="dtc-gallery">
             <div class="dtc-main-stage">
               <button type="button" class="dtc-arrow prev" onclick="stepGallery(-1)" aria-label="Previous Image">&larr;</button>
-              <img id="dtcMainImg" src="listing-images/1.jpg" alt="Soothe & Drift Self-Heating Steam Eye Mask 15-Pack" width="1080" height="1080" fetchpriority="high" decoding="async">
+              <img id="dtcMainImg" src="listing-images/pack-2.jpg" alt="Soothe & Drift Self-Heating Steam Eye Mask 2 Boxes (30 Masks)" width="1080" height="1080" fetchpriority="high" decoding="async">
               <button type="button" class="dtc-arrow next" onclick="stepGallery(1)" aria-label="Next Image">&rarr;</button>
             </div>
             <div class="dtc-thumbs" id="dtcThumbs">
-              <button type="button" class="dtc-thumb active" onclick="setGallery(0)"><img src="listing-images/1.jpg" alt="15-Pack Overview" width="1080" height="1080" decoding="async"></button>
-              <button type="button" class="dtc-thumb" onclick="setGallery(1)"><img src="listing-images/7.jpg" alt="Steam Demo" width="1080" height="1080" loading="lazy" decoding="async"></button>
-              <button type="button" class="dtc-thumb" onclick="setGallery(2)"><img src="listing-images/5.jpg" alt="Comparison" width="1080" height="1080" loading="lazy" decoding="async"></button>
-              <button type="button" class="dtc-thumb" onclick="setGallery(3)"><img src="listing-images/6.jpg" alt="How to Use" width="1080" height="1080" loading="lazy" decoding="async"></button>
-              <button type="button" class="dtc-thumb" onclick="setGallery(4)"><img src="listing-images/9.jpg" alt="Gift Box" width="1080" height="1080" loading="lazy" decoding="async"></button>
-              <button type="button" class="dtc-thumb" onclick="setGallery(5)"><img src="listing-images/8.jpg" alt="Ingredients" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="dtc-thumb active" onclick="setGallery(0)"><img src="listing-images/1.jpg" alt="Listing 1 — 15-Pack Overview" width="1080" height="1080" decoding="async"></button>
+              <button type="button" class="dtc-thumb" onclick="setGallery(1)"><img src="listing-images/2.jpg" alt="Listing 2 — Anywhere Anytime" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="dtc-thumb" onclick="setGallery(2)"><img src="listing-images/3.jpg" alt="Listing 3 — Soothing Warmth" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="dtc-thumb" onclick="setGallery(3)"><img src="listing-images/4.jpg" alt="Listing 4 — Single Clean Use" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="dtc-thumb" onclick="setGallery(4)"><img src="listing-images/5.jpg" alt="Listing 5 — Why Soothe & Drift" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="dtc-thumb" onclick="setGallery(5)"><img src="listing-images/6.jpg" alt="Listing 6 — How to Use" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="dtc-thumb" onclick="setGallery(6)"><img src="listing-images/7.jpg" alt="Listing 7 — Steam Demo" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="dtc-thumb" onclick="setGallery(7)"><img src="listing-images/8.jpg" alt="Listing 8 — Mask Anatomy" width="1080" height="1080" loading="lazy" decoding="async"></button>
+              <button type="button" class="dtc-thumb" onclick="setGallery(8)"><img src="listing-images/9.jpg" alt="Listing 9 — Gift Ready" width="1080" height="1080" loading="lazy" decoding="async"></button>
             </div>
           </div>
 
@@ -3516,6 +3557,7 @@
           <div class="tagline centered">Customer Stories</div>
           <h2>Loved by Screen Workers, <span class="highlight">Travelers &amp; Sleepers.</span></h2>
         </div>
+        <div class="mobile-swipe-hint" aria-hidden="true">&larr; Swipe stories &rarr;</div>
 
         <div class="ugc-4grid">
           <div class="ugc-video-card">
@@ -3570,6 +3612,7 @@
         <div class="sd-head" style="margin-bottom: 2.25rem;">
           <h2>They Felt the Drift, <span class="highlight">You Will Too&hellip;</span></h2>
         </div>
+        <div class="mobile-swipe-hint" aria-hidden="true">&larr; Swipe reviews &rarr;</div>
 
         <div class="reviews-4grid">
           <div class="review-card-v2">
@@ -3674,6 +3717,7 @@
           <h2>Simple Ingredients. <span class="highlight"><em>Pure Natural Warmth.</em></span></h2>
           <p>A natural reaction with air creates the warmth.</p>
         </div>
+        <div class="mobile-swipe-hint" aria-hidden="true">&larr; Swipe ingredients &rarr;</div>
 
         <div class="ingredients-4grid">
           <div class="ingredient-card">
@@ -3719,7 +3763,7 @@
       </div>
     </section>
 
-    <!-- 8. THE CLEAR CHOICE — CUSTOM COMPARISON TABLE (PDF Page 6) -->
+    <!-- 8. THE CLEAR CHOICE — BODY RESTORE STYLE COMPARISON MATRIX (Desktop + Mobile) -->
     <section class="sd-section" id="comparison">
       <div class="container">
         <div class="sd-head">
@@ -3728,162 +3772,100 @@
           <p>No microwave prep, no charging cables, and no bacteria-trapping reusable pads&mdash;just clean, air-activated relief ready whenever you are.</p>
         </div>
 
-        <div class="compare-board" role="table" aria-label="Soothe & Drift vs Other Warm Eye Masks">
-          <div class="compare-head" role="row">
-            <div class="compare-col-title sd-win" role="columnheader">Soothe &amp; Drift</div>
-            <div class="compare-vs-badge" aria-hidden="true">VS</div>
-            <div class="compare-col-title sd-other" role="columnheader">Other Warm Eye Masks</div>
+        <div class="br-compare-card" role="table" aria-label="Soothe & Drift vs Other Warm Eye Masks">
+          <div class="br-row br-head" role="row">
+            <div class="br-cell br-feat" role="columnheader" style="color:var(--color-gold); font-size:0.75rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase;">Key Feature</div>
+            <div class="br-cell br-us" role="columnheader"><span class="br-brand-pill">Soothe &amp; Drift</span></div>
+            <div class="br-cell br-them" role="columnheader"><span class="br-other-pill">Other Masks</span></div>
           </div>
 
-          <div class="compare-rows" role="rowgroup">
-            <!-- Row 1 -->
-            <div class="compare-row" role="row">
-              <div class="compare-cell sd-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/><path d="M12 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/><path d="M16 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
-                    <strong>Self-Heating</strong>
-                    <span>Gentle, consistent warmth &mdash; Air Activated in Seconds</span>
-                  </div>
-                </div>
-                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
-              </div>
-              <div class="compare-cell other-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><rect x="6" y="9" width="8" height="6" rx="1"/><line x1="18" y1="9" x2="18" y2="9.01"/><line x1="18" y1="13" x2="18" y2="13.01"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
-                    <strong>Needs Charging or Microwave</strong>
-                    <span>Extra prep, not always convenient</span>
-                  </div>
-                </div>
-                <span class="compare-status no" aria-label="No">&#10005;</span>
+          <div class="br-row" role="row">
+            <div class="br-cell br-feat" role="cell">
+              <div class="br-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/><path d="M12 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/><path d="M16 18c-1.5-2 1.5-4 0-6s1.5-4 0-6"/></svg></div>
+              <div class="br-feat-copy">
+                <strong>Self-Heating in Seconds</strong>
+                <span>Gentle, consistent air-activated warmth</span>
               </div>
             </div>
+            <div class="br-cell br-us" role="cell">
+              <span class="br-mark yes" aria-label="Yes">&#10003;</span>
+              <span class="br-sub-note">Air-Activated</span>
+            </div>
+            <div class="br-cell br-them" role="cell">
+              <span class="br-mark no" aria-label="No">&#10005;</span>
+              <span class="br-sub-note">Needs Microwave</span>
+            </div>
+          </div>
 
-            <!-- Row 2 -->
-            <div class="compare-row" role="row">
-              <div class="compare-cell sd-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
-                    <strong>Soft &amp; Lightweight</strong>
-                    <span>Ultra-comfortable fit for any position</span>
-                  </div>
-                </div>
-                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
-              </div>
-              <div class="compare-cell other-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
-                    <strong>Bulky &amp; Less Comfortable</strong>
-                    <span>Heavier material, can feel tight</span>
-                  </div>
-                </div>
-                <span class="compare-status no" aria-label="No">&#10005;</span>
+          <div class="br-row" role="row">
+            <div class="br-cell br-feat" role="cell">
+              <div class="br-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"/><line x1="16" y1="8" x2="2" y2="22"/></svg></div>
+              <div class="br-feat-copy">
+                <strong>Soft &amp; Lightweight</strong>
+                <span>Ultra-comfortable fit for any position</span>
               </div>
             </div>
+            <div class="br-cell br-us" role="cell">
+              <span class="br-mark yes" aria-label="Yes">&#10003;</span>
+              <span class="br-sub-note">Cloud-Soft Fit</span>
+            </div>
+            <div class="br-cell br-them" role="cell">
+              <span class="br-mark no" aria-label="No">&#10005;</span>
+              <span class="br-sub-note">Bulky &amp; Tight</span>
+            </div>
+          </div>
 
-            <!-- Row 3 -->
-            <div class="compare-row" role="row">
-              <div class="compare-cell sd-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
-                    <strong>Travel Friendly</strong>
-                    <span>No cords, no charging, use anywhere</span>
-                  </div>
-                </div>
-                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
-              </div>
-              <div class="compare-cell other-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
-                    <strong>Not Travel Friendly</strong>
-                    <span>May require power source or accessories</span>
-                  </div>
-                </div>
-                <span class="compare-status no" aria-label="No">&#10005;</span>
+          <div class="br-row" role="row">
+            <div class="br-cell br-feat" role="cell">
+              <div class="br-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg></div>
+              <div class="br-feat-copy">
+                <strong>Travel Friendly</strong>
+                <span>No cords, no charging, use anywhere</span>
               </div>
             </div>
+            <div class="br-cell br-us" role="cell">
+              <span class="br-mark yes" aria-label="Yes">&#10003;</span>
+              <span class="br-sub-note">TSA Ready</span>
+            </div>
+            <div class="br-cell br-them" role="cell">
+              <span class="br-mark no" aria-label="No">&#10005;</span>
+              <span class="br-sub-note">Needs Power</span>
+            </div>
+          </div>
 
-            <!-- Row 4 -->
-            <div class="compare-row" role="row">
-              <div class="compare-cell sd-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
-                    <strong>Relieves Puffy Eyes</strong>
-                    <span>Soothes tired, dry and strained eyes</span>
-                  </div>
-                </div>
-                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
-              </div>
-              <div class="compare-cell other-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" y1="2" x2="22" y2="22"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
-                    <strong>Limited Relief</strong>
-                    <span>Inconsistent warmth, less effective</span>
-                  </div>
-                </div>
-                <span class="compare-status no" aria-label="No">&#10005;</span>
+          <div class="br-row" role="row">
+            <div class="br-cell br-feat" role="cell">
+              <div class="br-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
+              <div class="br-feat-copy">
+                <strong>Relieves Puffy, Dry Eyes</strong>
+                <span>Moist steam soothes tired, strained eyes</span>
               </div>
             </div>
+            <div class="br-cell br-us" role="cell">
+              <span class="br-mark yes" aria-label="Yes">&#10003;</span>
+              <span class="br-sub-note">Up to 60 Mins</span>
+            </div>
+            <div class="br-cell br-them" role="cell">
+              <span class="br-mark no" aria-label="No">&#10005;</span>
+              <span class="br-sub-note">Limited Relief</span>
+            </div>
+          </div>
 
-            <!-- Row 5 -->
-            <div class="compare-row" role="row">
-              <div class="compare-cell sd-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Soothe &amp; Drift</span>
-                    <strong>Clean &amp; Ready to Use</strong>
-                    <span>Individually sealed, single-use for hygiene</span>
-                  </div>
-                </div>
-                <span class="compare-status yes" aria-label="Yes">&#10003;</span>
+          <div class="br-row" role="row">
+            <div class="br-cell br-feat" role="cell">
+              <div class="br-feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></div>
+              <div class="br-feat-copy">
+                <strong>Clean &amp; Ready to Use</strong>
+                <span>Individually sealed, single-use hygiene</span>
               </div>
-              <div class="compare-cell other-cell" role="cell">
-                <div class="compare-cell-main">
-                  <div class="compare-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-                  </div>
-                  <div class="compare-text">
-                    <span class="compare-mobile-tag">Other Warm Eye Masks</span>
-                    <strong>Reusable, Needs Cleaning</strong>
-                    <span>Can trap bacteria, requires maintenance</span>
-                  </div>
-                </div>
-                <span class="compare-status no" aria-label="No">&#10005;</span>
-              </div>
+            </div>
+            <div class="br-cell br-us" role="cell">
+              <span class="br-mark yes" aria-label="Yes">&#10003;</span>
+              <span class="br-sub-note">Fresh Every Use</span>
+            </div>
+            <div class="br-cell br-them" role="cell">
+              <span class="br-mark no" aria-label="No">&#10005;</span>
+              <span class="br-sub-note">Traps Bacteria</span>
             </div>
           </div>
         </div>
@@ -3959,7 +3941,7 @@
             <span class="dtc-tier-badge" style="top:-12px; right:auto; left:50%; transform:translateX(-50%);">Most Popular &middot; Save $6</span>
             <div>
               <div style="width:100%; aspect-ratio:1/1; border-radius:14px; overflow:hidden; margin-bottom:1rem; border:1px solid rgba(229,192,123,0.3); background:#02050b;">
-                <img src="listing-images/9.jpg" alt="The Gift Duo 2 Boxes" width="1080" height="1080" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
+                <img src="listing-images/pack-2.jpg" alt="The Gift Duo 2 Boxes" width="1080" height="1080" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
               </div>
               <div style="font-size:0.74rem; color:var(--color-gold); text-transform:uppercase; letter-spacing:0.08em; font-weight:700;">2 Boxes &middot; 30 Masks</div>
               <h3 style="margin-top:0.2rem;">The Gift Duo &mdash; $42</h3>
@@ -3971,7 +3953,7 @@
           <div class="dtc-glass-card" style="display:flex; flex-direction:column; justify-content:space-between; gap:1rem;">
             <div>
               <div style="width:100%; aspect-ratio:1/1; border-radius:14px; overflow:hidden; margin-bottom:1rem; border:1px solid rgba(255,255,255,0.08); background:#02050b;">
-                <img src="listing-images/2.jpg" alt="Ritual Trio 3 Boxes" width="1080" height="1080" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
+                <img src="listing-images/pack-3.jpg" alt="Ritual Trio 3 Boxes" width="1080" height="1080" loading="lazy" decoding="async" style="width:100%; height:100%; object-fit:cover; display:block;">
               </div>
               <div style="font-size:0.74rem; color:var(--color-gold); text-transform:uppercase; letter-spacing:0.08em; font-weight:700;">Best Value &middot; Save $14</div>
               <h3 style="margin-top:0.2rem;">Ritual Trio &mdash; $58</h3>
@@ -4161,12 +4143,20 @@
 
     const GALLERY_IMAGES = [
       'listing-images/1.jpg',
-      'listing-images/7.jpg',
+      'listing-images/2.jpg',
+      'listing-images/3.jpg',
+      'listing-images/4.jpg',
       'listing-images/5.jpg',
       'listing-images/6.jpg',
-      'listing-images/9.jpg',
-      'listing-images/8.jpg'
+      'listing-images/7.jpg',
+      'listing-images/8.jpg',
+      'listing-images/9.jpg'
     ];
+    const PACK_PREVIEW_IMAGES = {
+      1: 'listing-images/1.jpg',
+      2: 'listing-images/pack-2.jpg',
+      3: 'listing-images/pack-3.jpg'
+    };
     let galleryIdx = 0;
 
     function setGallery(idx) {
@@ -4188,8 +4178,8 @@
 
     const ITEM_META = {
       'pack-1': { name: 'Starter Pause (15 Masks)', price: 24, img: 'listing-images/1.jpg' },
-      'pack-2': { name: 'The Gift Duo (30 Masks)', price: 42, img: 'listing-images/9.jpg' },
-      'pack-3': { name: 'Ritual Trio (45 Masks)', price: 58, img: 'listing-images/2.jpg' },
+      'pack-2': { name: 'The Gift Duo (30 Masks)', price: 42, img: 'listing-images/pack-2.jpg' },
+      'pack-3': { name: 'Ritual Trio (45 Masks)', price: 58, img: 'listing-images/pack-3.jpg' },
       'gift-box': { name: 'Signature Gift Box & Ribbon', price: 5, img: 'listing-images/9.jpg' },
       'travel-pouch': { name: 'Flight Carry-On Pouch', price: 6, img: 'listing-images/4.jpg' }
     };
@@ -4465,6 +4455,10 @@
       if (savePill) {
         const diff = selectedPackWas - selectedPackPrice;
         savePill.textContent = packNum === 1 ? 'Free US Shipping' : `Save $${diff} \u00B7 Free US Shipping`;
+      }
+      const mainImg = document.getElementById('dtcMainImg');
+      if (mainImg && PACK_PREVIEW_IMAGES[packNum]) {
+        mainImg.src = PACK_PREVIEW_IMAGES[packNum];
       }
       updateSummary();
     }
