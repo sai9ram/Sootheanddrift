@@ -53,13 +53,22 @@
       background-color: var(--color-bg-dark);
       color: var(--color-text-main);
       font-family: var(--font-sans);
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body {
       position: relative;
       min-height: 100vh;
       line-height: 1.6;
+      overflow-x: clip;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    main, section, footer {
+      max-width: 100%;
+      overflow-x: clip;
     }
 
     /* Starry Background */
@@ -1364,6 +1373,17 @@
     }
     @media (max-width: 1024px) {
       .pillars-4grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .about-title-block h1,
+      .story-card-text h2,
+      .details-section h2,
+      .cta-inner-text h2 {
+        white-space: normal !important;
+      }
+      .moon-large-glow { overflow: hidden; }
+      .moon-large { width: 280px !important; height: 280px !important; }
+      .cta-moon-orbit { width: 320px !important; height: 320px !important; }
     }
     @media (max-width: 640px) {
       .pillars-4grid { grid-template-columns: 1fr; }

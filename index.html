@@ -53,13 +53,27 @@
       background-color: var(--color-bg-dark);
       color: var(--color-text-main);
       font-family: var(--font-sans);
-      overflow-x: hidden;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     body {
       position: relative;
       min-height: 100vh;
       line-height: 1.6;
+      overflow-x: clip;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    main, section, footer {
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .container {
+      min-width: 0;
+      max-width: 100%;
     }
 
     /* Starry Background */
@@ -2873,9 +2887,19 @@
     .br-cell.br-us .br-sub-note { color: var(--color-gold-light); }
 
     /* 9-Thumb Horizontal Strip for Product Gallery */
+    .dtc-buy-grid > *,
+    .dtc-gallery,
+    .dtc-buybox,
+    .dtc-main-stage {
+      min-width: 0;
+      max-width: 100%;
+    }
     .dtc-thumbs {
       display: flex !important;
       gap: 0.55rem;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
       padding-bottom: 0.35rem;
       scroll-snap-type: x proximity;
@@ -3064,6 +3088,11 @@
       .br-other-pill { font-size: 0.62rem; letter-spacing: 0.03em; }
       .br-mark { width: 26px; height: 26px; font-size: 0.78rem; }
       .br-sub-note { display: none; }
+
+      /* Prevent Guarantee Moon Glow from overflowing 360-430px mobile screens */
+      .moon-large-glow { overflow: hidden; padding: 2.5rem 1.25rem !important; }
+      .moon-large { width: 280px !important; height: 280px !important; }
+      .cta-moon-orbit { width: 320px !important; height: 320px !important; }
     }
   </style>
 </head>
