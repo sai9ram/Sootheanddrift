@@ -2108,24 +2108,41 @@
       display: block;
     }
 
-    /* 6-Icon Circular Feature Bar */
+    /* 6-Icon Circular Feature Bar — Single-Row Side Scroll (Desktop & Mobile) */
     .feature-circles-section {
-      padding: 40px 0 44px;
+      padding: 36px 0 40px;
       border-top: 1px solid rgba(229, 192, 123, 0.18);
       border-bottom: 1px solid rgba(229, 192, 123, 0.14);
       background: linear-gradient(180deg, rgba(5, 11, 22, 0.65) 0%, rgba(2, 5, 11, 0.4) 100%);
     }
     .feature-circles-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 1.25rem;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: space-between;
+      gap: 1.5rem;
       text-align: center;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 6px 4px;
+      cursor: grab;
+    }
+    .feature-circles-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .feature-circles-grid.dragging {
+      cursor: grabbing;
     }
     .feature-circle-item {
+      flex: 0 0 auto;
+      min-width: 132px;
+      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 0.85rem;
+      user-select: none;
     }
     .feature-circle-ring {
       width: 76px;
@@ -2167,7 +2184,8 @@
       .shop-hero-grid { grid-template-columns: 1fr; gap: 2.25rem; text-align: center; }
       .shop-hero-left { align-items: center; }
       .shop-hero-rating { justify-content: center; }
-      .feature-circles-grid { grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1rem; }
+      .feature-circles-grid { justify-content: flex-start; gap: 1.15rem; }
+      .feature-circle-item { min-width: 116px; }
     }
     @media (max-width: 560px) {
       .shop-hero-pill {
@@ -2175,9 +2193,12 @@
         letter-spacing: 0.04em;
         padding: 0.42rem 0.75rem;
       }
-      .feature-circles-grid { grid-template-columns: repeat(2, 1fr); }
-      .feature-circle-ring { width: 66px; height: 66px; }
-      .feature-circle-ring svg { width: 26px; height: 26px; }
+      .feature-circles-section { padding: 26px 0 28px; }
+      .feature-circles-grid { gap: 0.9rem; }
+      .feature-circle-item { min-width: 102px; gap: 0.6rem; }
+      .feature-circle-ring { width: 62px; height: 62px; }
+      .feature-circle-ring svg { width: 24px; height: 24px; }
+      .feature-circle-label { font-size: 0.64rem; letter-spacing: 0.05em; }
     }
 
     /* ============================================================
@@ -4533,8 +4554,23 @@
       }
     }
 
-    // Inline "Join the moment of calm" Email Capture wired to /api/subscribe
+    // Inline "Join the moment of calm" Email Capture + Desktop Drag-Scroll for Feature Circles
     document.addEventListener('DOMContentLoaded', () => {
+      const strip = document.querySelector('.feature-circles-grid');
+      if (strip) {
+        let isDown = false, startX = 0, scrollLeft = 0;
+        strip.addEventListener('mousedown', (e) => {
+          isDown = true; strip.classList.add('dragging');
+          startX = e.pageX - strip.offsetLeft; scrollLeft = strip.scrollLeft;
+        });
+        strip.addEventListener('mouseleave', () => { isDown = false; strip.classList.remove('dragging'); });
+        strip.addEventListener('mouseup', () => { isDown = false; strip.classList.remove('dragging'); });
+        strip.addEventListener('mousemove', (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          strip.scrollLeft = scrollLeft - (e.pageX - strip.offsetLeft - startX) * 1.4;
+        });
+      }
       const calmForm = document.getElementById('calmSignupForm');
       if (!calmForm) return;
       calmForm.addEventListener('submit', async (e) => {
