@@ -1586,6 +1586,397 @@
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    /* ============================================================
+       MINIMALIST LUXURY MUSIC SANCTUARY REDESIGN
+       ============================================================ */
+    html, body, main, section, footer {
+      overflow-x: clip;
+      max-width: 100%;
+    }
+    .music-section {
+      padding: 132px 0 72px;
+    }
+    .ms-hero {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 2.5rem;
+    }
+    .ms-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.35rem, 4.8vw, 3.85rem);
+      font-weight: 400;
+      color: var(--color-text-bright);
+      line-height: 1.08;
+      margin-bottom: 0.9rem;
+    }
+    .ms-hero p {
+      color: var(--color-text-muted);
+      font-size: 0.98rem;
+      line-height: 1.7;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .ms-banner-wrap {
+      max-width: 1040px;
+      margin: 0 auto 3.5rem;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.24);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+      background: #050b16;
+    }
+    .ms-banner-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Minimalist 2-Col Audio Sanctuary */
+    .ms-studio {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .ms-stage {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.24);
+      background: #050b16;
+      padding: 1.85rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+    }
+    .ms-stage .sanctuary-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.26;
+      filter: blur(8px) saturate(1.1);
+      transform: scale(1.06);
+      transition: opacity 0.6s ease;
+      pointer-events: none;
+    }
+    .ms-stage .sanctuary-bg-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 5, 11, 0.72) 0%, rgba(5, 11, 22, 0.86) 100%);
+      pointer-events: none;
+    }
+    .ms-stage > *:not(.sanctuary-bg-img):not(.sanctuary-bg-overlay) {
+      position: relative;
+      z-index: 2;
+    }
+    .ms-stage-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .ms-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    .ms-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      box-shadow: 0 0 10px var(--color-gold);
+      animation: msPulse 2s ease-in-out infinite;
+    }
+    @keyframes msPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
+    }
+    .ms-timer-badge {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(229, 192, 123, 0.1);
+      border: 1px solid rgba(229, 192, 123, 0.3);
+      color: var(--color-gold-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .ms-player-frame {
+      width: 100%;
+      height: 176px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(2, 5, 11, 0.85);
+    }
+    .ms-player-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .ms-dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ms-timer-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .ms-timer-pills .timer-pill {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--color-text-muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .ms-timer-pills .timer-pill.active,
+    .ms-timer-pills .timer-pill:hover {
+      background: rgba(229, 192, 123, 0.16);
+      border-color: var(--color-gold);
+      color: var(--color-gold-light);
+    }
+
+    /* Right Panel — Minimalist Track Cards */
+    .ms-tracks-panel {
+      border-radius: 26px;
+      background: rgba(11, 22, 42, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .ms-track-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .ms-track-list .track-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.05rem 1.15rem;
+      border-radius: 16px;
+      background: rgba(2, 5, 11, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .ms-track-list .track-strip:hover {
+      border-color: rgba(229, 192, 123, 0.35);
+      background: rgba(11, 22, 42, 0.75);
+    }
+    .ms-track-list .track-strip.active {
+      border-color: var(--color-gold);
+      background: linear-gradient(135deg, rgba(229, 192, 123, 0.14), rgba(11, 22, 42, 0.85));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .ms-track-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--color-gold);
+      min-width: 24px;
+    }
+    .ms-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 3px;
+      height: 16px;
+      opacity: 0.25;
+    }
+    .ms-track-list .track-strip.active .ms-eq { opacity: 1; }
+    .ms-eq span {
+      width: 3px;
+      border-radius: 99px;
+      background: var(--color-gold);
+      height: 6px;
+    }
+    .ms-track-list .track-strip.active .ms-eq span:nth-child(1) { animation: eqBar 1.1s ease-in-out infinite; }
+    .ms-track-list .track-strip.active .ms-eq span:nth-child(2) { animation: eqBar 0.85s ease-in-out infinite 0.2s; }
+    .ms-track-list .track-strip.active .ms-eq span:nth-child(3) { animation: eqBar 1.25s ease-in-out infinite 0.4s; }
+    @keyframes eqBar {
+      0%, 100% { height: 5px; }
+      50% { height: 16px; }
+    }
+
+    /* Keepsake QR Card & Community Showcase (New Music Page Images) */
+    .ms-keepsake-section {
+      padding: 72px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(5, 11, 22, 0.45);
+    }
+    .ms-keepsake-head {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 3rem;
+    }
+    .ms-keepsake-head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 3.8vw, 3rem);
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .ms-keepsake-head p {
+      color: var(--color-text-muted);
+      font-size: 0.96rem;
+      line-height: 1.7;
+    }
+    .ms-cards-showcase {
+      max-width: 1040px;
+      margin: 0 auto 2.5rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .ms-dual-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.1rem;
+    }
+    .ms-card-frame {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.28);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      background: #02050b;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .ms-card-frame:hover {
+      transform: translateY(-5px);
+      border-color: rgba(229, 192, 123, 0.55);
+    }
+    .ms-card-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .ms-keepsake-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .ms-ritual-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.95rem;
+      padding: 1rem 1.15rem;
+      border-radius: 16px;
+      background: rgba(11, 22, 42, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .ms-ritual-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--color-gold);
+      letter-spacing: 0.1em;
+      padding-top: 2px;
+    }
+    .ms-ritual-row strong {
+      display: block;
+      color: #fff;
+      font-size: 0.92rem;
+      margin-bottom: 0.2rem;
+    }
+    .ms-ritual-row span {
+      display: block;
+      color: var(--color-text-muted);
+      font-size: 0.82rem;
+      line-height: 1.55;
+    }
+    .ms-community-strip {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      padding: 1.75rem 2rem;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(11, 22, 42, 0.72), rgba(2, 5, 11, 0.88));
+      border: 1px solid rgba(229, 192, 123, 0.24);
+    }
+    .ms-community-left {
+      display: flex;
+      align-items: center;
+      gap: 1.35rem;
+    }
+    .ms-sloth-medallion {
+      width: 88px;
+      height: 88px;
+      min-width: 88px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid rgba(229, 192, 123, 0.55);
+      box-shadow: 0 10px 28px rgba(229, 192, 123, 0.18);
+      background: #fff;
+    }
+    .ms-sloth-medallion img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ms-mockup-thumb {
+      width: 240px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.28);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+    .ms-mockup-thumb img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @media (max-width: 920px) {
+      .ms-studio,
+      .ms-cards-showcase,
+      .ms-community-strip {
+        grid-template-columns: 1fr;
+      }
+      .ms-mockup-thumb { width: 100%; max-width: 360px; margin: 0 auto; }
+    }
+    @media (max-width: 640px) {
+      .music-section { padding: 108px 0 54px; }
+      .ms-stage, .ms-tracks-panel { padding: 1.25rem; }
+      .ms-community-strip { padding: 1.35rem; }
+      .ms-community-left { flex-direction: column; text-align: center; }
+      .moon-large-glow { overflow: hidden; }
+      .moon-large { width: 280px !important; height: 280px !important; }
+      .cta-moon-orbit { width: 320px !important; height: 320px !important; }
+    }
   </style>
 </head>
 <body>
@@ -1621,35 +2012,35 @@
   </header>
 
   <main>
-    <!-- Sleep Sound Library Section -->
+    <!-- 1. MINIMALIST AUDIO SANCTUARY -->
     <section class="music-section">
       <div class="container">
-        <div class="music-title-block">
-          <div class="tagline">QR Audio Companion</div>
-          <h1>Your Moment of Calm<br><span class="highlight">Has a Soundtrack.</span></h1>
-          <p style="color: var(--color-text-muted); max-width: 620px; margin: 0.85rem auto 0; font-size: 0.98rem;">
-            Designed to pair with your 60-minute Self-Heating Steam Eye Mask ritual. Choose a mood, set your timer, and drift away.
-          </p>
+        <div class="ms-hero">
+          <div class="tagline">A Gift for Your Senses</div>
+          <h1>Scan. Close Your Eyes. <span class="highlight"><em>Drift.</em></span></h1>
+          <p>Original soundscapes created exclusively for Soothe &amp; Drift to accompany your 60-minute self-heating steam eye mask ritual.</p>
         </div>
 
-        <!-- Full Uncropped Soundtrack Banner Visual -->
-        <div class="music-hero-banner reveal-fade-up">
-          <img width="1024" height="419" loading="lazy" decoding="async" src="storyboard/soundtrack-banner.jpg" alt="Your Moment of Calm Has a Soundtrack &mdash; Scan to Pair Music on the Pack">
+        <div class="ms-banner-wrap reveal-fade-up">
+          <img width="1024" height="419" decoding="async" src="storyboard/soundtrack-banner.jpg" alt="Your Moment of Calm Has a Soundtrack &mdash; Scan to Pair Music on the Pack">
         </div>
 
-        <div class="sanctuary-grid reveal-fade-up">
-          <!-- Left: Ambient Sanctuary Stage -->
-          <div class="sanctuary-stage" id="visualizer-panel">
-            <img id="sanctuary-bg-img" class="sanctuary-bg-img" src="listing-images/2.jpg" alt="Ambient Meditation Atmosphere" loading="lazy" decoding="async">
+        <div class="ms-studio reveal-fade-up">
+          <!-- Left: Minimalist Ambient Player -->
+          <div class="ms-stage" id="visualizer-panel">
+            <img id="sanctuary-bg-img" class="sanctuary-bg-img" src="music-assets/card-front.jpg" alt="Ambient Calm Atmosphere" loading="lazy" decoding="async">
             <div class="sanctuary-bg-overlay"></div>
 
-            <div>
-              <div class="tagline" style="margin-bottom: 0.35rem;">Now Selected</div>
-              <h2 id="active-track-name" style="font-family: var(--font-serif); font-size: 2rem; color: #fff; line-height: 1.15; text-shadow: 0 2px 16px rgba(0,0,0,0.7);">Relaxation</h2>
-              <div id="active-track-badge" style="font-size: 0.78rem; color: var(--color-gold-light); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.35rem;">Warm Ambient Drift</div>
+            <div class="ms-stage-top">
+              <div>
+                <div class="ms-live-pill"><span class="ms-live-dot"></span> Now Selected</div>
+                <h2 id="active-track-name" style="font-family: var(--font-serif); font-size: clamp(1.85rem, 3vw, 2.35rem); color: #fff; font-weight: 400; line-height: 1.1;">Meditation</h2>
+                <div id="active-track-badge" style="font-size: 0.76rem; color: var(--color-gold-light); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.3rem;">Track 01 &middot; Mindful Breath Cadence</div>
+              </div>
+              <span id="timer-display" class="ms-timer-badge">60:00</span>
             </div>
 
-            <div class="sanctuary-drive-frame">
+            <div class="ms-player-frame">
               <iframe id="drive-player-frame"
                 src="https://drive.google.com/file/d/1-JjWmHrSHUFm5p7P2Is1mkOcKEJVePZi/preview"
                 sandbox="allow-scripts allow-same-origin allow-presentation"
@@ -1658,97 +2049,139 @@
                 title="Soothe & Drift Soundtrack Player"></iframe>
             </div>
 
-            <div class="sanctuary-dock">
-              <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap;">
-                <span id="timer-display" style="color: var(--color-gold); font-weight: 600; font-size: 0.88rem;">Session Timer: 60:00</span>
-                <span style="font-size: 0.76rem; color: var(--color-text-muted);">Press play above to stream in-page</span>
-              </div>
-
-              <div class="timer-pills" id="timer-pills">
+            <div class="ms-dock">
+              <span style="font-size: 0.76rem; color: var(--color-text-muted);">Set ritual timer</span>
+              <div class="ms-timer-pills" id="timer-pills">
                 <button type="button" class="timer-pill" data-mins="15">15 min</button>
                 <button type="button" class="timer-pill" data-mins="30">30 min</button>
-                <button type="button" class="timer-pill active" data-mins="60">60 min (Mask Ritual)</button>
+                <button type="button" class="timer-pill active" data-mins="60">60 min</button>
               </div>
             </div>
           </div>
 
-          <!-- Right: Track Listings Panel -->
-          <div class="sanctuary-controls">
-            <div class="tracks-header">
+          <!-- Right: Curated Soundscapes List -->
+          <div class="ms-tracks-panel">
+            <div>
               <div class="tagline" style="margin-bottom: 0.25rem;">Curated Soundscapes</div>
-              <h2 class="tracks-title">Choose Your Atmosphere</h2>
+              <h2 style="font-family: var(--font-serif); font-size: 1.75rem; font-weight: 400; color: #fff;">Choose Your Atmosphere</h2>
             </div>
 
-            <!-- Interactive Tracks list -->
-            <div class="tracks-list-container">
-              <!-- Track 1 -->
+            <div class="ms-track-list">
               <div class="track-strip active" data-track-name="Meditation" data-badge="Track 01 &middot; Mindful Breath Cadence" data-drive-id="1-JjWmHrSHUFm5p7P2Is1mkOcKEJVePZi">
-                <div class="track-meta">
-                  <div class="track-icon-box">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25M8 16v6M12 16v6M16 16v6"></path></svg>
-                  </div>
-                  <div class="track-details">
-                    <span class="track-name">Meditation</span>
-                    <span class="track-desc">Centered soundscape for mid-day screen breaks and flights.</span>
+                <div style="display:flex; align-items:center; gap:0.85rem;">
+                  <span class="ms-track-num">01</span>
+                  <div>
+                    <strong style="display:block; color:#fff; font-size:0.96rem;">Meditation</strong>
+                    <span style="font-size:0.78rem; color:var(--color-text-muted);">Centered soundscape for screen breaks &amp; flights.</span>
                   </div>
                 </div>
-                <div class="strip-action-zone">
-                  <span class="track-duration">Track 1</span>
-                </div>
+                <div class="ms-eq" aria-hidden="true"><span></span><span></span><span></span></div>
               </div>
 
-              <!-- Track 2 -->
               <div class="track-strip" data-track-name="Stress Relief" data-badge="Track 02 &middot; Evening Unwind" data-drive-id="1qv-PAtvtSj9D2CojAWBg_IPHZsIDaenr">
-                <div class="track-meta">
-                  <div class="track-icon-box">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
-                  </div>
-                  <div class="track-details">
-                    <span class="track-name">Stress Relief</span>
-                    <span class="track-desc">Soothing textures that quiet mental chatter fast.</span>
+                <div style="display:flex; align-items:center; gap:0.85rem;">
+                  <span class="ms-track-num">02</span>
+                  <div>
+                    <strong style="display:block; color:#fff; font-size:0.96rem;">Stress Relief</strong>
+                    <span style="font-size:0.78rem; color:var(--color-text-muted);">Soothing textures that quiet mental chatter fast.</span>
                   </div>
                 </div>
-                <div class="strip-action-zone">
-                  <span class="track-duration">Track 2</span>
-                </div>
+                <div class="ms-eq" aria-hidden="true"><span></span><span></span><span></span></div>
               </div>
 
-              <!-- Track 3 -->
               <div class="track-strip" data-track-name="Sleep" data-badge="Track 03 &middot; Nocturnal Delta Calm" data-drive-id="1k9GSGiWBiOdnBZb2OZ2Ahcc-7J54PS0T">
-                <div class="track-meta">
-                  <div class="track-icon-box">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                  </div>
-                  <div class="track-details">
-                    <span class="track-name">Sleep</span>
-                    <span class="track-desc">Deep nocturnal soundscape for uninterrupted overnight rest.</span>
+                <div style="display:flex; align-items:center; gap:0.85rem;">
+                  <span class="ms-track-num">03</span>
+                  <div>
+                    <strong style="display:block; color:#fff; font-size:0.96rem;">Sleep</strong>
+                    <span style="font-size:0.78rem; color:var(--color-text-muted);">Deep nocturnal drift for uninterrupted overnight rest.</span>
                   </div>
                 </div>
-                <div class="strip-action-zone">
-                  <span class="track-duration">Track 3</span>
-                </div>
+                <div class="ms-eq" aria-hidden="true"><span></span><span></span><span></span></div>
               </div>
             </div>
 
-            <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.06);">
-              <span style="font-size: 0.84rem; color: var(--color-text-muted);">Best experienced with our 15-Pack Steam Eye Mask</span>
-              <a href="https://www.amazon.com/Unscented-Minutes-Warmth-Friendly-Breathable/dp/B0HBTF62ZV/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vtKydHRlMcwiglaWHAw6jQVGBY7INbyYyyyQQDvlgxRegn7zXW_IoBVR30egV5yOTKK6SFL5rbDS52LTT1Ud2CAkxAIBjYNbf4qidwwR8X0k5kLNn7bdRSO6viE970VjhWyBqkbOULE73kxF3UdNDHum3TLD0N7byTU4dSxe91I38UqwdLv-MkvqQpgCz13uR_jLXc-dxS6copuDl1ZfCduQF8Qh0knqJe2KbennwORZ2kUpcdWhmLG1AP2Tln3WclUnVIb-YZOA2i858_twRpDPMCi506LvlVWo5y5E8Vk.uUMlaBz6FwfnRR4560pK6v8s4Dz1OtTQ7D6qdtE7Yq0&dib_tag=se&keywords=Soothe+%26+Drift&qid=1795584141&sr=8-1" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Shop 15-Pack &mdash; $24</a>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.85rem; flex-wrap: wrap; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.07);">
+              <span style="font-size: 0.8rem; color: var(--color-text-muted);">Pair with our 15-Pack Steam Eye Mask</span>
+              <a href="https://www.amazon.com/Unscented-Minutes-Warmth-Friendly-Breathable/dp/B0HBTF62ZV/ref=sr_1_1?dib=eyJ2IjoiMSJ9.vtKydHRlMcwiglaWHAw6jQVGBY7INbyYyyyQQDvlgxRegn7zXW_IoBVR30egV5yOTKK6SFL5rbDS52LTT1Ud2CAkxAIBjYNbf4qidwwR8X0k5kLNn7bdRSO6viE970VjhWyBqkbOULE73kxF3UdNDHum3TLD0N7byTU4dSxe91I38UqwdLv-MkvqQpgCz13uR_jLXc-dxS6copuDl1ZfCduQF8Qh0knqJe2KbennwORZ2kUpcdWhmLG1AP2Tln3WclUnVIb-YZOA2i858_twRpDPMCi506LvlVWo5y5E8Vk.uUMlaBz6FwfnRR4560pK6v8s4Dz1OtTQ7D6qdtE7Yq0&dib_tag=se&keywords=Soothe+%26+Drift&qid=1795584141&sr=8-1" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buy Now &nearr;</a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Glowing Moon Final CTA (COMMON WITH INDEX) -->
+    <!-- 2. KEEPSAKE QR CARD SHOWCASE (New Music Page Images) -->
+    <section class="ms-keepsake-section">
+      <div class="container">
+        <div class="ms-keepsake-head reveal-fade-up">
+          <div class="tagline">Included Inside Every Pack</div>
+          <h2>Keep This Card. <span class="highlight"><em>This Moment Is Yours.</em></span></h2>
+          <p>On the days that feel a little too full, let your keepsake QR card remind you that even a few quiet minutes can belong entirely to you.</p>
+        </div>
+
+        <div class="ms-cards-showcase reveal-fade-up">
+          <div class="ms-dual-cards">
+            <div class="ms-card-frame">
+              <img src="music-assets/card-front.jpg" alt="Let the Warmth Remind You — This Moment is Yours" width="750" height="1050" loading="lazy" decoding="async">
+            </div>
+            <div class="ms-card-frame">
+              <img src="music-assets/card-back.jpg" alt="A Gift for Your Senses — Scan. Close your eyes. Drift" width="750" height="1050" loading="lazy" decoding="async">
+            </div>
+          </div>
+
+          <div class="ms-keepsake-copy">
+            <div class="ms-ritual-row">
+              <span class="ms-ritual-num">01</span>
+              <div>
+                <strong>Tear &amp; Feel Instant Warmth</strong>
+                <span>Open an individually sealed sachet &mdash; soothing 104&ndash;113&deg;F moist steam activates automatically on air contact.</span>
+              </div>
+            </div>
+            <div class="ms-ritual-row">
+              <span class="ms-ritual-num">02</span>
+              <div>
+                <strong>Scan Your Keepsake QR Card</strong>
+                <span>Unlock your private Meditation, Stress Relief, and Sleep soundscapes created exclusively for Soothe &amp; Drift.</span>
+              </div>
+            </div>
+            <div class="ms-ritual-row">
+              <span class="ms-ritual-num">03</span>
+              <div>
+                <strong>Close Your Eyes &amp; Drift</strong>
+                <span>Set a 15, 30, or 60-minute ritual timer and unwind anywhere &mdash; after screens, on flights, or before sleep.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-community-strip reveal-fade-up">
+          <div class="ms-community-left">
+            <div class="ms-sloth-medallion">
+              <img src="music-assets/sloth-moon.jpg" alt="Better Rest Brighter People — Soothe & Drift" width="720" height="748" loading="lazy" decoding="async">
+            </div>
+            <div>
+              <div class="tagline" style="margin-bottom: 0.35rem;">Share Your Drift Moment</div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.65rem; font-weight: 400; color: #fff; margin-bottom: 0.35rem;">Better Rest. <span class="highlight">Brighter People.</span></h3>
+              <p style="font-size: 0.86rem; color: var(--color-text-muted); line-height: 1.6;">Tag <strong style="color: var(--color-gold-light);">@sootheanddrift</strong> &amp; <strong style="color: var(--color-gold-light);">#MyDriftMoment</strong> with a photo or reel of your quiet pause &mdash; we feature stories &amp; celebrate surprises every week.</p>
+            </div>
+          </div>
+          <div class="ms-mockup-thumb">
+            <img src="music-assets/card-mockup.jpg" alt="Soothe & Drift Keepsake QR Card Front and Back" width="1200" height="1005" loading="lazy" decoding="async">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Glowing Moon Final CTA -->
     <section class="final-cta-section">
       <div class="container final-cta-container">
         <div class="moon-large-glow reveal-fade-up">
           <div class="moon-large"></div>
           <div class="cta-moon-orbit"></div>
           <div class="cta-inner-text">
-            <h2>Relax.<br>Recharge.<br><span class="highlight">Drift away.</span></h2>
-            <p>Join thousands of sleepers waking up refreshed every morning.</p>
-            <a href="index.html" class="btn btn-primary" style="padding: 1.25rem 3.5rem;">Shop Now</a>
+            <h2>Better Rest.<br><span class="highlight">Brighter People.</span></h2>
+            <p>Experience soothing moist steam paired with your personal calm soundtrack.</p>
+            <a href="index.html#shop" class="btn btn-primary" style="padding: 1.25rem 3.5rem;">Shop Steam Eye Mask</a>
           </div>
         </div>
       </div>
@@ -1887,9 +2320,8 @@
       });
 
       const moodBgs = {
-        'Relaxation': 'Woman_relaxing_with_eye_mask_202608211242.jpeg',
-        'Meditation': 'listing-images/2.jpg',
-        'Stress Relief': 'Woman_relaxing_using_eye_mask_202608211233.jpeg',
+        'Meditation': 'music-assets/card-front.jpg',
+        'Stress Relief': 'music-assets/card-back.jpg',
         'Sleep': 'Woman_sleeping_peacefully_in_bed_202608201426.jpeg'
       };
       const bgImgEl = document.getElementById('sanctuary-bg-img');
