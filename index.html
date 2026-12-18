@@ -2690,6 +2690,35 @@
     }
 
     /* 6. 3-Step Visual Ritual (OPEN / WEAR / DRIFT AWAY) */
+    .ritual-carousel-wrap {
+      position: relative;
+    }
+    .ritual-mobile-arrows {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.85rem;
+      margin: -0.25rem 0 1.25rem;
+    }
+    .ritual-arrow-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(229, 192, 123, 0.45);
+      background: rgba(11, 22, 42, 0.85);
+      color: var(--color-gold-light);
+      font-size: 1.05rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    .ritual-arrow-btn:active {
+      transform: scale(0.94);
+      background: rgba(229, 192, 123, 0.2);
+    }
     .ritual-photo-3grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -3164,6 +3193,20 @@
       .ugc-video-card { width: 230px; flex: 0 0 230px; }
       .ugc-marquee-wrap { margin-bottom: 3rem; }
       .gift-mobile-icons { display: flex; }
+
+      /* Three Simple Steps — Single-Line Title & Mobile-Only Slide Arrows */
+      #nightly-ritual .tagline {
+        white-space: nowrap;
+        font-size: clamp(0.58rem, 2.7vw, 0.74rem);
+        letter-spacing: 0.14em;
+      }
+      #nightly-ritual .sd-head h2 {
+        white-space: nowrap !important;
+        font-size: clamp(1.02rem, 4.3vw, 1.75rem) !important;
+      }
+      .ritual-mobile-arrows {
+        display: flex !important;
+      }
       .science-3grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.75rem auto 2.75rem; }
       .science-circle-ring { width: 64px; height: 64px; }
       .science-circle-ring svg { width: 24px; height: 24px; }
@@ -4109,30 +4152,38 @@
           <h2>Every Part of Your Day, <span class="highlight"><em>Three Simple Steps.</em></span></h2>
         </div>
 
-        <div class="ritual-photo-3grid">
-          <div class="ritual-photo-card">
-            <div class="ritual-photo-stage">
-              <video autoplay loop muted playsinline preload="metadata" poster="Person_showcasing_product_pouch_2K_202608201551.jpeg">
-                <source src="OPEN.mp4" type="video/mp4">
-              </video>
+        <div class="ritual-carousel-wrap">
+          <div class="ritual-photo-3grid" id="ritualSlider">
+            <div class="ritual-photo-card">
+              <div class="ritual-photo-stage">
+                <video autoplay loop muted playsinline preload="metadata" poster="Person_showcasing_product_pouch_2K_202608201551.jpeg">
+                  <source src="OPEN.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="ritual-photo-bar">OPEN</div>
             </div>
-            <div class="ritual-photo-bar">OPEN</div>
+            <div class="ritual-photo-card">
+              <div class="ritual-photo-stage">
+                <video autoplay loop muted playsinline preload="metadata" poster="Woman_relaxing_with_eye_mask_202608211242.jpeg">
+                  <source src="WEAR.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="ritual-photo-bar">WEAR</div>
+            </div>
+            <div class="ritual-photo-card">
+              <div class="ritual-photo-stage">
+                <video autoplay loop muted playsinline preload="metadata" poster="Woman_sleeping_peacefully_in_bed_202608201426.jpeg">
+                  <source src="DRIFT AWAY.mp4" type="video/mp4">
+                </video>
+              </div>
+              <div class="ritual-photo-bar">DRIFT AWAY</div>
+            </div>
           </div>
-          <div class="ritual-photo-card">
-            <div class="ritual-photo-stage">
-              <video autoplay loop muted playsinline preload="metadata" poster="Woman_relaxing_with_eye_mask_202608211242.jpeg">
-                <source src="WEAR.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="ritual-photo-bar">WEAR</div>
-          </div>
-          <div class="ritual-photo-card">
-            <div class="ritual-photo-stage">
-              <video autoplay loop muted playsinline preload="metadata" poster="Woman_sleeping_peacefully_in_bed_202608201426.jpeg">
-                <source src="DRIFT AWAY.mp4" type="video/mp4">
-              </video>
-            </div>
-            <div class="ritual-photo-bar">DRIFT AWAY</div>
+
+          <!-- Mobile-Only Slide Arrows -->
+          <div class="ritual-mobile-arrows" aria-label="Slide steps">
+            <button type="button" class="ritual-arrow-btn" onclick="slideRitual(-1)" aria-label="Previous step">&larr;</button>
+            <button type="button" class="ritual-arrow-btn" onclick="slideRitual(1)" aria-label="Next step">&rarr;</button>
           </div>
         </div>
 
@@ -4995,6 +5046,14 @@
         wrap.classList.remove('playing');
         if (marquee) marquee.classList.remove('paused');
       }
+    }
+
+    function slideRitual(dir) {
+      const slider = document.getElementById('ritualSlider');
+      if (!slider) return;
+      const card = slider.querySelector('.ritual-photo-card');
+      const step = card ? card.offsetWidth + 14 : 280;
+      slider.scrollBy({ left: dir * step, behavior: 'smooth' });
     }
 
     // Ensure all muted autoplay videos (Customer Stories, Steps, Hero) play reliably on iOS Safari & Android Chrome
