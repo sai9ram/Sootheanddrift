@@ -2189,8 +2189,14 @@
       .shop-hero-grid { grid-template-columns: 1fr; gap: 2.25rem; text-align: center; }
       .shop-hero-left { align-items: center; }
       .shop-hero-rating { justify-content: center; }
-      .feature-circles-grid { justify-content: flex-start; gap: 1.15rem; }
-      .feature-circle-item { min-width: 116px; }
+      .feature-circles-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.35rem 0.75rem;
+        overflow-x: visible;
+        cursor: default;
+      }
+      .feature-circle-item { min-width: 0; }
     }
     @media (max-width: 560px) {
       .shop-hero-pill {
@@ -2198,12 +2204,12 @@
         letter-spacing: 0.04em;
         padding: 0.42rem 0.75rem;
       }
-      .feature-circles-section { padding: 26px 0 28px; }
-      .feature-circles-grid { gap: 0.9rem; }
-      .feature-circle-item { min-width: 102px; gap: 0.6rem; }
-      .feature-circle-ring { width: 62px; height: 62px; }
+      .feature-circles-section { padding: 28px 0 32px; }
+      .feature-circles-grid { gap: 1.15rem 0.55rem; }
+      .feature-circle-item { min-width: 0; gap: 0.55rem; }
+      .feature-circle-ring { width: 60px; height: 60px; }
       .feature-circle-ring svg { width: 24px; height: 24px; }
-      .feature-circle-label { font-size: 0.64rem; letter-spacing: 0.05em; }
+      .feature-circle-label { font-size: 0.62rem; letter-spacing: 0.04em; }
     }
 
     /* ============================================================
