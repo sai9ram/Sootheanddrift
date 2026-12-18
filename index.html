@@ -2656,22 +2656,24 @@
     }
     .reviews-marquee-wrap {
       position: relative;
-      overflow: hidden;
-      padding: 0.25rem 0 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0.25rem 0.25rem 0.85rem;
+      cursor: grab;
     }
+    .reviews-marquee-wrap::-webkit-scrollbar { display: none; }
+    .reviews-marquee-wrap.dragging { cursor: grabbing; }
     .reviews-4grid {
       display: flex;
       gap: 1.25rem;
       width: max-content;
-      animation: reviewsAutoScroll 54s linear infinite;
-    }
-    @keyframes reviewsAutoScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
     }
     .review-card-v2 {
       width: 310px;
       flex: 0 0 310px;
+      scroll-snap-align: start;
       background: var(--color-bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
@@ -2680,6 +2682,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1rem;
+      user-select: none;
     }
     .review-card-v2 h3 {
       font-family: var(--font-serif);
@@ -4223,70 +4226,6 @@
               </div>
               <div class="review-author">Aisha N. &middot; Verified Buyer</div>
             </div>
-
-            <!-- Seamless Continuous Loop Clones -->
-            <div class="review-card-v2" aria-hidden="true">
-              <div>
-                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <h3>&ldquo;Brings my eyes back to life&rdquo;</h3>
-                <p>&ldquo;After 9 hours staring at spreadsheets, 20 minutes with this warm steam mask completely erases the burning and redness.&rdquo;</p>
-              </div>
-              <div class="review-author">Hannah K. &middot; Verified Buyer</div>
-            </div>
-
-            <div class="review-card-v2" aria-hidden="true">
-              <div>
-                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <h3>&ldquo;Now it&rsquo;s our nightly ritual&rdquo;</h3>
-                <p>&ldquo;We got the 2-Pack. No cords, no microwave, just tear open and drift off while listening to the QR soundscapes.&rdquo;</p>
-              </div>
-              <div class="review-author">Marcus &amp; Priya &middot; Verified Buyers</div>
-            </div>
-
-            <div class="review-card-v2" aria-hidden="true">
-              <div>
-                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <h3>&ldquo;Red-eye flight essential&rdquo;</h3>
-                <p>&ldquo;TSA friendly and individually sealed. I keep two in my carry-on and land looking rested instead of puffy.&rdquo;</p>
-              </div>
-              <div class="review-author">David P. &middot; Verified Buyer</div>
-            </div>
-
-            <div class="review-card-v2" aria-hidden="true">
-              <div>
-                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <h3>&ldquo;Gentle on lash extensions&rdquo;</h3>
-                <p>&ldquo;So soft and completely unscented. The moist warmth stays steady for nearly an hour without pressing on my lashes.&rdquo;</p>
-              </div>
-              <div class="review-author">Elena R. &middot; Verified Buyer</div>
-            </div>
-
-            <div class="review-card-v2" aria-hidden="true">
-              <div>
-                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <h3>&ldquo;Saved my post-migraine evenings&rdquo;</h3>
-                <p>&ldquo;Gentle moist warmth without heavy pressure or artificial scents. Within 5 minutes my temples loosen up and I actually look forward to bed.&rdquo;</p>
-              </div>
-              <div class="review-author">Sofia M. &middot; Verified Buyer</div>
-            </div>
-
-            <div class="review-card-v2" aria-hidden="true">
-              <div>
-                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <h3>&ldquo;Best gift I&rsquo;ve bought all year&rdquo;</h3>
-                <p>&ldquo;Gifted a pack to my wife and ended up using half of them after late work nights. Pairing it with the QR soundtrack feels like a 5-star spa.&rdquo;</p>
-              </div>
-              <div class="review-author">Jason T. &middot; Verified Buyer</div>
-            </div>
-
-            <div class="review-card-v2" aria-hidden="true">
-              <div>
-                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-                <h3>&ldquo;Instant relief for dry eyes&rdquo;</h3>
-                <p>&ldquo;After taking out my contacts, I tear open a sachet and let the soft steam work for 30 minutes. Zero dryness or puffiness the next morning.&rdquo;</p>
-              </div>
-              <div class="review-author">Aisha N. &middot; Verified Buyer</div>
-            </div>
           </div>
         </div>
       </div>
@@ -5224,7 +5163,7 @@
 
     // Inline "Join the moment of calm" Email Capture + Desktop Drag-Scroll for Horizontal Strips
     document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('.feature-circles-grid, .occasion-strip').forEach((strip) => {
+      document.querySelectorAll('.feature-circles-grid, .occasion-strip, .reviews-marquee-wrap').forEach((strip) => {
         let isDown = false, startX = 0, scrollLeft = 0;
         strip.addEventListener('mousedown', (e) => {
           isDown = true; strip.classList.add('dragging');
