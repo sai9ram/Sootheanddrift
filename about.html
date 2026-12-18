@@ -1298,6 +1298,58 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* Full-Bleed Atmospheric Background Image for About Page */
+    .about-page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url('about-assets/about-tear-warm-drift.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+    .about-page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2, 5, 11, 0.72) 0%, rgba(5, 11, 22, 0.84) 45%, rgba(2, 5, 11, 0.92) 100%);
+    }
+    .stars-container {
+      background: transparent !important;
+      opacity: 0.55;
+    }
+    .about-hero-glass {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 2.5rem 2.5rem;
+      border-radius: 26px;
+      background: rgba(5, 11, 22, 0.72);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(229, 192, 123, 0.28);
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+    .about-hero-glass h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      color: var(--color-gold-light);
+      font-weight: 400;
+      margin-bottom: 1.15rem;
+    }
+    .about-hero-glass p {
+      color: var(--color-text-main);
+      font-size: 1.02rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .about-hero-glass p:last-child { margin-bottom: 0; }
+    @media (max-width: 640px) {
+      .about-hero-glass { padding: 1.65rem 1.25rem; }
+    }
+
     /* Brand Story Editorial Enhancements (PDF Pages 10-12) */
     .pillars-4grid {
       display: grid;
@@ -1640,6 +1692,8 @@
   </style>
 </head>
 <body>
+  <!-- Full-Bleed Background Image -->
+  <div class="about-page-bg" aria-hidden="true"></div>
 
   <!-- Starry Background Canvas -->
   <div class="stars-container">
@@ -1681,17 +1735,12 @@
           <h1>The Art of <span class="highlight">Taking a Pause.</span></h1>
         </div>
 
-        <div class="story-grid">
-          <div class="story-card-text reveal-fade-left">
-            <h2>One Little Pause at a Time</h2>
-            <p>The world moves fast. Days get busy. Screens keep us connected, schedules keep us occupied, and somewhere between everything we do, we forget to make time for ourselves.</p>
-            <p>At SOOTHE &amp; DRIFT, we believe that taking a moment to pause isn&rsquo;t a luxury. It&rsquo;s something we all deserve.</p>
-            <p>We created SOOTHE &amp; DRIFT around a simple idea: make everyday moments of relaxation feel a little more special.</p>
-            <p>Through thoughtfully designed self-care essentials, comforting warmth and a world of calming original music, we invite you to slow down, unwind and reconnect with yourself &mdash; one little pause at a time.</p>
-          </div>
-          <div class="story-card-hud reveal-fade-right" style="position: relative; overflow: hidden; padding: 0; height: auto; min-height: 0; display: block; border-radius: 24px; border: 1px solid rgba(229,192,123,0.28);">
-            <img loading="lazy" decoding="async" src="about-assets/about-tear-warm-drift.jpg" alt="Soothe & Drift — Tear. Warm. Drift Away." style="width: 100%; height: auto; display: block; object-fit: contain;">
-          </div>
+        <div class="about-hero-glass reveal-fade-up">
+          <h2>One Little Pause at a Time</h2>
+          <p>The world moves fast. Days get busy. Screens keep us connected, schedules keep us occupied, and somewhere between everything we do, we forget to make time for ourselves.</p>
+          <p>At SOOTHE &amp; DRIFT, we believe that taking a moment to pause isn&rsquo;t a luxury. It&rsquo;s something we all deserve.</p>
+          <p>We created SOOTHE &amp; DRIFT around a simple idea: make everyday moments of relaxation feel a little more special.</p>
+          <p>Through thoughtfully designed self-care essentials, comforting warmth and a world of calming original music, we invite you to slow down, unwind and reconnect with yourself &mdash; one little pause at a time.</p>
         </div>
       </div>
     </section>
