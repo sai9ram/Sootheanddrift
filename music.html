@@ -1717,11 +1717,13 @@
     }
     .ms-player-frame {
       width: 100%;
-      height: 176px;
+      aspect-ratio: 16 / 9;
+      min-height: 260px;
       border-radius: 16px;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: rgba(2, 5, 11, 0.85);
+      border: 1px solid rgba(229, 192, 123, 0.22);
+      background: #02050b;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
     }
     .ms-player-frame iframe {
       width: 100%;

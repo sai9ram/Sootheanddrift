@@ -2556,16 +2556,32 @@
       font-weight: 700;
     }
 
-    /* 5. UGC Customer Stories (4 Video Cards) & 4 Written Reviews */
+    /* 5. UGC Customer Stories — Modern Auto-Scrolling Video Carousel with Play Button */
+    .ugc-marquee-wrap {
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 4.25rem;
+      padding: 0.25rem 0 0.75rem;
+    }
     .ugc-4grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
       gap: 1.25rem;
-      margin-bottom: 4.5rem;
+      width: max-content;
+      animation: ugcAutoScroll 36s linear infinite;
+    }
+    .ugc-marquee-wrap:hover .ugc-4grid,
+    .ugc-marquee-wrap.paused .ugc-4grid {
+      animation-play-state: paused;
+    }
+    @keyframes ugcAutoScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
     .ugc-video-card {
+      width: 268px;
+      flex: 0 0 268px;
       background: var(--color-bg-card);
-      border: 1px solid rgba(229, 192, 123, 0.2);
+      border: 1px solid rgba(229, 192, 123, 0.22);
       border-radius: 20px;
       overflow: hidden;
       display: flex;
@@ -2577,6 +2593,7 @@
       background: #02050b;
       position: relative;
       overflow: hidden;
+      cursor: pointer;
     }
     .ugc-video-wrap video {
       width: 100%;
@@ -2584,8 +2601,38 @@
       object-fit: cover;
       display: block;
     }
+    .ugc-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(246, 235, 208, 0.85);
+      background: rgba(2, 5, 11, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--color-gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      z-index: 3;
+    }
+    .ugc-play-btn:hover {
+      transform: translate(-50%, -50%) scale(1.08);
+      background: rgba(229, 192, 123, 0.92);
+      color: #02050b;
+    }
+    .ugc-video-wrap.playing .ugc-play-btn {
+      opacity: 0;
+      pointer-events: none;
+    }
     .ugc-video-meta {
-      padding: 0.95rem 1.05rem;
+      padding: 0.9rem 1.05rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -2599,6 +2646,42 @@
       color: var(--color-gold);
       font-size: 0.74rem;
       font-weight: 600;
+    }
+
+    /* Mobile-Readable Gift Occasion Icons (Below Gift Banner on Mobile) */
+    .gift-mobile-icons {
+      display: none;
+      margin-top: 1.15rem;
+      gap: 0.65rem;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px 2px;
+    }
+    .gift-mobile-icons::-webkit-scrollbar { display: none; }
+    .gift-occ-chip {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 96px;
+      padding: 0.85rem 0.65rem;
+      border-radius: 14px;
+      background: rgba(11, 22, 42, 0.78);
+      border: 1px solid rgba(229, 192, 123, 0.28);
+      text-align: center;
+    }
+    .gift-occ-chip svg {
+      width: 24px;
+      height: 24px;
+      color: var(--color-gold-light);
+    }
+    .gift-occ-chip span {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--color-text-bright);
+      line-height: 1.25;
     }
     .reviews-4grid {
       display: grid;
@@ -3077,7 +3160,6 @@
       /* Lumidew / Body Restore Horizontal Sliding Carousels on Mobile */
       .lifestyle-5grid,
       .warmth-4grid,
-      .ugc-4grid,
       .reviews-4grid,
       .ritual-photo-3grid,
       .ingredients-4grid,
@@ -3095,7 +3177,6 @@
       }
       .lifestyle-5grid::-webkit-scrollbar,
       .warmth-4grid::-webkit-scrollbar,
-      .ugc-4grid::-webkit-scrollbar,
       .reviews-4grid::-webkit-scrollbar,
       .ritual-photo-3grid::-webkit-scrollbar,
       .ingredients-4grid::-webkit-scrollbar,
@@ -3104,13 +3185,14 @@
       }
       .lifestyle-5grid > * { flex: 0 0 66%; scroll-snap-align: center; }
       .warmth-4grid > * { flex: 0 0 76%; scroll-snap-align: center; }
-      .ugc-4grid > * { flex: 0 0 74%; scroll-snap-align: center; }
       .reviews-4grid > * { flex: 0 0 82%; scroll-snap-align: center; }
       .ritual-photo-3grid > * { flex: 0 0 80%; scroll-snap-align: center; }
       .ingredients-4grid > * { flex: 0 0 74%; scroll-snap-align: center; }
       #stock-up .dtc-3col > * { flex: 0 0 84%; scroll-snap-align: center; }
 
-      .ugc-4grid { margin-bottom: 3rem; }
+      .ugc-video-card { width: 230px; flex: 0 0 230px; }
+      .ugc-marquee-wrap { margin-bottom: 3rem; }
+      .gift-mobile-icons { display: flex; }
       .science-3grid { grid-template-columns: repeat(3, 1fr); gap: 0.75rem; margin: 1.75rem auto 2.75rem; }
       .science-circle-ring { width: 64px; height: 64px; }
       .science-circle-ring svg { width: 24px; height: 24px; }
@@ -3854,52 +3936,111 @@
         </div>
         <div class="mobile-swipe-hint" aria-hidden="true">&larr; Swipe stories &rarr;</div>
 
-        <div class="ugc-4grid">
-          <div class="ugc-video-card">
-            <div class="ugc-video-wrap">
-              <video controls muted playsinline preload="metadata" poster="Woman_relaxing_using_eye_mask_202608211233.jpeg">
-                <source src="Woman_talking_about_eye_mask_202608211331.mp4" type="video/mp4">
-              </video>
+        <div class="ugc-marquee-wrap" id="ugcMarquee">
+          <div class="ugc-4grid">
+            <div class="ugc-video-card">
+              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
+                <video playsinline preload="metadata" poster="Woman_relaxing_using_eye_mask_202608211233.jpeg">
+                  <source src="Woman_talking_about_eye_mask_202608211331.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
+              </div>
+              <div class="ugc-video-meta">
+                <strong>After Screen Time</strong>
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
             </div>
-            <div class="ugc-video-meta">
-              <strong>After Screen Time</strong>
-              <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
-          </div>
 
-          <div class="ugc-video-card">
-            <div class="ugc-video-wrap">
-              <video controls muted playsinline preload="metadata" poster="Woman_wearing_eye_mask_on_202608211228.jpeg">
-                <source src="Man_talking_on_airplane_202608211346.mp4" type="video/mp4">
-              </video>
+            <div class="ugc-video-card">
+              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
+                <video playsinline preload="metadata" poster="Woman_wearing_eye_mask_on_202608211228.jpeg">
+                  <source src="Man_talking_on_airplane_202608211346.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
+              </div>
+              <div class="ugc-video-meta">
+                <strong>Flight &amp; Travel</strong>
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
             </div>
-            <div class="ugc-video-meta">
-              <strong>Flight &amp; Travel</strong>
-              <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
-          </div>
 
-          <div class="ugc-video-card">
-            <div class="ugc-video-wrap">
-              <video controls muted playsinline preload="metadata" poster="Person_showcasing_product_pouch_2K_202608201551.jpeg">
-                <source src="Woman_holding_SOTHE_DRIFT_pouch_202608211406.mp4" type="video/mp4">
-              </video>
+            <div class="ugc-video-card">
+              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
+                <video playsinline preload="metadata" poster="Person_showcasing_product_pouch_2K_202608201551.jpeg">
+                  <source src="Woman_holding_SOTHE_DRIFT_pouch_202608211406.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
+              </div>
+              <div class="ugc-video-meta">
+                <strong>Nightly Wind-Down</strong>
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
             </div>
-            <div class="ugc-video-meta">
-              <strong>Nightly Wind-Down</strong>
-              <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-            </div>
-          </div>
 
-          <div class="ugc-video-card">
-            <div class="ugc-video-wrap">
-              <video controls muted playsinline preload="metadata" poster="Woman_resting_with_eye_mask_202608211224.jpeg">
-                <source src="Man_talking_about_eye_mask_202608211416.mp4" type="video/mp4">
-              </video>
+            <div class="ugc-video-card">
+              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
+                <video playsinline preload="metadata" poster="Woman_resting_with_eye_mask_202608211224.jpeg">
+                  <source src="Man_talking_about_eye_mask_202608211416.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
+              </div>
+              <div class="ugc-video-meta">
+                <strong>Deep Eye Relief</strong>
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
             </div>
-            <div class="ugc-video-meta">
-              <strong>Deep Eye Relief</strong>
-              <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+
+            <!-- Seamless Auto-Scroll Loop Clones -->
+            <div class="ugc-video-card" aria-hidden="true">
+              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
+                <video playsinline preload="metadata" poster="Woman_relaxing_using_eye_mask_202608211233.jpeg">
+                  <source src="Woman_talking_about_eye_mask_202608211331.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
+              </div>
+              <div class="ugc-video-meta">
+                <strong>After Screen Time</strong>
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
+            </div>
+
+            <div class="ugc-video-card" aria-hidden="true">
+              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
+                <video playsinline preload="metadata" poster="Woman_wearing_eye_mask_on_202608211228.jpeg">
+                  <source src="Man_talking_on_airplane_202608211346.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
+              </div>
+              <div class="ugc-video-meta">
+                <strong>Flight &amp; Travel</strong>
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
+            </div>
+
+            <div class="ugc-video-card" aria-hidden="true">
+              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
+                <video playsinline preload="metadata" poster="Person_showcasing_product_pouch_2K_202608201551.jpeg">
+                  <source src="Woman_holding_SOTHE_DRIFT_pouch_202608211406.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
+              </div>
+              <div class="ugc-video-meta">
+                <strong>Nightly Wind-Down</strong>
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
+            </div>
+
+            <div class="ugc-video-card" aria-hidden="true">
+              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
+                <video playsinline preload="metadata" poster="Woman_resting_with_eye_mask_202608211224.jpeg">
+                  <source src="Man_talking_about_eye_mask_202608211416.mp4" type="video/mp4">
+                </video>
+                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
+              </div>
+              <div class="ugc-video-meta">
+                <strong>Deep Eye Relief</strong>
+                <span>&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+              </div>
             </div>
           </div>
         </div>
@@ -4212,6 +4353,30 @@
 
         <div class="showcase-frame">
           <img src="storyboard/Artboard-5.jpg?v=2" alt="The Perfect Gift for You and Your Loved One — Soothe & Drift" width="1600" height="341" loading="lazy" decoding="async">
+        </div>
+
+        <!-- Crisp Readable Gift Occasion Icons on Mobile -->
+        <div class="gift-mobile-icons" aria-label="Gifting Occasions">
+          <div class="gift-occ-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <span>Anniversary<br>Gift</span>
+          </div>
+          <div class="gift-occ-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            <span>Birthday<br>Surprise</span>
+          </div>
+          <div class="gift-occ-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Date Night<br>Essential</span>
+          </div>
+          <div class="gift-occ-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span>Wellness &amp;<br>Self-Care</span>
+          </div>
+          <div class="gift-occ-chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <span>Holiday<br>Gift</span>
+          </div>
         </div>
       </div>
     </section>
@@ -4793,6 +4958,31 @@
       } else {
         document.getElementById('total-price').textContent = `$${total}`;
         document.getElementById('buy-now-btn').textContent = `Buy Now \u2014 $${total} \u2197`;
+      }
+    }
+
+    function toggleUgcVideo(wrap) {
+      const vid = wrap.querySelector('video');
+      const marquee = document.getElementById('ugcMarquee');
+      if (!vid) return;
+      if (vid.paused) {
+        document.querySelectorAll('.ugc-video-wrap video').forEach(v => {
+          if (v !== vid) {
+            v.pause();
+            v.controls = false;
+            v.closest('.ugc-video-wrap')?.classList.remove('playing');
+          }
+        });
+        vid.muted = false;
+        vid.controls = true;
+        vid.play().catch(() => { vid.muted = true; vid.play(); });
+        wrap.classList.add('playing');
+        if (marquee) marquee.classList.add('paused');
+      } else {
+        vid.pause();
+        vid.controls = false;
+        wrap.classList.remove('playing');
+        if (marquee) marquee.classList.remove('paused');
       }
     }
 
