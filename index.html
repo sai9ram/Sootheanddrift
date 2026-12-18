@@ -2572,11 +2572,7 @@
       display: flex;
       gap: 1.25rem;
       width: max-content;
-      animation: ugcAutoScroll 36s linear infinite;
-    }
-    .ugc-marquee-wrap:hover .ugc-4grid,
-    .ugc-marquee-wrap.paused .ugc-4grid {
-      animation-play-state: paused;
+      animation: ugcAutoScroll 46s linear infinite;
     }
     @keyframes ugcAutoScroll {
       0% { transform: translateX(0); }
@@ -2598,42 +2594,12 @@
       background: #02050b;
       position: relative;
       overflow: hidden;
-      cursor: pointer;
     }
     .ugc-video-wrap video {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-    }
-    .ugc-play-btn {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(246, 235, 208, 0.85);
-      background: rgba(2, 5, 11, 0.68);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: var(--color-gold-light);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: transform 0.25s ease, opacity 0.25s ease, background 0.25s ease;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
-      z-index: 3;
-    }
-    .ugc-play-btn:hover {
-      transform: translate(-50%, -50%) scale(1.08);
-      background: rgba(229, 192, 123, 0.92);
-      color: #02050b;
-    }
-    .ugc-video-wrap.playing .ugc-play-btn {
-      opacity: 0;
       pointer-events: none;
     }
     .ugc-video-meta {
@@ -3942,13 +3908,12 @@
         <div class="mobile-swipe-hint" aria-hidden="true">&larr; Swipe stories &rarr;</div>
 
         <div class="ugc-marquee-wrap" id="ugcMarquee">
-          <div class="ugc-4grid" style="animation-duration: 46s;">
+          <div class="ugc-4grid">
             <div class="ugc-video-card">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/after-screen-time.jpg">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/after-screen-time.jpg">
                   <source src="After Screen Time.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play After Screen Time story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>After Screen Time</strong>
@@ -3957,11 +3922,10 @@
             </div>
 
             <div class="ugc-video-card">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/during-flight-travel.jpg">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/during-flight-travel.jpg">
                   <source src="Flight & Travel.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play Flight & Travel story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>Flight &amp; Travel</strong>
@@ -3970,11 +3934,10 @@
             </div>
 
             <div class="ugc-video-card">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/for-deeper-sleep.jpg">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/for-deeper-sleep.jpg">
                   <source src="Nightly Wind Down.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play Nightly Wind Down story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>Nightly Wind Down</strong>
@@ -3983,11 +3946,10 @@
             </div>
 
             <div class="ugc-video-card">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/daily-eye-relaxation.jpg?v=2">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/daily-eye-relaxation.jpg?v=2">
                   <source src="Deep Eye Relief.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play Deep Eye Relief story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>Deep Eye Relief</strong>
@@ -3996,11 +3958,10 @@
             </div>
 
             <div class="ugc-video-card">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="Woman_resting_with_eye_mask_202608211224.jpeg">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="Woman_resting_with_eye_mask_202608211224.jpeg">
                   <source src="After Work.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play After Work story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>After Work</strong>
@@ -4009,11 +3970,10 @@
             </div>
 
             <div class="ugc-video-card">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/spa-like-self-care.jpg?v=2">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/spa-like-self-care.jpg?v=2">
                   <source src="Self-Care Night.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play Self-Care Night story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>Self-Care Night</strong>
@@ -4023,11 +3983,10 @@
 
             <!-- Seamless Auto-Scroll Loop Clones (6 Videos) -->
             <div class="ugc-video-card" aria-hidden="true">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/after-screen-time.jpg">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/after-screen-time.jpg">
                   <source src="After Screen Time.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>After Screen Time</strong>
@@ -4036,11 +3995,10 @@
             </div>
 
             <div class="ugc-video-card" aria-hidden="true">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/during-flight-travel.jpg">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/during-flight-travel.jpg">
                   <source src="Flight & Travel.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>Flight &amp; Travel</strong>
@@ -4049,11 +4007,10 @@
             </div>
 
             <div class="ugc-video-card" aria-hidden="true">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/for-deeper-sleep.jpg">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/for-deeper-sleep.jpg">
                   <source src="Nightly Wind Down.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>Nightly Wind Down</strong>
@@ -4062,11 +4019,10 @@
             </div>
 
             <div class="ugc-video-card" aria-hidden="true">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/daily-eye-relaxation.jpg?v=2">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/daily-eye-relaxation.jpg?v=2">
                   <source src="Deep Eye Relief.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>Deep Eye Relief</strong>
@@ -4075,11 +4031,10 @@
             </div>
 
             <div class="ugc-video-card" aria-hidden="true">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="Woman_resting_with_eye_mask_202608211224.jpeg">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="Woman_resting_with_eye_mask_202608211224.jpeg">
                   <source src="After Work.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>After Work</strong>
@@ -4088,11 +4043,10 @@
             </div>
 
             <div class="ugc-video-card" aria-hidden="true">
-              <div class="ugc-video-wrap" onclick="toggleUgcVideo(this)">
-                <video playsinline preload="metadata" poster="lifestyle/spa-like-self-care.jpg?v=2">
+              <div class="ugc-video-wrap">
+                <video autoplay loop muted playsinline preload="auto" poster="lifestyle/spa-like-self-care.jpg?v=2">
                   <source src="Self-Care Night.mp4" type="video/mp4">
                 </video>
-                <button type="button" class="ugc-play-btn" aria-label="Play story">&#9654;</button>
               </div>
               <div class="ugc-video-meta">
                 <strong>Self-Care Night</strong>
