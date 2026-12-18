@@ -1728,12 +1728,26 @@
     }
     .ms-popout-shield {
       position: absolute;
-      top: 0;
-      right: 0;
-      width: 60px;
-      height: 58px;
-      z-index: 5;
-      background: transparent;
+      top: 8px;
+      right: 8px;
+      width: 52px;
+      height: 52px;
+      z-index: 6;
+      border-radius: 12px;
+      background: radial-gradient(circle at 50% 50%, #0b162a 0%, #02050b 100%);
+      border: 1px solid rgba(229, 192, 123, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+      user-select: none;
+    }
+    .ms-popout-shield img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
     }
     .ms-player-frame iframe {
       width: 100%;
@@ -2285,7 +2299,7 @@
             </div>
 
             <div class="ms-player-frame">
-              <div class="ms-popout-shield" aria-hidden="true"></div>
+              <div class="ms-popout-shield" aria-hidden="true"><img src="logo-sm.jpg?v=2" alt=""></div>
               <iframe id="drive-player-frame"
                 src="https://drive.google.com/file/d/1-JjWmHrSHUFm5p7P2Is1mkOcKEJVePZi/preview"
                 allow="autoplay; encrypted-media; fullscreen"
