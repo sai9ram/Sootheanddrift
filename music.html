@@ -1717,9 +1717,10 @@
     }
     .ms-player-frame {
       position: relative;
+      z-index: 3;
       width: 100%;
       aspect-ratio: 16 / 9;
-      min-height: 260px;
+      min-height: 220px;
       border-radius: 16px;
       overflow: hidden;
       border: 1px solid rgba(229, 192, 123, 0.22);
@@ -2302,7 +2303,8 @@
               <div class="ms-popout-shield" aria-hidden="true"><img src="logo-sm.jpg?v=2" alt=""></div>
               <iframe id="drive-player-frame"
                 src="https://drive.google.com/file/d/1-JjWmHrSHUFm5p7P2Is1mkOcKEJVePZi/preview"
-                allow="autoplay; encrypted-media; fullscreen"
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
+                referrerpolicy="no-referrer-when-downgrade"
                 allowfullscreen
                 title="Soothe & Drift Soundtrack Player"></iframe>
             </div>

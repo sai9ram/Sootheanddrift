@@ -4997,6 +4997,44 @@
       }
     }
 
+    // Ensure all muted autoplay videos (Customer Stories, Steps, Hero) play reliably on iOS Safari & Android Chrome
+    document.addEventListener('DOMContentLoaded', () => {
+      const autoVideos = Array.from(document.querySelectorAll('video[autoplay]'));
+      autoVideos.forEach(v => {
+        v.muted = true;
+        v.defaultMuted = true;
+        v.playsInline = true;
+        v.setAttribute('muted', '');
+        v.setAttribute('playsinline', '');
+        v.setAttribute('webkit-playsinline', '');
+      });
+      if ('IntersectionObserver' in window) {
+        const vidObs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const v = entry.target;
+            if (entry.isIntersecting) {
+              v.muted = true;
+              v.play().catch(() => {});
+            } else {
+              v.pause();
+            }
+          });
+        }, { threshold: 0.1 });
+        autoVideos.forEach(v => vidObs.observe(v));
+      }
+      const unlockVideos = () => {
+        autoVideos.forEach(v => {
+          const rect = v.getBoundingClientRect();
+          if (rect.bottom > 0 && rect.top < window.innerHeight) {
+            v.muted = true;
+            v.play().catch(() => {});
+          }
+        });
+      };
+      window.addEventListener('touchstart', unlockVideos, { once: true, passive: true });
+      window.addEventListener('scroll', unlockVideos, { once: true, passive: true });
+    });
+
     // Inline "Join the moment of calm" Email Capture + Desktop Drag-Scroll for Horizontal Strips
     document.addEventListener('DOMContentLoaded', () => {
       document.querySelectorAll('.feature-circles-grid, .occasion-strip').forEach((strip) => {
