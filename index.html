@@ -3147,13 +3147,28 @@
     @media (max-width: 768px) {
       .sd-section { padding: 54px 0; }
       .sd-head { margin-bottom: 2.1rem; }
-      .sd-head h2,
-      .sd-head h2.title-wide,
-      .dtc-title,
-      #guarantee .cta-inner-text h2 {
-        white-space: normal !important;
-        font-size: clamp(1.65rem, 6.2vw, 2.2rem) !important;
+      .sd-head .tagline {
+        white-space: nowrap;
+        font-size: clamp(0.56rem, 2.5vw, 0.72rem);
+        letter-spacing: 0.14em;
+      }
+      .sd-head h2 {
+        white-space: nowrap !important;
+        font-size: clamp(1rem, 4.2vw, 1.8rem) !important;
         line-height: 1.18;
+      }
+      .sd-head h2.title-wide {
+        white-space: nowrap !important;
+        font-size: clamp(0.78rem, 3.15vw, 1.45rem) !important;
+        line-height: 1.2;
+      }
+      .dtc-title {
+        white-space: nowrap !important;
+        font-size: clamp(1.25rem, 5.2vw, 1.9rem) !important;
+      }
+      #guarantee .cta-inner-text h2 {
+        white-space: nowrap !important;
+        font-size: clamp(0.95rem, 4.05vw, 1.7rem) !important;
       }
       .mobile-swipe-hint { display: flex; }
 
