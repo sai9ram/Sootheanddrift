@@ -2654,12 +2654,24 @@
       color: var(--color-text-bright);
       line-height: 1.25;
     }
+    .reviews-marquee-wrap {
+      position: relative;
+      overflow: hidden;
+      padding: 0.25rem 0 0.75rem;
+    }
     .reviews-4grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      display: flex;
       gap: 1.25rem;
+      width: max-content;
+      animation: reviewsAutoScroll 54s linear infinite;
+    }
+    @keyframes reviewsAutoScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
     .review-card-v2 {
+      width: 310px;
+      flex: 0 0 310px;
       background: var(--color-bg-card);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 20px;
@@ -3180,7 +3192,6 @@
       /* Lumidew / Body Restore Horizontal Sliding Carousels on Mobile */
       .lifestyle-5grid,
       .warmth-4grid,
-      .reviews-4grid,
       .ritual-photo-3grid,
       .ingredients-4grid,
       #stock-up .dtc-3col {
@@ -3197,7 +3208,6 @@
       }
       .lifestyle-5grid::-webkit-scrollbar,
       .warmth-4grid::-webkit-scrollbar,
-      .reviews-4grid::-webkit-scrollbar,
       .ritual-photo-3grid::-webkit-scrollbar,
       .ingredients-4grid::-webkit-scrollbar,
       #stock-up .dtc-3col::-webkit-scrollbar {
@@ -3205,13 +3215,14 @@
       }
       .lifestyle-5grid > * { flex: 0 0 66%; scroll-snap-align: center; }
       .warmth-4grid > * { flex: 0 0 76%; scroll-snap-align: center; }
-      .reviews-4grid > * { flex: 0 0 82%; scroll-snap-align: center; }
       .ritual-photo-3grid > * { flex: 0 0 80%; scroll-snap-align: center; }
       .ingredients-4grid > * { flex: 0 0 74%; scroll-snap-align: center; }
       #stock-up .dtc-3col {
         padding-top: 1.15rem !important;
       }
       #stock-up .dtc-3col > * { flex: 0 0 84%; scroll-snap-align: center; }
+
+      .review-card-v2 { width: 265px; flex: 0 0 265px; }
 
       .ugc-video-card { width: 230px; flex: 0 0 230px; }
       .ugc-marquee-wrap { margin-bottom: 3rem; }
@@ -4139,43 +4150,135 @@
         <div class="sd-head" style="margin-bottom: 2.25rem;">
           <h2>They Felt the Drift, <span class="highlight">You Will Too&hellip;</span></h2>
         </div>
-        <div class="mobile-swipe-hint" aria-hidden="true">&larr; Swipe reviews &rarr;</div>
 
-        <div class="reviews-4grid">
-          <div class="review-card-v2">
-            <div>
-              <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <h3>&ldquo;Brings my eyes back to life&rdquo;</h3>
-              <p>&ldquo;After 9 hours staring at spreadsheets, 20 minutes with this warm steam mask completely erases the burning and redness.&rdquo;</p>
+        <div class="reviews-marquee-wrap">
+          <div class="reviews-4grid">
+            <div class="review-card-v2">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Brings my eyes back to life&rdquo;</h3>
+                <p>&ldquo;After 9 hours staring at spreadsheets, 20 minutes with this warm steam mask completely erases the burning and redness.&rdquo;</p>
+              </div>
+              <div class="review-author">Hannah K. &middot; Verified Buyer</div>
             </div>
-            <div class="review-author">Hannah K. &middot; Verified Buyer</div>
-          </div>
 
-          <div class="review-card-v2">
-            <div>
-              <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <h3>&ldquo;Now it&rsquo;s our nightly ritual&rdquo;</h3>
-              <p>&ldquo;We got the 2-Box Gift Duo. No cords, no microwave, just tear open and drift off while listening to the QR soundscapes.&rdquo;</p>
+            <div class="review-card-v2">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Now it&rsquo;s our nightly ritual&rdquo;</h3>
+                <p>&ldquo;We got the 2-Pack. No cords, no microwave, just tear open and drift off while listening to the QR soundscapes.&rdquo;</p>
+              </div>
+              <div class="review-author">Marcus &amp; Priya &middot; Verified Buyers</div>
             </div>
-            <div class="review-author">Marcus &amp; Priya &middot; Verified Buyers</div>
-          </div>
 
-          <div class="review-card-v2">
-            <div>
-              <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <h3>&ldquo;Red-eye flight essential&rdquo;</h3>
-              <p>&ldquo;TSA friendly and individually sealed. I keep two in my carry-on and land looking rested instead of puffy.&rdquo;</p>
+            <div class="review-card-v2">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Red-eye flight essential&rdquo;</h3>
+                <p>&ldquo;TSA friendly and individually sealed. I keep two in my carry-on and land looking rested instead of puffy.&rdquo;</p>
+              </div>
+              <div class="review-author">David P. &middot; Verified Buyer</div>
             </div>
-            <div class="review-author">David P. &middot; Verified Buyer</div>
-          </div>
 
-          <div class="review-card-v2">
-            <div>
-              <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-              <h3>&ldquo;Gentle on lash extensions&rdquo;</h3>
-              <p>&ldquo;So soft and completely unscented. The moist warmth stays steady for nearly an hour without pressing on my lashes.&rdquo;</p>
+            <div class="review-card-v2">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Gentle on lash extensions&rdquo;</h3>
+                <p>&ldquo;So soft and completely unscented. The moist warmth stays steady for nearly an hour without pressing on my lashes.&rdquo;</p>
+              </div>
+              <div class="review-author">Elena R. &middot; Verified Buyer</div>
             </div>
-            <div class="review-author">Elena R. &middot; Verified Buyer</div>
+
+            <div class="review-card-v2">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Saved my post-migraine evenings&rdquo;</h3>
+                <p>&ldquo;Gentle moist warmth without heavy pressure or artificial scents. Within 5 minutes my temples loosen up and I actually look forward to bed.&rdquo;</p>
+              </div>
+              <div class="review-author">Sofia M. &middot; Verified Buyer</div>
+            </div>
+
+            <div class="review-card-v2">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Best gift I&rsquo;ve bought all year&rdquo;</h3>
+                <p>&ldquo;Gifted a pack to my wife and ended up using half of them after late work nights. Pairing it with the QR soundtrack feels like a 5-star spa.&rdquo;</p>
+              </div>
+              <div class="review-author">Jason T. &middot; Verified Buyer</div>
+            </div>
+
+            <div class="review-card-v2">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Instant relief for dry eyes&rdquo;</h3>
+                <p>&ldquo;After taking out my contacts, I tear open a sachet and let the soft steam work for 30 minutes. Zero dryness or puffiness the next morning.&rdquo;</p>
+              </div>
+              <div class="review-author">Aisha N. &middot; Verified Buyer</div>
+            </div>
+
+            <!-- Seamless Continuous Loop Clones -->
+            <div class="review-card-v2" aria-hidden="true">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Brings my eyes back to life&rdquo;</h3>
+                <p>&ldquo;After 9 hours staring at spreadsheets, 20 minutes with this warm steam mask completely erases the burning and redness.&rdquo;</p>
+              </div>
+              <div class="review-author">Hannah K. &middot; Verified Buyer</div>
+            </div>
+
+            <div class="review-card-v2" aria-hidden="true">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Now it&rsquo;s our nightly ritual&rdquo;</h3>
+                <p>&ldquo;We got the 2-Pack. No cords, no microwave, just tear open and drift off while listening to the QR soundscapes.&rdquo;</p>
+              </div>
+              <div class="review-author">Marcus &amp; Priya &middot; Verified Buyers</div>
+            </div>
+
+            <div class="review-card-v2" aria-hidden="true">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Red-eye flight essential&rdquo;</h3>
+                <p>&ldquo;TSA friendly and individually sealed. I keep two in my carry-on and land looking rested instead of puffy.&rdquo;</p>
+              </div>
+              <div class="review-author">David P. &middot; Verified Buyer</div>
+            </div>
+
+            <div class="review-card-v2" aria-hidden="true">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Gentle on lash extensions&rdquo;</h3>
+                <p>&ldquo;So soft and completely unscented. The moist warmth stays steady for nearly an hour without pressing on my lashes.&rdquo;</p>
+              </div>
+              <div class="review-author">Elena R. &middot; Verified Buyer</div>
+            </div>
+
+            <div class="review-card-v2" aria-hidden="true">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Saved my post-migraine evenings&rdquo;</h3>
+                <p>&ldquo;Gentle moist warmth without heavy pressure or artificial scents. Within 5 minutes my temples loosen up and I actually look forward to bed.&rdquo;</p>
+              </div>
+              <div class="review-author">Sofia M. &middot; Verified Buyer</div>
+            </div>
+
+            <div class="review-card-v2" aria-hidden="true">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Best gift I&rsquo;ve bought all year&rdquo;</h3>
+                <p>&ldquo;Gifted a pack to my wife and ended up using half of them after late work nights. Pairing it with the QR soundtrack feels like a 5-star spa.&rdquo;</p>
+              </div>
+              <div class="review-author">Jason T. &middot; Verified Buyer</div>
+            </div>
+
+            <div class="review-card-v2" aria-hidden="true">
+              <div>
+                <div style="color:var(--color-gold); margin-bottom:0.55rem;">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                <h3>&ldquo;Instant relief for dry eyes&rdquo;</h3>
+                <p>&ldquo;After taking out my contacts, I tear open a sachet and let the soft steam work for 30 minutes. Zero dryness or puffiness the next morning.&rdquo;</p>
+              </div>
+              <div class="review-author">Aisha N. &middot; Verified Buyer</div>
+            </div>
           </div>
         </div>
       </div>
