@@ -69,7 +69,7 @@ module.exports = async (req, res) => {
                 <h1 style="color:#e5c07b; margin-top:0;">Thank You, ${customerName}!</h1>
                 <p style="color:#d1d5db; line-height:1.6;">We received your order totaling <strong>$${amountTotal} USD</strong> (Ref: <code>${session.id}</code>).</p>
                 <p style="color:#d1d5db; line-height:1.6;">Your Self-Heating Steam Eye Masks will ship within 1–2 business days with free US shipping.</p>
-                <p style="color:#9ca3af; font-size:12px; margin-top:24px;">Soothe &amp; Drift™ &middot; The Art of Taking a Pause</p>
+                <p style="color:#9ca3af; font-size:12px; margin-top:24px;">Soothe &amp; Drift™ &middot; Luxury in Every Pause</p>
               </div>
             `
           })
