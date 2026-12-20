@@ -345,38 +345,21 @@
        MINIMAL EDITORIAL ABOUT PAGE LAYOUT
        ============================================================ */
 
-    /* 1. Minimal Full-Bleed Hero with Half-Shaded Left Overlay */
+    /* 1. Full-Bleed Hero Banner (Clean Image Only) */
     .editorial-hero {
       position: relative;
       min-height: 100vh;
       display: flex;
       align-items: center;
-      padding: 180px 0 120px;
+      background-color: var(--color-bg-dark);
       background-image: url('about-assets/about-tear-warm-drift.jpg');
       background-size: cover;
-      background-position: 72% center;
+      background-position: center center;
       background-repeat: no-repeat;
       overflow: hidden;
     }
 
-    /* Half-shaded left side so right side photo shines through cleanly */
-    .editorial-hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background: linear-gradient(
-        90deg,
-        rgba(2, 5, 11, 0.97) 0%,
-        rgba(2, 5, 11, 0.93) 38%,
-        rgba(5, 11, 22, 0.65) 55%,
-        rgba(5, 11, 22, 0.14) 76%,
-        rgba(5, 11, 22, 0.03) 100%
-      );
-      pointer-events: none;
-    }
-
-    /* Seamless top & bottom edge fade into page background */
+    /* Subtle top & bottom edge blend into page background */
     .editorial-hero::after {
       content: "";
       position: absolute;
@@ -384,42 +367,12 @@
       z-index: 1;
       background: linear-gradient(
         180deg,
-        rgba(2, 5, 11, 0.42) 0%,
-        transparent 22%,
-        transparent 76%,
+        rgba(2, 5, 11, 0.38) 0%,
+        transparent 18%,
+        transparent 80%,
         #02050b 100%
       );
       pointer-events: none;
-    }
-
-    .editorial-hero .container {
-      position: relative;
-      z-index: 2;
-    }
-
-    .editorial-hero-inner {
-      max-width: 540px;
-      margin: 0;
-      text-align: left;
-    }
-
-    .editorial-hero h1 {
-      font-size: clamp(2.4rem, 5vw, 4.2rem);
-      line-height: 1.08;
-      letter-spacing: -0.015em;
-      margin: 0.9rem 0 1.4rem;
-      white-space: nowrap;
-      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .editorial-lead {
-      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
-      color: var(--color-text-main);
-      line-height: 1.82;
-      font-weight: 300;
-      margin: 0;
-      max-width: 470px;
-      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
     }
 
     /* Micro Ritual Strip */
@@ -707,25 +660,10 @@
         padding: 0 1.35rem;
       }
       .editorial-hero {
-        min-height: 92svh;
-        padding: 160px 0 72px;
-        align-items: flex-end;
-        background-position: 78% center;
-      }
-      .editorial-hero::before {
-        background: linear-gradient(
-          180deg,
-          rgba(2, 5, 11, 0.32) 0%,
-          rgba(2, 5, 11, 0.18) 32%,
-          rgba(2, 5, 11, 0.84) 64%,
-          rgba(2, 5, 11, 0.98) 100%
-        );
-      }
-      .editorial-hero-inner {
-        max-width: 100%;
-      }
-      .editorial-hero h1 {
-        font-size: clamp(1.75rem, 7.6vw, 2.5rem) !important;
+        min-height: 54vw;
+        margin-top: 96px;
+        background-size: cover;
+        background-position: center center;
       }
       .ritual-strip {
         padding: 1.35rem 0;
@@ -1328,18 +1266,8 @@
   </header>
 
   <main>
-    <!-- 1. Minimal Editorial Hero -->
-    <section class="editorial-hero">
-      <div class="container">
-        <div class="editorial-hero-inner reveal-fade-up">
-          <span class="eyebrow">About Soothe &amp; Drift</span>
-          <h1>Luxury in <span class="highlight">Every Pause.</span></h1>
-          <p class="editorial-lead">
-            The world moves fast, and somewhere between screens and schedules we forget to pause. We created Soothe &amp; Drift around one quiet idea: making everyday moments of warmth and rest feel effortlessly special.
-          </p>
-        </div>
-      </div>
-    </section>
+    <!-- 1. Full-Bleed Hero Banner -->
+    <section class="editorial-hero" aria-label="Soothe & Drift — Luxury in Every Pause"></section>
 
     <!-- Minimal Essence Strip -->
     <section aria-label="Brand Essentials">
