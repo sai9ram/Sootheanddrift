@@ -345,21 +345,22 @@
        MINIMAL EDITORIAL ABOUT PAGE LAYOUT
        ============================================================ */
 
-    /* 1. Full-Bleed Hero Banner (Clean Image Only) */
+    /* 1. Full-Bleed Hero Banner (Clean 4K Image, Zero Cropping or Navbar Overlap) */
     .editorial-hero {
       position: relative;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
+      width: 100%;
+      margin-top: 96px;
       background-color: var(--color-bg-dark);
-      background-image: url('about-assets/about-tear-warm-drift.jpg?v=4k');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
       overflow: hidden;
     }
 
-    /* Subtle top & bottom edge blend into page background */
+    .editorial-hero-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Subtle bottom edge blend into page background */
     .editorial-hero::after {
       content: "";
       position: absolute;
@@ -367,9 +368,9 @@
       z-index: 1;
       background: linear-gradient(
         180deg,
-        rgba(2, 5, 11, 0.38) 0%,
-        transparent 18%,
-        transparent 80%,
+        rgba(2, 5, 11, 0.25) 0%,
+        transparent 10%,
+        transparent 84%,
         #02050b 100%
       );
       pointer-events: none;
@@ -660,10 +661,7 @@
         padding: 0 1.35rem;
       }
       .editorial-hero {
-        min-height: 56.25vw;
-        margin-top: 96px;
-        background-size: cover;
-        background-position: center center;
+        margin-top: 92px;
       }
       .ritual-strip {
         padding: 1.35rem 0;
@@ -1267,7 +1265,9 @@
 
   <main>
     <!-- 1. Full-Bleed Hero Banner -->
-    <section class="editorial-hero" aria-label="Soothe & Drift — Luxury in Every Pause"></section>
+    <section class="editorial-hero" aria-label="Soothe & Drift — Luxury in Every Pause">
+      <img src="about-assets/about-tear-warm-drift.jpg?v=4k" alt="Soothe & Drift — Tear. Warm. Drift Away. Self-Heating Steam Eye Mask" class="editorial-hero-img" width="3840" height="2160" fetchpriority="high" decoding="async">
+    </section>
 
     <!-- Minimal Essence Strip -->
     <section aria-label="Brand Essentials">
