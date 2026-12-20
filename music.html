@@ -2338,16 +2338,15 @@
                 <div class="ms-live-pill"><span class="ms-live-dot"></span> Now Selected</div>
                 <span id="timer-display" class="ms-timer-badge">60:00</span>
               </div>
-              <h2 id="active-track-name" style="font-family: var(--font-serif); font-size: clamp(1.85rem, 3vw, 2.35rem); color: #fff; font-weight: 400; line-height: 1.15;">Meditation</h2>
-              <div id="active-track-badge" style="font-size: 0.76rem; color: var(--color-gold-light); letter-spacing: 0.08em; text-transform: uppercase;">Track 01 &middot; Mindful Breath Cadence</div>
+              <h2 id="active-track-name" style="font-family: var(--font-serif); font-size: clamp(1.85rem, 3vw, 2.35rem); color: #fff; font-weight: 400; line-height: 1.15;">Chakra Meditation</h2>
+              <div id="active-track-badge" style="font-size: 0.76rem; color: var(--color-gold-light); letter-spacing: 0.08em; text-transform: uppercase;">Track 01 &middot; Peaceful Tones (1 Hour Loop)</div>
             </div>
 
             <div class="ms-player-frame">
-              <div class="ms-popout-shield" aria-hidden="true"><img src="logo-sm.jpg?v=2" alt=""></div>
-              <iframe id="drive-player-frame"
-                src="https://drive.google.com/file/d/1-JjWmHrSHUFm5p7P2Is1mkOcKEJVePZi/preview"
-                allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
-                referrerpolicy="no-referrer-when-downgrade"
+              <iframe id="youtube-player-frame"
+                src="https://www.youtube.com/embed/xe6oymAmXBM?rel=0&modestbranding=1&playsinline=1"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
                 allowfullscreen
                 title="Soothe & Drift Soundtrack Player"></iframe>
             </div>
@@ -2370,34 +2369,23 @@
             </div>
 
             <div class="ms-track-list">
-              <div class="track-strip active" data-track-name="Meditation" data-badge="Track 01 &middot; Mindful Breath Cadence" data-drive-id="1-JjWmHrSHUFm5p7P2Is1mkOcKEJVePZi">
+              <div class="track-strip active" data-track-name="Chakra Meditation" data-badge="Track 01 &middot; Peaceful Tones (1 Hour Loop)" data-youtube-id="xe6oymAmXBM">
                 <div style="display:flex; align-items:center; gap:0.85rem;">
                   <span class="ms-track-num">01</span>
                   <div>
-                    <strong style="display:block; color:#fff; font-size:0.96rem;">Meditation</strong>
-                    <span style="font-size:0.78rem; color:var(--color-text-muted);">Centered soundscape for screen breaks &amp; flights.</span>
+                    <strong style="display:block; color:#fff; font-size:0.96rem;">Chakra Meditation</strong>
+                    <span style="font-size:0.78rem; color:var(--color-text-muted);">Peaceful tones for deep relaxation &amp; screen breaks.</span>
                   </div>
                 </div>
                 <div class="ms-eq" aria-hidden="true"><span></span><span></span><span></span></div>
               </div>
 
-              <div class="track-strip" data-track-name="Stress Relief" data-badge="Track 02 &middot; Evening Unwind" data-drive-id="1qv-PAtvtSj9D2CojAWBg_IPHZsIDaenr">
+              <div class="track-strip" data-track-name="Relaxing Sleep" data-badge="Track 02 &middot; Quiet Night Drone (1 Hour)" data-youtube-id="06T6Bq95VNY">
                 <div style="display:flex; align-items:center; gap:0.85rem;">
                   <span class="ms-track-num">02</span>
                   <div>
-                    <strong style="display:block; color:#fff; font-size:0.96rem;">Stress Relief</strong>
-                    <span style="font-size:0.78rem; color:var(--color-text-muted);">Soothing textures that quiet mental chatter fast.</span>
-                  </div>
-                </div>
-                <div class="ms-eq" aria-hidden="true"><span></span><span></span><span></span></div>
-              </div>
-
-              <div class="track-strip" data-track-name="Sleep" data-badge="Track 03 &middot; Nocturnal Delta Calm" data-drive-id="1k9GSGiWBiOdnBZb2OZ2Ahcc-7J54PS0T">
-                <div style="display:flex; align-items:center; gap:0.85rem;">
-                  <span class="ms-track-num">03</span>
-                  <div>
-                    <strong style="display:block; color:#fff; font-size:0.96rem;">Sleep</strong>
-                    <span style="font-size:0.78rem; color:var(--color-text-muted);">Deep nocturnal drift for uninterrupted overnight rest.</span>
+                    <strong style="display:block; color:#fff; font-size:0.96rem;">Relaxing Sleep</strong>
+                    <span style="font-size:0.78rem; color:var(--color-text-muted);">Quiet night drone for effortless bedtime drift.</span>
                   </div>
                 </div>
                 <div class="ms-eq" aria-hidden="true"><span></span><span></span><span></span></div>
@@ -2572,11 +2560,12 @@
         revealObserver.observe(element);
       });
 
-      // 4. Interactive Music Player Logic (Google Drive Streaming Tracks + Session Timer)
+      // 4. Interactive Music Player Logic (YouTube Embed Streaming Tracks + Session Timer)
       const tracks = document.querySelectorAll('.track-strip');
       const activeTrackName = document.getElementById('active-track-name');
       const activeTrackBadge = document.getElementById('active-track-badge');
-      const driveFrame = document.getElementById('drive-player-frame');
+      const ytFrame = document.getElementById('youtube-player-frame');
+      const stageEl = document.getElementById('visualizer-panel');
       const timerDisplay = document.getElementById('timer-display');
       const timerPills = document.querySelectorAll('.timer-pill');
 
@@ -2612,9 +2601,8 @@
       });
 
       const moodBgs = {
-        'Meditation': 'music-assets/card-front.jpg',
-        'Stress Relief': 'music-assets/card-back.jpg',
-        'Sleep': 'Woman_sleeping_peacefully_in_bed_202608201426.jpeg'
+        'Chakra Meditation': 'music-assets/card-front.jpg',
+        'Relaxing Sleep': 'music-assets/card-back.jpg'
       };
       const bgImgEl = document.getElementById('sanctuary-bg-img');
 
@@ -2625,15 +2613,18 @@
 
           const name = track.getAttribute('data-track-name');
           const badge = track.getAttribute('data-badge');
-          const driveId = track.getAttribute('data-drive-id');
+          const ytId = track.getAttribute('data-youtube-id');
 
           if (activeTrackName) activeTrackName.textContent = name;
           if (activeTrackBadge) activeTrackBadge.textContent = badge;
           if (bgImgEl && moodBgs[name]) {
             bgImgEl.src = moodBgs[name];
           }
-          if (driveFrame && driveId) {
-            driveFrame.src = `https://drive.google.com/file/d/${driveId}/preview`;
+          if (ytFrame && ytId) {
+            ytFrame.src = `https://www.youtube.com/embed/${ytId}?rel=0&modestbranding=1&playsinline=1&autoplay=1`;
+          }
+          if (stageEl && window.innerWidth <= 920) {
+            stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
           startTimer();
         });
@@ -2793,7 +2784,6 @@
       <div class="mystery-fineprint">One per customer &middot; Not valid with other offers</div>
       <button type="button" class="mystery-dismiss" onclick="document.getElementById('closeDiscountPopup').click()">No thanks, I&rsquo;ll pay full price</button>
     </div>
-  </div>
   </div>
 
   <!-- Mobile Bottom Navigation Bar -->
