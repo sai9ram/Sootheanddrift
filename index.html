@@ -4895,12 +4895,50 @@
       galleryIdx = ((idx % GALLERY_IMAGES.length) + GALLERY_IMAGES.length) % GALLERY_IMAGES.length;
       const img = document.getElementById('dtcMainImg');
       if (img) img.src = GALLERY_IMAGES[galleryIdx];
-      document.querySelectorAll('.dtc-thumb').forEach((t, i) => t.classList.toggle('active', i === galleryIdx));
+      const thumbs = document.querySelectorAll('.dtc-thumb');
+      thumbs.forEach((t, i) => t.classList.toggle('active', i === galleryIdx));
+      const strip = document.getElementById('dtcThumbs');
+      const activeThumb = thumbs[galleryIdx];
+      if (strip && activeThumb) {
+        const targetLeft = activeThumb.offsetLeft - (strip.clientWidth / 2) + (activeThumb.clientWidth / 2);
+        strip.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+      }
     }
 
     function stepGallery(delta) {
       setGallery(galleryIdx + delta);
     }
+
+    // Touch-Swipe Support on Main Listing Image (Mobile & Touch Devices)
+    (function initListingSwipe() {
+      const stage = document.querySelector('.dtc-main-stage');
+      if (!stage) return;
+      stage.style.touchAction = 'pan-y';
+      let startX = 0, startY = 0, deltaX = 0, deltaY = 0, tracking = false;
+
+      stage.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        deltaX = 0;
+        deltaY = 0;
+        tracking = true;
+      }, { passive: true });
+
+      stage.addEventListener('touchmove', (e) => {
+        if (!tracking || !e.touches || e.touches.length !== 1) return;
+        deltaX = e.touches[0].clientX - startX;
+        deltaY = e.touches[0].clientY - startY;
+      }, { passive: true });
+
+      stage.addEventListener('touchend', () => {
+        if (!tracking) return;
+        tracking = false;
+        if (Math.abs(deltaX) > 35 && Math.abs(deltaX) > Math.abs(deltaY)) {
+          stepGallery(deltaX < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    })();
 
     function toggleAcc(btn) {
       const item = btn.closest('.dtc-acc-item');
