@@ -68,39 +68,14 @@
       overflow-x: clip;
     }
 
-    /* Full-Bleed Soft Atmospheric Background */
-    .about-page-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background-image: url('about-assets/about-tear-warm-drift.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      opacity: 0.3;
-      pointer-events: none;
-    }
-
-    .about-page-bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(2, 5, 11, 0.78) 0%,
-        rgba(5, 11, 22, 0.88) 45%,
-        rgba(2, 5, 11, 0.96) 100%
-      );
-    }
-
     /* Subtle Starry Sky Layer */
     .stars-container {
       position: fixed;
       inset: 0;
       z-index: -1;
       overflow: hidden;
+      background: radial-gradient(circle at 50% 50%, #0d1b2e 0%, #030712 100%);
       pointer-events: none;
-      opacity: 0.45;
     }
 
     .stars, .stars2 {
@@ -370,39 +345,81 @@
        MINIMAL EDITORIAL ABOUT PAGE LAYOUT
        ============================================================ */
 
-    /* 1. Minimal Hero */
+    /* 1. Minimal Full-Bleed Hero with Half-Shaded Left Overlay */
     .editorial-hero {
-      padding: 180px 0 96px;
-      text-align: center;
+      position: relative;
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      padding: 150px 0 96px;
+      background-image: url('about-assets/about-tear-warm-drift.jpg');
+      background-size: cover;
+      background-position: 72% center;
+      background-repeat: no-repeat;
+      overflow: hidden;
+    }
+
+    /* Half-shaded left side so right side photo shines through cleanly */
+    .editorial-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        90deg,
+        rgba(2, 5, 11, 0.97) 0%,
+        rgba(2, 5, 11, 0.93) 38%,
+        rgba(5, 11, 22, 0.65) 55%,
+        rgba(5, 11, 22, 0.14) 76%,
+        rgba(5, 11, 22, 0.03) 100%
+      );
+      pointer-events: none;
+    }
+
+    /* Seamless top & bottom edge fade into page background */
+    .editorial-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 5, 11, 0.42) 0%,
+        transparent 22%,
+        transparent 76%,
+        #02050b 100%
+      );
+      pointer-events: none;
+    }
+
+    .editorial-hero .container {
+      position: relative;
+      z-index: 2;
     }
 
     .editorial-hero-inner {
-      max-width: 680px;
-      margin: 0 auto;
+      max-width: 540px;
+      margin: 0;
+      text-align: left;
     }
 
     .editorial-hero h1 {
-      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
       line-height: 1.08;
       letter-spacing: -0.015em;
-      margin: 1rem 0 1.6rem;
+      margin: 0.9rem 0 1.4rem;
       white-space: nowrap;
+      text-shadow: 0 6px 28px rgba(0, 0, 0, 0.45);
     }
 
     .editorial-lead {
-      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      font-size: clamp(0.98rem, 1.3vw, 1.08rem);
       color: var(--color-text-main);
-      line-height: 1.85;
+      line-height: 1.82;
       font-weight: 300;
-      margin: 0 auto;
-      max-width: 580px;
-    }
-
-    .hairline-drop {
-      width: 1px;
-      height: 56px;
-      background: linear-gradient(180deg, rgba(229, 192, 123, 0.55), transparent);
-      margin: 2.8rem auto 0;
+      margin: 0;
+      max-width: 470px;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
     }
 
     /* Micro Ritual Strip */
@@ -690,14 +707,25 @@
         padding: 0 1.35rem;
       }
       .editorial-hero {
-        padding: 132px 0 64px;
+        min-height: 74vh;
+        padding: 140px 0 56px;
+        align-items: flex-end;
+        background-position: 78% center;
+      }
+      .editorial-hero::before {
+        background: linear-gradient(
+          180deg,
+          rgba(2, 5, 11, 0.32) 0%,
+          rgba(2, 5, 11, 0.18) 32%,
+          rgba(2, 5, 11, 0.84) 64%,
+          rgba(2, 5, 11, 0.98) 100%
+        );
+      }
+      .editorial-hero-inner {
+        max-width: 100%;
       }
       .editorial-hero h1 {
         font-size: clamp(1.75rem, 7.6vw, 2.5rem) !important;
-      }
-      .hairline-drop {
-        height: 40px;
-        margin-top: 2rem;
       }
       .ritual-strip {
         padding: 1.35rem 0;
@@ -1269,9 +1297,6 @@
   </style>
 </head>
 <body>
-  <!-- Full-Bleed Atmospheric Background -->
-  <div class="about-page-bg" aria-hidden="true"></div>
-
   <!-- Starry Background -->
   <div class="stars-container" aria-hidden="true">
     <div class="stars"></div>
@@ -1312,7 +1337,6 @@
           <p class="editorial-lead">
             The world moves fast, and somewhere between screens and schedules we forget to pause. We created Soothe &amp; Drift around one quiet idea: making everyday moments of warmth and rest feel effortlessly special.
           </p>
-          <div class="hairline-drop" aria-hidden="true"></div>
         </div>
       </div>
     </section>
