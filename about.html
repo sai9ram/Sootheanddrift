@@ -3,45 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Story &mdash; Soothe & Drift About</title>
-  <!-- SEO Meta Tags -->
-  <meta name="description" content="Learn about Soothe & Drift. Our mission is to restore natural human circadian rhythms through premium smart sleep systems.">
-  <meta name="keywords" content="about Soothe & Drift, sleep science story, circadian rhythm, Somnify mask team">
-  
+  <title>Our Story &mdash; Soothe &amp; Drift</title>
+  <meta name="description" content="Soothe & Drift — Luxury in Every Pause. Discover our story, philosophy, and self-heating steam eye masks paired with calming original soundscapes.">
+  <meta name="keywords" content="about Soothe & Drift, self-heating steam eye mask, luxury in every pause, sleep relaxation">
+
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png?v=2">
-  
+
   <style>
-    /* CSS Variables & Theme Setup */
     :root {
       --color-bg-dark: #02050b;
       --color-bg-deep: #050b16;
-      --color-bg-card: rgba(11, 22, 42, 0.6);
-      --color-bg-card-hover: rgba(16, 32, 60, 0.8);
-      
+      --color-bg-card: rgba(11, 22, 42, 0.55);
+
       --color-gold-light: #f6ebd0;
       --color-gold: #e5c07b;
       --color-gold-dark: #b89858;
-      
+
       --color-text-bright: #ffffff;
       --color-text-main: #d1d5db;
       --color-text-muted: #9ca3af;
-      
+
       --color-accent-blue: #3b82f6;
       --color-accent-blue-glow: rgba(59, 130, 246, 0.3);
-      
+
       --font-serif: 'Cormorant Garamond', serif;
       --font-sans: 'Plus Jakarta Sans', sans-serif;
-      
+
       --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Base Styles & Resets */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -60,10 +56,11 @@
     body {
       position: relative;
       min-height: 100vh;
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: clip;
       max-width: 100%;
       width: 100%;
+      -webkit-font-smoothing: antialiased;
     }
 
     main, section, footer {
@@ -71,40 +68,63 @@
       overflow-x: clip;
     }
 
-    /* Starry Background */
-    .stars-container {
+    /* Full-Bleed Soft Atmospheric Background */
+    .about-page-bg {
       position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -1;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 50%, #0d1b2e 0%, #030712 100%);
+      inset: 0;
+      z-index: -2;
+      background-image: url('about-assets/about-tear-warm-drift.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      opacity: 0.3;
       pointer-events: none;
     }
 
-    .stars, .stars2, .stars3 {
+    .about-page-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(2, 5, 11, 0.78) 0%,
+        rgba(5, 11, 22, 0.88) 45%,
+        rgba(2, 5, 11, 0.96) 100%
+      );
+    }
+
+    /* Subtle Starry Sky Layer */
+    .stars-container {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.45;
+    }
+
+    .stars, .stars2 {
       position: absolute;
       top: 0;
       left: 0;
       width: 200%;
       height: 200%;
-      background-image: 
-        radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
-        radial-gradient(1px 1px at 40px 70px, #fff, rgba(0,0,0,0)),
-        radial-gradient(1.5px 1.5px at 50px 160px, #ddd, rgba(0,0,0,0)),
-        radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
-        radial-gradient(1px 1px at 130px 80px, #fff, rgba(0,0,0,0)),
-        radial-gradient(1.5px 1.5px at 160px 120px, #ddd, rgba(0,0,0,0));
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+        radial-gradient(1px 1px at 90px 40px, #f6ebd0, transparent),
+        radial-gradient(1px 1px at 140px 110px, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 60px 160px, #e5c07b, transparent);
       background-repeat: repeat;
-      background-size: 200px 200px;
-      opacity: 0.3;
+      background-size: 240px 240px;
+      opacity: 0.28;
+      animation: starMove 140s linear infinite;
     }
 
-    .stars { animation: starMove 120s linear infinite; }
-    .stars2 { background-size: 300px 300px; opacity: 0.2; animation: starMove 180s linear infinite; }
-    .stars3 { background-size: 400px 400px; opacity: 0.15; animation: starMove 240s linear infinite; }
+    .stars2 {
+      background-size: 340px 340px;
+      opacity: 0.16;
+      animation-duration: 210s;
+    }
 
     @keyframes starMove {
       from { transform: translateY(0); }
@@ -113,12 +133,11 @@
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1100px;
       margin: 0 auto;
       padding: 0 2rem;
     }
 
-    /* Typography & Global Components */
     h1, h2, h3, h4 {
       font-family: var(--font-serif);
       font-weight: 400;
@@ -131,14 +150,14 @@
       font-weight: 300;
     }
 
-    .tagline {
+    .eyebrow {
       font-family: var(--font-sans);
-      text-transform: uppercase;
-      font-size: 0.85rem;
-      letter-spacing: 0.2em;
-      color: var(--color-gold);
-      margin-bottom: 1rem;
+      font-size: 0.72rem;
       font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      display: inline-block;
     }
 
     /* Buttons */
@@ -146,24 +165,17 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 0.5rem;
       padding: 0.85rem 2rem;
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 0.92rem;
+      font-weight: 600;
       border-radius: 9999px;
       text-decoration: none;
       font-family: var(--font-sans);
       transition: var(--transition-smooth);
       cursor: pointer;
-    }
-
-    @media (max-width: 768px) {
-      .btn {
-        padding: 0.6rem 1.2rem !important;
-        font-size: 0.85rem !important;
-        white-space: nowrap !important;
-        flex-shrink: 0 !important;
-        display: inline-flex !important;
-      }
+      white-space: nowrap !important;
+      max-width: 100%;
     }
 
     .btn-primary {
@@ -175,12 +187,24 @@
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      box-shadow: 0 6px 24px rgba(59, 130, 246, 0.5);
+      box-shadow: 0 8px 28px rgba(59, 130, 246, 0.45);
       background: linear-gradient(135deg, #2563eb, #60a5fa);
     }
 
+    .btn-gold {
+      background: linear-gradient(135deg, var(--color-gold-light), var(--color-gold));
+      color: #02050b;
+      border: none;
+      box-shadow: 0 10px 30px rgba(229, 192, 123, 0.22);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(229, 192, 123, 0.36);
+    }
+
     .btn-outline {
-      border: 1px solid rgba(229, 192, 123, 0.4);
+      border: 1px solid rgba(229, 192, 123, 0.38);
       color: var(--color-gold-light);
       background: transparent;
     }
@@ -194,11 +218,10 @@
     .btn-sm {
       padding: 0.5rem 1.25rem;
       font-size: 0.85rem;
-      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    /* Glassmorphic Navbar styling (COMMON WITH INDEX) */
+    /* Glassmorphic Navbar (Shared) */
     .site-header {
       position: fixed;
       top: 20px;
@@ -207,21 +230,21 @@
       width: 90%;
       max-width: 1100px;
       z-index: 100;
-      background: rgba(11, 22, 42, 0.4);
+      background: rgba(11, 22, 42, 0.42);
       backdrop-filter: blur(16px) saturate(180%);
       -webkit-backdrop-filter: blur(16px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 999px;
       transition: var(--transition-smooth);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
     .site-header.scrolled {
       top: 10px;
       width: 95%;
-      background: rgba(5, 11, 22, 0.85);
+      background: rgba(5, 11, 22, 0.88);
       border-color: rgba(229, 192, 123, 0.2);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.75);
     }
 
     .header-container {
@@ -232,34 +255,13 @@
       padding: 0 2rem;
     }
 
-@media (max-width: 768px) {
-      .site-header {
-        background: transparent !important;
-        border: none !important;
-        box-shadow: none !important;
-        backdrop-filter: none !important;
-        -webkit-backdrop-filter: none !important;
-        top: 15px !important;
-      }
-      .header-container {
-        justify-content: center;
-        height: auto;
-      }
-      .logo-img {
-        height: 76px !important;
-        width: 76px !important;
-      }
-      .mobile-toggle, .nav-menu, .header-actions {
-        display: none !important;
-      }
-    }
-
     .logo-img {
       height: 48px;
       width: 48px;
       border-radius: 50%;
       object-fit: cover;
       border: 1px solid rgba(229, 192, 123, 0.4);
+      display: block;
     }
 
     .mobile-toggle {
@@ -294,7 +296,7 @@
       opacity: 0;
       pointer-events: none;
       transition: var(--transition-smooth);
-      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
     }
 
     .nav-menu.active {
@@ -324,22 +326,8 @@
       display: none;
     }
 
-    @media (max-width: 768px) {
-      .header-actions .btn-primary {
-        display: none;
-      }
-      .nav-menu .mobile-shop-btn {
-        display: block;
-        text-align: center;
-        margin-top: 1rem;
-        width: 100%;
-      }
-    }
-
     @media (min-width: 769px) {
-      .mobile-toggle {
-        display: none;
-      }
+      .mobile-toggle { display: none; }
       .nav-menu {
         position: static;
         width: auto;
@@ -356,6 +344,595 @@
       }
     }
 
+    @media (max-width: 768px) {
+      .site-header {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        top: 15px !important;
+      }
+      .header-container {
+        justify-content: center;
+        height: auto;
+      }
+      .logo-img {
+        height: 70px !important;
+        width: 70px !important;
+      }
+      .mobile-toggle, .nav-menu, .header-actions {
+        display: none !important;
+      }
+    }
+
+    /* ============================================================
+       MINIMAL EDITORIAL ABOUT PAGE LAYOUT
+       ============================================================ */
+
+    /* 1. Minimal Hero */
+    .editorial-hero {
+      padding: 180px 0 96px;
+      text-align: center;
+    }
+
+    .editorial-hero-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .editorial-hero h1 {
+      font-size: clamp(2.4rem, 5.4vw, 4.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin: 1rem 0 1.6rem;
+      white-space: nowrap;
+    }
+
+    .editorial-lead {
+      font-size: clamp(1rem, 1.4vw, 1.12rem);
+      color: var(--color-text-main);
+      line-height: 1.85;
+      font-weight: 300;
+      margin: 0 auto;
+      max-width: 580px;
+    }
+
+    .hairline-drop {
+      width: 1px;
+      height: 56px;
+      background: linear-gradient(180deg, rgba(229, 192, 123, 0.55), transparent);
+      margin: 2.8rem auto 0;
+    }
+
+    /* Micro Ritual Strip */
+    .ritual-strip {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 1.8rem 0;
+      border-top: 1px solid rgba(229, 192, 123, 0.14);
+      border-bottom: 1px solid rgba(229, 192, 123, 0.14);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .ritual-stat-val {
+      font-family: var(--font-serif);
+      font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+      color: var(--color-gold-light);
+      line-height: 1.15;
+    }
+
+    .ritual-stat-lbl {
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* 2. Minimal Zig-Zag Chapters */
+    .chapter-section {
+      padding: 88px 0;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .chapter-grid.reverse .chapter-media {
+      order: 2;
+    }
+
+    .chapter-grid.reverse .chapter-copy {
+      order: 1;
+    }
+
+    .chapter-media {
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(229, 192, 123, 0.2);
+      background: rgba(5, 11, 22, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      transition: var(--transition-smooth);
+    }
+
+    .chapter-media:hover {
+      border-color: rgba(229, 192, 123, 0.42);
+      transform: translateY(-4px);
+    }
+
+    .chapter-media img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .chapter-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .chapter-num {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-style: italic;
+      color: rgba(229, 192, 123, 0.65);
+    }
+
+    .chapter-divider {
+      width: 24px;
+      height: 1px;
+      background: rgba(229, 192, 123, 0.35);
+    }
+
+    .chapter-copy h2 {
+      font-size: clamp(1.75rem, 3.1vw, 2.7rem);
+      line-height: 1.15;
+      margin-bottom: 1.4rem;
+      white-space: nowrap;
+    }
+
+    .chapter-copy p {
+      color: var(--color-text-main);
+      font-size: 0.98rem;
+      line-height: 1.82;
+      font-weight: 300;
+      margin-bottom: 1.1rem;
+    }
+
+    .chapter-copy p:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .chapter-note {
+      margin-top: 1.4rem;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--color-gold-light);
+    }
+
+    .chapter-action {
+      margin-top: 1.8rem;
+    }
+
+    /* 3. Minimalist Pillars Strip (Hairline Grid, No Heavy Boxes) */
+    .pillars-section {
+      padding: 84px 0;
+      border-top: 1px solid rgba(229, 192, 123, 0.1);
+      border-bottom: 1px solid rgba(229, 192, 123, 0.1);
+      background: rgba(5, 11, 22, 0.35);
+    }
+
+    .pillars-head {
+      text-align: center;
+      margin-bottom: 3.2rem;
+    }
+
+    .pillars-head h2 {
+      font-size: clamp(1.7rem, 3.2vw, 2.65rem);
+      margin-top: 0.75rem;
+      white-space: nowrap;
+    }
+
+    .pillars-minimal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(229, 192, 123, 0.14);
+    }
+
+    .pillar-item {
+      padding: 2rem 1.6rem 1.2rem;
+      border-right: 1px solid rgba(229, 192, 123, 0.12);
+      transition: var(--transition-smooth);
+    }
+
+    .pillar-item:last-child {
+      border-right: none;
+    }
+
+    .pillar-item:hover {
+      background: rgba(229, 192, 123, 0.03);
+    }
+
+    .pillar-index {
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--color-gold);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+
+    .pillar-item h3 {
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--color-text-bright);
+      margin-bottom: 0.55rem;
+    }
+
+    .pillar-item p {
+      font-size: 0.88rem;
+      color: var(--color-text-muted);
+      line-height: 1.65;
+      font-weight: 300;
+    }
+
+    /* Brand Signature */
+    .brand-sig {
+      margin-top: 1.8rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid rgba(229, 192, 123, 0.18);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .brand-sig-name {
+      font-size: 0.74rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      font-weight: 700;
+    }
+
+    .brand-sig-line {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.35rem;
+      color: var(--color-text-bright);
+    }
+
+    /* 4. Minimal Closing CTA */
+    .closing-cta {
+      padding: 108px 0 124px;
+      text-align: center;
+      position: relative;
+    }
+
+    .closing-cta::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229, 192, 123, 0.12) 0%, transparent 68%);
+      filter: blur(45px);
+      pointer-events: none;
+    }
+
+    .closing-cta-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .closing-cta h2 {
+      font-size: clamp(2rem, 4.4vw, 3.4rem);
+      line-height: 1.12;
+      margin: 0.8rem 0 1.1rem;
+      white-space: nowrap;
+    }
+
+    .closing-cta p {
+      color: var(--color-text-muted);
+      font-size: 1rem;
+      font-weight: 300;
+      margin-bottom: 2.2rem;
+    }
+
+    /* Reveal on Scroll */
+    .reveal-fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.85s ease;
+    }
+
+    .reveal-fade-up.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .chapter-grid {
+        grid-template-columns: 1fr;
+        gap: 2.2rem;
+      }
+      .chapter-grid.reverse .chapter-media { order: 1; }
+      .chapter-grid.reverse .chapter-copy { order: 2; }
+      .pillars-minimal-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .pillar-item {
+        border-bottom: 1px solid rgba(229, 192, 123, 0.12);
+      }
+      .pillar-item:nth-child(2n) {
+        border-right: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 1.35rem;
+      }
+      .editorial-hero {
+        padding: 132px 0 64px;
+      }
+      .editorial-hero h1 {
+        font-size: clamp(1.75rem, 7.6vw, 2.5rem) !important;
+      }
+      .hairline-drop {
+        height: 40px;
+        margin-top: 2rem;
+      }
+      .ritual-strip {
+        padding: 1.35rem 0;
+        gap: 0.5rem;
+      }
+      .ritual-stat-val {
+        font-size: 1.2rem;
+      }
+      .ritual-stat-lbl {
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+      }
+      .chapter-section {
+        padding: 56px 0;
+      }
+      .chapter-copy h2 {
+        font-size: clamp(1.45rem, 6.2vw, 2rem) !important;
+      }
+      .pillars-section {
+        padding: 60px 0;
+      }
+      .pillars-head {
+        margin-bottom: 2rem;
+      }
+      .pillars-head h2 {
+        font-size: clamp(1.3rem, 5.6vw, 1.9rem) !important;
+      }
+      .pillar-item {
+        padding: 1.35rem 1rem;
+      }
+      .pillar-item h3 {
+        font-size: 1.2rem;
+      }
+      .pillar-item p {
+        font-size: 0.82rem;
+      }
+      .closing-cta {
+        padding: 72px 0 96px;
+      }
+      .closing-cta::before {
+        width: 260px;
+        height: 260px;
+      }
+      .closing-cta h2 {
+        font-size: clamp(1.5rem, 6.4vw, 2.2rem) !important;
+      }
+      .btn {
+        font-size: clamp(0.78rem, 3.3vw, 0.9rem) !important;
+        padding: 0.78rem 1.55rem !important;
+      }
+    }
+
+    /* Footer (Shared 3-Column) */
+    .site-footer {
+      background-color: #02050b;
+      padding: 88px 0 50px;
+      border-top: 1px solid rgba(229, 192, 123, 0.1);
+      position: relative;
+    }
+
+    .footer-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 3rem;
+      margin-bottom: 64px;
+    }
+
+    @media (min-width: 576px) {
+      .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3.5rem;
+      }
+    }
+
+    @media (min-width: 992px) {
+      .footer-container {
+        grid-template-columns: 1.4fr 0.9fr 1.2fr;
+        gap: 5rem;
+      }
+    }
+
+    .footer-logo {
+      height: 60px;
+      width: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1.5rem;
+      border: 1.5px solid rgba(229, 192, 123, 0.45);
+      box-shadow: 0 0 20px rgba(229, 192, 123, 0.14);
+      transition: var(--transition-smooth);
+    }
+
+    .footer-logo:hover {
+      transform: scale(1.05);
+      border-color: var(--color-gold);
+    }
+
+    .footer-brand p {
+      color: var(--color-text-muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+      max-width: 280px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .footer-links h4,
+    .footer-newsletter-col h4 {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: var(--color-gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-links h4::after,
+    .footer-newsletter-col h4::after {
+      content: '';
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--color-gold);
+      margin-top: 0.45rem;
+    }
+
+    .footer-links a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: var(--transition-smooth);
+      width: fit-content;
+    }
+
+    .footer-links a:hover {
+      color: var(--color-gold);
+      transform: translateX(4px);
+    }
+
+    .footer-newsletter-col p {
+      color: var(--color-text-muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-bottom: 1.35rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      padding: 0.25rem 0.25rem 0.25rem 1rem;
+      transition: var(--transition-smooth);
+    }
+
+    .newsletter-form:focus-within {
+      border-color: rgba(229, 192, 123, 0.4);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--color-text-bright);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      outline: none;
+      padding-right: 0.5rem;
+      min-width: 0;
+    }
+
+    .newsletter-btn {
+      background: var(--color-gold);
+      color: var(--color-bg-dark);
+      border: none;
+      border-radius: 99px;
+      padding: 0.6rem 1.45rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: var(--transition-smooth);
+    }
+
+    .newsletter-btn:hover {
+      background: var(--color-gold-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      text-align: center;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: var(--color-text-muted);
+    }
+
+    @media (min-width: 992px) {
+      .footer-bottom {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-footer {
+        padding-bottom: 110px;
+      }
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .footer-legal a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-legal a:hover {
+      color: var(--color-gold);
+    }
+
     /* Mobile Bottom Navigation */
     .mobile-bottom-nav {
       position: fixed;
@@ -365,7 +942,7 @@
       width: 90%;
       max-width: 400px;
       height: 65px;
-      background: rgba(8, 16, 32, 0.75);
+      background: rgba(8, 16, 32, 0.78);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -376,7 +953,6 @@
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
       z-index: 99999;
       padding: 0 10px;
-      transition: var(--transition-smooth);
     }
 
     .bottom-nav-item {
@@ -411,1043 +987,10 @@
     }
 
     @media (min-width: 769px) {
-      .mobile-bottom-nav {
-        display: none;
-      }
+      .mobile-bottom-nav { display: none; }
     }
 
-    /* About Section Area */
-    .about-section {
-      padding: 180px 0 80px;
-    }
-
-    .about-title-block {
-      text-align: center;
-      margin-bottom: 4rem;
-    }
-
-    .about-title-block h1 {
-      font-size: clamp(2.5rem, 5vw, 3.8rem);
-      line-height: 1.1;
-      margin-top: 0.5rem;
-    }
-
-    /* Story Bento Grid */
-    .story-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 3rem;
-      margin-bottom: 6rem;
-      align-items: center;
-    }
-
-    .story-card-text {
-      background: rgba(11, 22, 42, 0.3);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      border-radius: 30px;
-      padding: 3.5rem;
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-    }
-
-    .story-card-text h2 {
-      font-size: 2.2rem;
-      margin-bottom: 1.5rem;
-      line-height: 1.2;
-    }
-
-    .story-card-text p {
-      color: var(--color-text-main);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      margin-bottom: 1.5rem;
-    }
-
-    .story-card-text p:last-child {
-      margin-bottom: 0;
-    }
-
-    /* Tech Graphic / Radar Column */
-    .story-card-hud {
-      background: linear-gradient(135deg, rgba(8, 16, 32, 0.45) 0%, rgba(3, 7, 15, 0.7) 100%);
-      border: 1px solid rgba(229, 192, 123, 0.2);
-      border-radius: 30px;
-      padding: 4rem;
-      height: 100%;
-      min-height: 350px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-    }
-
-    .story-hud-orb {
-      width: 120px;
-      height: 120px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(229, 192, 123, 0.2) 0%, transparent 70%);
-      box-shadow: 0 0 35px rgba(229, 192, 123, 0.1);
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .story-hud-ring {
-      position: absolute;
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      border: 1px dashed rgba(229, 192, 123, 0.1);
-      animation: rotateRings 40s linear infinite;
-    }
-
-    /* Timeline Section */
-    .timeline-section {
-      padding: 60px 0 100px;
-      position: relative;
-    }
-
-    .timeline-header {
-      text-align: center;
-      margin-bottom: 5rem;
-    }
-
-    .timeline-container {
-      position: relative;
-      max-width: 800px;
-      margin: 0 auto;
-    }
-
-    /* Vertical line */
-    .timeline-container::before {
-      content: '';
-      position: absolute;
-      width: 1.5px;
-      background: linear-gradient(to bottom, transparent, rgba(229, 192, 123, 0.3) 15%, rgba(229, 192, 123, 0.3) 85%, transparent);
-      top: 0;
-      bottom: 0;
-      left: 20px;
-    }
-
-    .timeline-item {
-      position: relative;
-      width: 100%;
-      padding-left: 3.5rem;
-      padding-right: 0;
-      margin-bottom: 4.5rem;
-      text-align: left;
-    }
-
-    .timeline-item:last-child {
-      margin-bottom: 0;
-    }
-
-    .timeline-item.left {
-      left: 0;
-    }
-
-    .timeline-item.right {
-      left: 0;
-    }
-
-    /* Node dots */
-    .timeline-node {
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--color-gold);
-      border: 3px solid var(--color-bg-dark);
-      box-shadow: 0 0 12px var(--color-gold);
-      top: 6px;
-      z-index: 5;
-      left: 12px;
-    }
-
-    .timeline-year {
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 1.3rem;
-      color: var(--color-gold);
-      margin-bottom: 0.5rem;
-      display: block;
-    }
-
-    .timeline-content-card {
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      border-radius: 20px;
-      padding: 2rem;
-      transition: var(--transition-smooth);
-    }
-
-    .timeline-content-card:hover {
-      border-color: rgba(229, 192, 123, 0.2);
-      background: rgba(229, 192, 123, 0.02);
-      transform: translateY(-3px);
-    }
-
-    .timeline-card-title {
-      font-size: 1.25rem;
-      color: var(--color-text-bright);
-      margin-bottom: 0.5rem;
-      font-weight: 600;
-    }
-
-    .timeline-card-desc {
-      font-size: 0.92rem;
-      color: var(--color-text-muted);
-      line-height: 1.6;
-    }
-
-    /* Site Footer (COMMON WITH INDEX) */
-    .site-footer {
-      background-color: #02050b;
-      padding: 100px 0 50px;
-      border-top: 1px solid rgba(229, 192, 123, 0.1);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .site-footer::before {
-      content: '';
-      position: absolute;
-      width: 600px;
-      height: 250px;
-      background: radial-gradient(circle, rgba(229, 192, 123, 0.02) 0%, transparent 70%);
-      top: 0;
-      left: 10%;
-      pointer-events: none;
-    }
-
-    .footer-container {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 3rem;
-      margin-bottom: 80px;
-    }
-
-    .footer-logo {
-      height: 64px;
-      width: 64px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin-bottom: 1.8rem;
-      border: 1.5px solid rgba(229, 192, 123, 0.45);
-      box-shadow: 0 0 20px rgba(229, 192, 123, 0.15);
-      transition: var(--transition-smooth);
-    }
-
-    .footer-logo:hover {
-      transform: scale(1.05) rotate(5deg);
-      border-color: var(--color-gold);
-      box-shadow: 0 0 25px rgba(229, 192, 123, 0.3);
-    }
-
-    .footer-brand p {
-      color: var(--color-text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-      margin-bottom: 2rem;
-      max-width: 280px;
-    }
-
-    .footer-links {
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
-    }
-
-    .footer-links h4 {
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--color-gold-light);
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      margin-bottom: 0.75rem;
-      position: relative;
-    }
-
-    .footer-links h4::after {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 1.5px;
-      background-color: var(--color-gold);
-      margin-top: 0.5rem;
-    }
-
-    .footer-links a {
-      color: var(--color-text-muted);
-      text-decoration: none;
-      font-size: 0.92rem;
-      transition: var(--transition-smooth);
-      display: inline-block;
-      width: fit-content;
-    }
-
-    .footer-links a:hover {
-      color: var(--color-gold);
-      transform: translateX(4px);
-    }
-
-    .footer-newsletter-col h4 {
-      font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 0.82rem;
-      color: var(--color-gold-light);
-      text-transform: uppercase;
-      letter-spacing: 0.15em;
-      margin-bottom: 0.75rem;
-    }
-
-    .footer-newsletter-col h4::after {
-      content: '';
-      display: block;
-      width: 24px;
-      height: 1.5px;
-      background-color: var(--color-gold);
-      margin-top: 0.5rem;
-    }
-
-    .footer-newsletter-col p {
-      color: var(--color-text-muted);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      margin-bottom: 1.5rem;
-    }
-
-    .newsletter-form {
-      display: flex;
-      background: rgba(255, 255, 255, 0.02);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 99px;
-      padding: 0.25rem 0.25rem 0.25rem 1rem;
-      transition: var(--transition-smooth);
-    }
-
-    .newsletter-form:focus-within {
-      border-color: rgba(229, 192, 123, 0.4);
-      box-shadow: 0 0 15px rgba(229, 192, 123, 0.05);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
-    .newsletter-input {
-      flex: 1;
-      background: transparent;
-      border: none;
-      color: var(--color-text-bright);
-      font-family: var(--font-sans);
-      font-size: 0.88rem;
-      outline: none;
-      padding-right: 0.5rem;
-    }
-
-    .newsletter-btn {
-      background: var(--color-gold);
-      color: var(--color-bg-dark);
-      border: none;
-      border-radius: 99px;
-      padding: 0.6rem 1.5rem;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: var(--transition-smooth);
-    }
-
-    .newsletter-btn:hover {
-      background: var(--color-text-bright);
-      box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-    }
-
-    .footer-bottom {
-      border-top: 1px solid rgba(255, 255, 255, 0.05);
-      padding-top: 35px;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-      text-align: center;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.85rem;
-      color: var(--color-text-muted);
-    }
-
-    .footer-legal {
-      display: flex;
-      gap: 2.2rem;
-    }
-
-    .footer-legal a {
-      color: var(--color-text-muted);
-      text-decoration: none;
-      transition: var(--transition-smooth);
-    }
-
-    .footer-legal a:hover {
-      color: var(--color-gold);
-    }
-
-    /* Final CTA Section */
-    .final-cta-section {
-      padding: 140px 0;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .final-cta-container {
-      display: flex;
-      justify-content: center;
-      position: relative;
-    }
-
-    .moon-large-glow {
-      position: relative;
-      width: 100%;
-      max-width: 900px;
-      padding: 6rem 4rem;
-      border-radius: 40px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      background: linear-gradient(135deg, rgba(8, 16, 32, 0.4) 0%, rgba(3, 7, 15, 0.7) 100%);
-      border: 1px solid rgba(229, 192, 123, 0.2);
-      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6), inset 0 0 30px rgba(229, 192, 123, 0.03);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      transition: var(--transition-smooth);
-    }
-
-    .moon-large-glow:hover {
-      border-color: rgba(229, 192, 123, 0.45);
-      box-shadow: 0 50px 100px rgba(0, 0, 0, 0.7), inset 0 0 40px rgba(229, 192, 123, 0.08);
-    }
-
-    .moon-large {
-      position: absolute;
-      width: 480px;
-      height: 480px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(229, 192, 123, 0.18) 0%, rgba(229, 192, 123, 0.04) 50%, transparent 70%);
-      filter: blur(50px);
-      z-index: 1;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      transition: var(--transition-smooth);
-    }
-
-    .moon-large-glow:hover .moon-large {
-      transform: translate(-50%, -50%) scale(1.15);
-      background: radial-gradient(circle, rgba(229, 192, 123, 0.24) 0%, rgba(229, 192, 123, 0.06) 55%, transparent 75%);
-    }
-
-    .cta-moon-orbit {
-      position: absolute;
-      width: 580px;
-      height: 580px;
-      border-radius: 50%;
-      border: 1px dashed rgba(229, 192, 123, 0.12);
-      z-index: 1;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      animation: rotateRings 30s linear infinite;
-      pointer-events: none;
-    }
-
-    .cta-inner-text {
-      position: relative;
-      z-index: 2;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .cta-inner-text h2 {
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      line-height: 1.1;
-      margin-bottom: 1.5rem;
-      letter-spacing: -0.02em;
-      font-weight: 700;
-    }
-
-    .cta-inner-text h2 .highlight {
-      text-shadow: 0 0 45px rgba(229, 192, 123, 0.4);
-    }
-
-    .cta-inner-text p {
-      color: var(--color-text-muted);
-      font-size: 1.15rem;
-      margin-bottom: 2.5rem;
-      max-width: 520px;
-      line-height: 1.6;
-    }
-
-    /* Animations & Motion Effects - Reveal on Scroll */
-    .reveal-fade-up, .reveal-fade-left, .reveal-fade-right {
-      opacity: 0;
-      transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s ease;
-    }
-
-    .reveal-fade-up {
-      transform: translateY(40px);
-    }
-
-    .reveal-fade-left {
-      transform: translateX(-40px);
-    }
-
-    .reveal-fade-right {
-      transform: translateX(40px);
-    }
-
-    .reveal-fade-up.revealed, .reveal-fade-left.revealed, .reveal-fade-right.revealed {
-      opacity: 1;
-      transform: translate(0);
-    }
-
-    @keyframes rotateRings {
-      from { translate(-50%, -50%) rotate(0deg); }
-      to { translate(-50%, -50%) rotate(360deg); }
-    }
-
-    /* Responsive Mobile First */
-    @media (min-width: 576px) {
-      .footer-container {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 4rem;
-      }
-    }
-
-    @media (min-width: 769px) {
-      .timeline-container::before {
-        left: 50%;
-        transform: translateX(-50%);
-      }
-      .timeline-item {
-        width: 50%;
-        padding: 0 3rem;
-      }
-      .timeline-item.left {
-        left: 0;
-        text-align: right;
-      }
-      .timeline-item.right {
-        left: 50%;
-        text-align: left;
-      }
-      .timeline-item.left .timeline-node {
-        left: auto;
-        right: -8px;
-      }
-      .timeline-item.right .timeline-node {
-        left: -8px;
-      }
-    }
-
-    @media (min-width: 992px) {
-      .story-grid {
-        grid-template-columns: 1.2fr 0.8fr;
-      }
-      .story-card-text {
-        padding: 3.5rem;
-      }
-      .footer-container {
-        grid-template-columns: 1.4fr 0.9fr 1.2fr;
-        gap: 5rem;
-      }
-      .footer-bottom {
-        flex-direction: row;
-        gap: 0;
-        text-align: left;
-      }
-    }
-
-    /* Detailing Sections styling */
-    .details-section {
-      padding: 100px 0;
-      position: relative;
-    }
-
-    .details-grid-bento {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      margin-top: 3.5rem;
-    }
-
-    .details-card-glass {
-      background: rgba(11, 22, 42, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.03);
-      border-radius: 24px;
-      padding: 3rem 2.5rem;
-      transition: var(--transition-smooth);
-      backdrop-filter: blur(15px);
-      -webkit-backdrop-filter: blur(15px);
-      box-shadow: inset 0 0 20px rgba(229, 192, 123, 0.01);
-    }
-
-    .details-card-glass:hover {
-      background: rgba(16, 32, 60, 0.4);
-      border-color: rgba(229, 192, 123, 0.2);
-      transform: translateY(-4px);
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 20px rgba(229, 192, 123, 0.03);
-    }
-
-    .details-card-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      background: rgba(229, 192, 123, 0.06);
-      border: 1px solid rgba(229, 192, 123, 0.15);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-gold);
-      margin-bottom: 1.8rem;
-    }
-
-    .details-card-title {
-      font-size: 1.4rem;
-      color: var(--color-text-bright);
-      margin-bottom: 1rem;
-    }
-
-    .details-card-desc {
-      font-size: 0.92rem;
-      color: var(--color-text-muted);
-      line-height: 1.6;
-    }
-
-    .details-featured-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 3rem;
-      align-items: center;
-      margin-top: 4rem;
-    }
-
-    .details-featured-visual {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      background: rgba(2, 5, 11, 0.3);
-      border: 1px solid rgba(229, 192, 123, 0.2);
-      border-radius: 28px;
-      overflow: hidden;
-    }
-
-    .details-featured-orb {
-      position: absolute;
-      width: 220px;
-      height: 220px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(229, 192, 123, 0.12) 0%, transparent 70%);
-      filter: blur(20px);
-      animation: pulseGlow 4s ease-in-out infinite alternate;
-    }
-
-    @keyframes pulseGlow {
-      0% { transform: scale(0.9); opacity: 0.6; }
-      100% { transform: scale(1.1); opacity: 1; }
-    }
-
-    @media (min-width: 992px) {
-      .details-grid-bento {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2rem;
-      }
-      .details-featured-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-      }
-    }
-
-    /* Discount Popup Styles */
-    .discount-popup-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(2, 5, 11, 0.85);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 99999;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transition: opacity 0.5s ease;
-      padding: 20px;
-    }
-
-    .discount-popup-overlay.active {
-      opacity: 1;
-    }
-
-    .discount-popup-card {
-      background: var(--color-bg-deep);
-      border: 1px solid rgba(229, 192, 123, 0.2);
-      border-radius: 16px;
-      width: 100%;
-      max-width: 680px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(229, 192, 123, 0.05);
-      transform: translateY(20px) scale(0.95);
-      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .discount-popup-overlay.active .discount-popup-card {
-      transform: translateY(0) scale(1);
-    }
-
-    .discount-popup-close {
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      background: none;
-      border: none;
-      color: var(--color-text-muted);
-      font-size: 28px;
-      cursor: pointer;
-      z-index: 10;
-      transition: var(--transition-smooth);
-      line-height: 1;
-    }
-
-    .discount-popup-close:hover {
-      color: var(--color-gold);
-      transform: rotate(90deg);
-    }
-
-    .discount-popup-content {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr;
-    }
-
-    @media (max-width: 600px) {
-      .discount-popup-content {
-        grid-template-columns: 1fr;
-      }
-      .discount-popup-brand {
-        padding: 30px 24px 20px 24px !important;
-      }
-    }
-
-    .discount-popup-brand {
-      background: linear-gradient(135deg, #091325 0%, #030812 100%);
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      border-right: 1px solid rgba(229, 192, 123, 0.1);
-      position: relative;
-    }
-
-    .discount-popup-brand::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(circle at center, rgba(229, 192, 123, 0.05) 0%, transparent 70%);
-      pointer-events: none;
-    }
-
-    .discount-popup-badge {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      letter-spacing: 0.2em;
-      color: var(--color-gold);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .discount-popup-offer-title {
-      font-family: var(--font-serif);
-      font-size: 3rem;
-      color: var(--color-text-bright);
-      line-height: 1;
-      margin-bottom: 8px;
-      font-weight: 300;
-    }
-
-    .discount-popup-offer-subtitle {
-      font-family: var(--font-sans);
-      font-size: 0.7rem;
-      letter-spacing: 0.15em;
-      color: var(--color-text-muted);
-      font-weight: 500;
-    }
-
-    .discount-popup-form-container {
-      padding: 40px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    @media (max-width: 600px) {
-      .discount-popup-form-container {
-        padding: 24px 24px 32px 24px;
-      }
-    }
-
-    .discount-popup-title {
-      font-family: var(--font-serif);
-      font-size: 1.8rem;
-      color: var(--color-text-bright);
-      margin-bottom: 10px;
-      font-weight: 400;
-    }
-
-    .discount-popup-text {
-      font-size: 0.875rem;
-      line-height: 1.5;
-      color: var(--color-text-muted);
-      margin-bottom: 24px;
-    }
-
-    .discount-form {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .discount-input {
-      width: 100%;
-      padding: 12px 16px;
-      background: rgba(2, 5, 11, 0.5);
-      border: 1px solid rgba(229, 192, 123, 0.15);
-      border-radius: 8px;
-      color: var(--color-text-bright);
-      font-family: var(--font-sans);
-      font-size: 0.9rem;
-      transition: var(--transition-smooth);
-    }
-
-    .discount-input:focus {
-      outline: none;
-      border-color: var(--color-gold);
-      box-shadow: 0 0 0 2px rgba(229, 192, 123, 0.1);
-    }
-
-    .discount-submit-btn {
-      background: var(--color-gold);
-      color: #02050b;
-      border: none;
-      padding: 12px 16px;
-      border-radius: 8px;
-      font-family: var(--font-sans);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: var(--transition-smooth);
-    }
-
-    .discount-submit-btn:hover {
-      background: var(--color-gold-light);
-      transform: translateY(-1px);
-    }
-
-    .discount-success-msg {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-      animation: discountFadeIn 0.4s ease forwards;
-    }
-
-    .success-icon {
-      width: 48px;
-      height: 48px;
-      stroke: var(--color-gold);
-    }
-
-    .discount-success-msg p {
-      font-size: 0.95rem;
-      color: var(--color-text-main);
-      line-height: 1.5;
-    }
-
-    .discount-popup-logo {
-      height: 64px;
-      width: 64px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid rgba(229, 192, 123, 0.4);
-      margin-bottom: 20px;
-    }
-
-    @keyframes discountFadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Full-Bleed Atmospheric Background Image for About Page */
-    .about-page-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -2;
-      background-image: url('about-assets/about-tear-warm-drift.jpg');
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      opacity: 0.42;
-      pointer-events: none;
-    }
-    .about-page-bg::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(2, 5, 11, 0.72) 0%, rgba(5, 11, 22, 0.84) 45%, rgba(2, 5, 11, 0.92) 100%);
-    }
-    .stars-container {
-      background: transparent !important;
-      opacity: 0.55;
-    }
-    .about-hero-glass {
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 2.5rem 2.5rem;
-      border-radius: 26px;
-      background: rgba(5, 11, 22, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(229, 192, 123, 0.28);
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.55);
-      text-align: center;
-    }
-    .about-hero-glass h2 {
-      font-family: var(--font-serif);
-      font-size: clamp(1.6rem, 3vw, 2.3rem);
-      color: var(--color-gold-light);
-      font-weight: 400;
-      margin-bottom: 1.15rem;
-    }
-    .about-hero-glass p {
-      color: var(--color-text-main);
-      font-size: 1.02rem;
-      line-height: 1.75;
-      margin-bottom: 1rem;
-    }
-    .about-hero-glass p:last-child { margin-bottom: 0; }
-    @media (max-width: 640px) {
-      .about-hero-glass { padding: 1.65rem 1.25rem; }
-    }
-
-    /* Brand Story Editorial Enhancements (PDF Pages 10-12) */
-    .pillars-4grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 1.1rem;
-    }
-    .pillar-card {
-      background: var(--color-bg-card);
-      border: 1px solid rgba(229, 192, 123, 0.22);
-      border-radius: 16px;
-      padding: 1.35rem 1.2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      transition: var(--transition-smooth);
-    }
-    .pillar-card:hover {
-      border-color: rgba(229, 192, 123, 0.5);
-      transform: translateY(-4px);
-    }
-    .pillar-card h3 {
-      font-family: var(--font-serif);
-      font-size: 1.35rem;
-      font-weight: 500;
-      color: var(--color-gold-light);
-    }
-    .pillar-card p {
-      font-size: 0.85rem;
-      color: var(--color-text-main);
-      line-height: 1.6;
-    }
-    .brand-signature-box {
-      margin-top: 2rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid rgba(229, 192, 123, 0.25);
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-    .brand-signature-box .sig-name {
-      font-size: 0.9rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--color-gold);
-      font-weight: 700;
-    }
-    .brand-signature-box .sig-line {
-      font-family: var(--font-serif);
-      font-style: italic;
-      font-size: 1.45rem;
-      color: var(--color-text-bright);
-    }
-    .brand-signature-box .sig-motto {
-      font-size: 0.95rem;
-      color: var(--color-gold-light);
-      font-weight: 600;
-    }
-    .about-title-block h1,
-    .story-card-text h2,
-    .details-section h2,
-    .cta-inner-text h2 {
-      white-space: nowrap;
-    }
-    .about-title-block h1 {
-      font-size: clamp(1.6rem, 4.2vw, 3.6rem);
-    }
-    .story-card-text h2,
-    .details-section h2 {
-      font-size: clamp(1.15rem, 2.35vw, 2.35rem) !important;
-    }
-    .cta-inner-text h2 {
-      font-size: clamp(1.4rem, 3.2vw, 2.8rem);
-    }
-    @media (max-width: 1024px) {
-      .pillars-4grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .about-title-block h1,
-      .story-card-text h2,
-      .details-section h2,
-      .cta-inner-text h2 {
-        white-space: nowrap !important;
-      }
-      .about-title-block h1 { font-size: clamp(1.35rem, 5.8vw, 2.2rem) !important; }
-      .story-card-text h2,
-      .details-section h2 { font-size: clamp(0.96rem, 4.1vw, 1.65rem) !important; }
-      .cta-inner-text h2 { font-size: clamp(1.15rem, 4.8vw, 1.85rem) !important; }
-      .moon-large-glow { overflow: hidden; }
-      .moon-large { width: 280px !important; height: 280px !important; }
-      .cta-moon-orbit { width: 320px !important; height: 320px !important; }
-    }
-    @media (max-width: 640px) {
-      .pillars-4grid { grid-template-columns: 1fr; }
-    }
-
-    /* ============================================================
-       BODY RESTORE-STYLE MYSTERY GIFT POPUP (MIDNIGHT & GOLD)
-       ============================================================ */
+    /* Mystery Gift Popup (Midnight & Gold + Falling Stars) */
     .discount-popup-overlay {
       position: fixed;
       inset: 0;
@@ -1461,7 +1004,9 @@
       opacity: 0;
       transition: opacity 0.35s ease;
     }
+
     .discount-popup-overlay.active { opacity: 1; }
+
     .discount-popup-card.mystery-card {
       position: relative;
       width: 100%;
@@ -1477,8 +1022,43 @@
       align-items: center;
       overflow: hidden;
     }
-    .mystery-close {
+
+    .mystery-card > *:not(.mystery-stars-layer) {
+      position: relative;
+      z-index: 2;
+    }
+
+    .mystery-card > .mystery-close {
       position: absolute;
+      z-index: 4;
+    }
+
+    .mystery-stars-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .m-star {
+      position: absolute;
+      top: -24px;
+      color: var(--color-gold-light);
+      opacity: 0;
+      user-select: none;
+      text-shadow: 0 0 8px rgba(229, 192, 123, 0.75);
+      animation: mysteryStarFall linear infinite;
+    }
+
+    @keyframes mysteryStarFall {
+      0% { transform: translateY(0) rotate(0deg) scale(0.7); opacity: 0; }
+      12% { opacity: 0.85; }
+      82% { opacity: 0.65; }
+      100% { transform: translateY(620px) rotate(180deg) scale(1); opacity: 0; }
+    }
+
+    .mystery-close {
       top: 14px;
       right: 14px;
       width: 34px;
@@ -1495,17 +1075,20 @@
       cursor: pointer;
       transition: all 0.25s ease;
     }
+
     .mystery-close:hover {
       background: rgba(229, 192, 123, 0.2);
       border-color: var(--color-gold);
       color: var(--color-gold-light);
     }
+
     .mystery-brand {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       margin-bottom: 0.85rem;
     }
+
     .mystery-brand img {
       width: 26px;
       height: 26px;
@@ -1513,6 +1096,7 @@
       object-fit: cover;
       border: 1px solid rgba(229, 192, 123, 0.55);
     }
+
     .mystery-brand span {
       font-family: var(--font-serif);
       font-size: 1.15rem;
@@ -1520,6 +1104,7 @@
       color: var(--color-text-bright);
       letter-spacing: 0.04em;
     }
+
     .mystery-pill {
       display: inline-block;
       padding: 0.34rem 1.05rem;
@@ -1532,6 +1117,7 @@
       text-transform: uppercase;
       margin-bottom: 0.75rem;
     }
+
     .mystery-heading {
       font-family: var(--font-sans);
       font-size: 1.75rem;
@@ -1540,10 +1126,12 @@
       color: #fff;
       margin-bottom: 0.35rem;
     }
+
     .mystery-heading .gold-line {
       display: block;
       color: var(--color-gold);
     }
+
     .mystery-gift-stage {
       width: 156px;
       height: 156px;
@@ -1553,22 +1141,26 @@
       justify-content: center;
       animation: mysteryFloat 3.6s ease-in-out infinite;
     }
+
     @keyframes mysteryFloat {
       0%, 100% { transform: translateY(0px); }
       50% { transform: translateY(-6px); }
     }
+
     .mystery-prompt {
       font-size: 0.92rem;
       font-weight: 600;
       color: var(--color-text-bright);
       margin-bottom: 0.85rem;
     }
+
     .mystery-form {
       width: 100%;
       display: flex;
       flex-direction: column;
       gap: 0.7rem;
     }
+
     .mystery-input {
       width: 100%;
       padding: 0.92rem 1.2rem;
@@ -1581,11 +1173,13 @@
       outline: none;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
+
     .mystery-input::placeholder { color: var(--color-text-muted); }
     .mystery-input:focus {
       border-color: var(--color-gold);
       box-shadow: 0 0 0 3px rgba(229, 192, 123, 0.16);
     }
+
     .mystery-cta {
       width: 100%;
       padding: 0.96rem 1.4rem;
@@ -1601,13 +1195,30 @@
       align-items: center;
       justify-content: center;
       gap: 0.5rem;
+      white-space: nowrap !important;
       box-shadow: 0 12px 28px rgba(229, 192, 123, 0.28);
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
+
     .mystery-cta:hover {
       transform: translateY(-2px);
       box-shadow: 0 16px 34px rgba(229, 192, 123, 0.4);
     }
+
+    .discount-success-msg {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .success-icon {
+      width: 42px;
+      height: 42px;
+      stroke: var(--color-gold);
+    }
+
     .mystery-rating {
       display: inline-flex;
       align-items: center;
@@ -1617,12 +1228,15 @@
       font-size: 0.8rem;
       color: var(--color-text-main);
     }
+
     .mystery-rating .stars-g { color: #f5b942; letter-spacing: 1px; }
+
     .mystery-fineprint {
       font-size: 0.72rem;
       color: var(--color-text-muted);
       margin-top: 0.35rem;
     }
+
     .mystery-dismiss {
       margin-top: 0.75rem;
       background: transparent;
@@ -1635,77 +1249,17 @@
       cursor: pointer;
       transition: color 0.2s ease;
     }
+
     .mystery-dismiss:hover { color: var(--color-gold-light); }
-    /* Gentle Falling Stars Inside Popup Card Only */
-    .mystery-card > *:not(.mystery-stars-layer) {
-      position: relative;
-      z-index: 2;
-    }
-    .mystery-card > .mystery-close {
-      position: absolute;
-      z-index: 4;
-    }
-    .mystery-stars-layer {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .m-star {
-      position: absolute;
-      top: -24px;
-      color: var(--color-gold-light);
-      opacity: 0;
-      user-select: none;
-      text-shadow: 0 0 8px rgba(229, 192, 123, 0.75);
-      animation: mysteryStarFall linear infinite;
-    }
-    @keyframes mysteryStarFall {
-      0% {
-        transform: translateY(0) rotate(0deg) scale(0.7);
-        opacity: 0;
-      }
-      12% { opacity: 0.85; }
-      82% { opacity: 0.65; }
-      100% {
-        transform: translateY(620px) rotate(180deg) scale(1);
-        opacity: 0;
-      }
-    }
 
-
-
-    /* Enforce Single-Line CTA Buttons Across Desktop & Mobile */
-    .btn, .shop-hero-cta, .dtc-btn-buy, .dtc-btn-cart, .mystery-cta, .calm-signup-form button, .newsletter-btn {
-      white-space: nowrap !important;
-      max-width: 100%;
-    }
-    @media (max-width: 560px) {
-      .btn, .shop-hero-cta, .dtc-btn-buy, .dtc-btn-cart {
-        font-size: clamp(0.72rem, 3.2vw, 0.88rem) !important;
-        padding-left: 1.35rem !important;
-        padding-right: 1.35rem !important;
-        letter-spacing: 0.05em !important;
-      }
-    }
-
-    .discount-popup-overlay {
-      z-index: 100000 !important;
-    }
     @media (max-width: 768px) {
-      .discount-popup-overlay {
-        padding: 14px !important;
-      }
+      .discount-popup-overlay { padding: 14px !important; }
       .discount-popup-card.mystery-card {
         max-height: calc(100dvh - 28px);
         overflow-y: auto;
         padding: 1.5rem 1.35rem 1.35rem !important;
       }
-      .mystery-gift-stage {
-        width: 120px !important;
-        height: 120px !important;
-      }
+      .mystery-gift-stage,
       .mystery-gift-stage svg {
         width: 120px !important;
         height: 120px !important;
@@ -1715,17 +1269,16 @@
   </style>
 </head>
 <body>
-  <!-- Full-Bleed Background Image -->
+  <!-- Full-Bleed Atmospheric Background -->
   <div class="about-page-bg" aria-hidden="true"></div>
 
-  <!-- Starry Background Canvas -->
-  <div class="stars-container">
+  <!-- Starry Background -->
+  <div class="stars-container" aria-hidden="true">
     <div class="stars"></div>
     <div class="stars2"></div>
-    <div class="stars3"></div>
   </div>
 
-  <!-- Header & Navigation (COMMON WITH INDEX) -->
+  <!-- Header & Navigation -->
   <header class="site-header" id="header">
     <div class="container header-container">
       <a href="index.html" class="logo-link">
@@ -1750,170 +1303,175 @@
   </header>
 
   <main>
-    <!-- 1. ABOUT SOOTHE & DRIFT — Luxury in Every Pause (PDF Pages 10-11) -->
-    <section class="about-section">
+    <!-- 1. Minimal Editorial Hero -->
+    <section class="editorial-hero">
       <div class="container">
-        <div class="about-title-block">
-          <div class="tagline">About Soothe &amp; Drift</div>
+        <div class="editorial-hero-inner reveal-fade-up">
+          <span class="eyebrow">About Soothe &amp; Drift</span>
           <h1>Luxury in <span class="highlight">Every Pause.</span></h1>
-        </div>
-
-        <div class="about-hero-glass reveal-fade-up">
-          <h2>One Little Pause at a Time</h2>
-          <p>The world moves fast. Days get busy. Screens keep us connected, schedules keep us occupied, and somewhere between everything we do, we forget to make time for ourselves.</p>
-          <p>At SOOTHE &amp; DRIFT, we believe that taking a moment to pause isn&rsquo;t a luxury. It&rsquo;s something we all deserve.</p>
-          <p>We created SOOTHE &amp; DRIFT around a simple idea: make everyday moments of relaxation feel a little more special.</p>
-          <p>Through thoughtfully designed self-care essentials, comforting warmth and a world of calming original music, we invite you to slow down, unwind and reconnect with yourself &mdash; one little pause at a time.</p>
+          <p class="editorial-lead">
+            The world moves fast, and somewhere between screens and schedules we forget to pause. We created Soothe &amp; Drift around one quiet idea: making everyday moments of warmth and rest feel effortlessly special.
+          </p>
+          <div class="hairline-drop" aria-hidden="true"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. A LITTLE MORE CALM. A LITTLE MORE YOU. (ZIG-ZAG: Image Left | Text Right) -->
-    <section class="details-section" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04);">
+    <!-- Minimal Essence Strip -->
+    <section aria-label="Brand Essentials">
       <div class="container">
-        <div class="details-featured-grid" style="direction: rtl;">
-          <div class="reveal-fade-right" style="direction: ltr;">
-            <div class="tagline">Effortless Comfort</div>
-            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; line-height: 1.2;">A Little More Calm. <span class="highlight">A Little More You.</span></h2>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">We believe wellness doesn&rsquo;t have to be complicated. Sometimes, it begins with something as simple as closing your eyes, letting go of the day&rsquo;s distractions and giving yourself a few moments of stillness.</p>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">Whether it&rsquo;s after a long day, between busy moments, after hours in front of a screen or as part of your bedtime routine, SOOTHE &amp; DRIFT is here to make those moments feel more intentional.</p>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">Our self-heating steam eye masks are designed to bring gentle warmth and effortless comfort into your everyday routine.</p>
-            <p style="color: var(--color-gold-light); font-size: 1.08rem; font-weight: 600;">No complicated setup. No extra effort. Just open, wear and drift.</p>
+        <div class="ritual-strip reveal-fade-up">
+          <div>
+            <div class="ritual-stat-val">104&ndash;113&deg;F</div>
+            <div class="ritual-stat-lbl">Gentle Moist Steam</div>
           </div>
-          <div class="details-featured-visual reveal-fade-left" style="direction: ltr; border-radius: 24px; overflow: hidden; border: 1px solid rgba(229,192,123,0.28);">
-            <img loading="lazy" decoding="async" src="about-assets/about-tired-eyes.jpg" alt="Tired Eyes Deserve Warm Relief — Soothe & Drift" style="width: 100%; height: auto; display: block; object-fit: contain;">
+          <div>
+            <div class="ritual-stat-val">Up to 60 min</div>
+            <div class="ritual-stat-lbl">Air-Activated Warmth</div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. MORE THAN A MOMENT OF WARMTH. (ZIG-ZAG: Text Left | Image Right) -->
-    <section class="details-section">
-      <div class="container">
-        <div class="details-featured-grid">
-          <div class="reveal-fade-left">
-            <div class="tagline">Original Soundscapes</div>
-            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; line-height: 1.2;">More Than a <span class="highlight">Moment of Warmth.</span></h2>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">Relaxation is more than what you feel. It&rsquo;s also what you hear, what surrounds you and how you make space for yourself.</p>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">That&rsquo;s why we&rsquo;ve created something special beyond our products: an original musical experience made exclusively for SOOTHE &amp; DRIFT.</p>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">From calming melodies to peaceful soundscapes, our music is created to complement your moments of rest, relaxation and reflection.</p>
-            <p style="color: var(--color-gold-light); font-size: 1.05rem; font-style: italic; margin-bottom: 1.75rem;">Because sometimes, the perfect pause deserves its own soundtrack.</p>
-            <a href="music.html" class="btn btn-outline">Explore Our Soundscapes &rarr;</a>
-          </div>
-          <div class="details-featured-visual reveal-fade-right" style="border-radius: 24px; overflow: hidden; border: 1px solid rgba(229,192,123,0.28);">
-            <img loading="lazy" decoding="async" src="storyboard/soundtrack-banner.jpg" alt="Original Musical Experience — Soothe & Drift" style="width: 100%; height: auto; display: block; object-fit: contain;">
+          <div>
+            <div class="ritual-stat-val">Unscented</div>
+            <div class="ritual-stat-lbl">Clean &amp; Hygienic</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. THOUGHTFULLY MADE FOR EVERYDAY MOMENTS. (PDF Pages 11-12) -->
-    <section class="details-section" style="background: rgba(255,255,255,0.01); border-top: 1px solid rgba(255,255,255,0.04); border-bottom: 1px solid rgba(255,255,255,0.04);">
+    <!-- 2. Chapter 01 — Zig-Zag (Image Left | Text Right) -->
+    <section class="chapter-section">
       <div class="container">
-        <div style="text-align: center; max-width: 100%; margin: 0 auto 3.5rem;">
-          <div class="tagline">Our Pillars</div>
-          <h2>Thoughtfully Made for <span class="highlight">Everyday Moments.</span></h2>
-          <p style="color: var(--color-text-muted); font-size: 1rem; margin-top: 0.75rem;">At SOOTHE &amp; DRIFT, we are inspired by the little things that make a difference.</p>
-        </div>
-
-        <div class="pillars-4grid">
-          <div class="pillar-card reveal-fade-up">
-            <div class="details-card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+        <div class="chapter-grid reveal-fade-up">
+          <div class="chapter-media">
+            <img loading="lazy" decoding="async" src="about-assets/about-tired-eyes.jpg" alt="Tired Eyes Deserve Warm Relief — Soothe & Drift">
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta">
+              <span class="chapter-num">01</span>
+              <span class="chapter-divider"></span>
+              <span class="eyebrow">Effortless Comfort</span>
             </div>
+            <h2>A Little More <span class="highlight">Calm.</span></h2>
+            <p>Wellness doesn&rsquo;t have to be complicated. Sometimes it begins by simply closing your eyes, letting go of the day&rsquo;s noise, and giving yourself a few minutes of stillness.</p>
+            <p>Our air-activated steam eye masks bring gentle, soothing warmth after long screen hours, mid-flight, or right before sleep.</p>
+            <div class="chapter-note">No setup. No cords. Just open, wear, and drift.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Chapter 02 — Zig-Zag (Text Left | Image Right) -->
+    <section class="chapter-section" style="padding-top: 24px;">
+      <div class="container">
+        <div class="chapter-grid reverse reveal-fade-up">
+          <div class="chapter-media">
+            <img loading="lazy" decoding="async" src="storyboard/soundtrack-banner.jpg" alt="Original Musical Experience — Soothe & Drift">
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta">
+              <span class="chapter-num">02</span>
+              <span class="chapter-divider"></span>
+              <span class="eyebrow">Original Soundscapes</span>
+            </div>
+            <h2>More Than <span class="highlight">Warmth.</span></h2>
+            <p>True relaxation is both what you feel and what you hear. Every Soothe &amp; Drift pouch connects you to calming original soundscapes composed exclusively for your moments of rest.</p>
+            <div class="chapter-note">Because the perfect pause deserves its own soundtrack.</div>
+            <div class="chapter-action">
+              <a href="music.html" class="btn btn-outline">Explore Soundscapes &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Minimal Philosophy Strip -->
+    <section class="pillars-section">
+      <div class="container">
+        <div class="pillars-head reveal-fade-up">
+          <span class="eyebrow">Our Philosophy</span>
+          <h2>Made for <span class="highlight">Everyday Moments.</span></h2>
+        </div>
+
+        <div class="pillars-minimal-grid reveal-fade-up">
+          <div class="pillar-item">
+            <span class="pillar-index">01</span>
             <h3>Simplicity</h3>
-            <p>Easy-to-enjoy self-care that fits naturally into everyday life.</p>
+            <p>Effortless self-care that fits naturally into any hour of your day.</p>
           </div>
-
-          <div class="pillar-card reveal-fade-up" style="animation-delay: 0.1s;">
-            <div class="details-card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            </div>
+          <div class="pillar-item">
+            <span class="pillar-index">02</span>
             <h3>Comfort</h3>
-            <p>Thoughtfully designed experiences centred around warmth and relaxation.</p>
+            <p>Breathable softness paired with gentle, skin-friendly steam warmth.</p>
           </div>
-
-          <div class="pillar-card reveal-fade-up" style="animation-delay: 0.2s;">
-            <div class="details-card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </div>
-            <h3>Mindful Moments</h3>
-            <p>Encouraging you to slow down and make time for yourself.</p>
+          <div class="pillar-item">
+            <span class="pillar-index">03</span>
+            <h3>Mindfulness</h3>
+            <p>A daily invitation to slow down, breathe deeply, and disconnect.</p>
           </div>
-
-          <div class="pillar-card reveal-fade-up" style="animation-delay: 0.3s;">
-            <div class="details-card-icon">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
-            </div>
+          <div class="pillar-item">
+            <span class="pillar-index">04</span>
             <h3>Everyday Luxury</h3>
-            <p>Bringing a little more intention and indulgence into your daily routine.</p>
+            <p>Quiet intention woven into the simplest rituals of rest.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. WHEREVER LIFE MOVES YOU, LET YOURSELF DRIFT. (ZIG-ZAG: Image Left | Text Right) -->
-    <section class="details-section">
+    <!-- 5. Chapter 03 — Zig-Zag (Image Left | Text Right) -->
+    <section class="chapter-section">
       <div class="container">
-        <div class="details-featured-grid" style="direction: rtl;">
-          <div class="reveal-fade-right" style="direction: ltr;">
-            <div class="tagline">Our Invitation</div>
-            <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); margin-bottom: 1.5rem; line-height: 1.2;">Wherever Life Moves You, <span class="highlight">Let Yourself Drift.</span></h2>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">You don&rsquo;t need a special occasion to take a pause. You don&rsquo;t need to wait until the day is over. And you don&rsquo;t need to earn a moment of rest.</p>
-            <p style="color: var(--color-gold-light); font-size: 1.08rem; font-weight: 600; margin-bottom: 1.25rem;">Make it part of your everyday.</p>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75; margin-bottom: 1.25rem;">A quiet morning. A little break after screen time. A peaceful evening. A moment before sleep.</p>
-            <p style="color: var(--color-text-main); font-size: 1.05rem; line-height: 1.75;">Wherever you are and whatever the day brings, let SOOTHE &amp; DRIFT remind you to take a breath, close your eyes and drift into your own moment of calm.</p>
-
-            <div class="brand-signature-box">
-              <span class="sig-name">SOOTHE &amp; DRIFT</span>
-              <span class="sig-line">Luxury in Every Pause.</span>
-              <span class="sig-motto">Better Rest. Brighter People.</span>
+        <div class="chapter-grid reveal-fade-up">
+          <div class="chapter-media">
+            <img loading="lazy" decoding="async" src="about-assets/about-3-panels.jpg" alt="Soothe Tired Eyes, Unwind Anywhere, Drift Into Deep Screen-Free Rest">
+          </div>
+          <div class="chapter-copy">
+            <div class="chapter-meta">
+              <span class="chapter-num">03</span>
+              <span class="chapter-divider"></span>
+              <span class="eyebrow">Our Invitation</span>
+            </div>
+            <h2>Let Yourself <span class="highlight">Drift.</span></h2>
+            <p>You don&rsquo;t need a special occasion to take a pause, and you don&rsquo;t have to wait until the day is over to feel restored.</p>
+            <p>A quiet morning, a break between screens, or a peaceful night before sleep &mdash; wherever life moves you, take a breath and drift into your own moment of calm.</p>
+            <div class="brand-sig">
+              <span class="brand-sig-name">SOOTHE &amp; DRIFT</span>
+              <span class="brand-sig-line">Luxury in Every Pause.</span>
             </div>
           </div>
-          <div class="details-featured-visual reveal-fade-left" style="direction: ltr; border-radius: 24px; overflow: hidden; border: 1px solid rgba(229,192,123,0.28);">
-            <img loading="lazy" decoding="async" src="about-assets/about-3-panels.jpg" alt="Soothe Tired Eyes, Unwind Anywhere, Drift Into Deep Screen-Free Rest" style="width: 100%; height: auto; display: block; object-fit: contain;">
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- Glowing Moon Final CTA -->
-    <section class="final-cta-section">
-      <div class="container final-cta-container">
-        <div class="moon-large-glow reveal-fade-up">
-          <div class="moon-large"></div>
-          <div class="cta-moon-orbit"></div>
-          <div class="cta-inner-text">
-            <h2>Better Rest. <span class="highlight">Brighter People.</span></h2>
-            <p>Experience soothing, air-activated moist steam warmth anywhere, anytime.</p>
-            <a href="index.html#shop" class="btn btn-primary" style="padding: 1.25rem 3.5rem;">Shop Steam Eye Mask</a>
-          </div>
+    <!-- 6. Minimal Closing CTA -->
+    <section class="closing-cta">
+      <div class="container">
+        <div class="closing-cta-inner reveal-fade-up">
+          <span class="eyebrow">Begin Your Ritual</span>
+          <h2>Better Rest. <span class="highlight">Brighter People.</span></h2>
+          <p>Experience gentle, air-activated moist steam warmth anywhere, anytime.</p>
+          <a href="index.html#shop" class="btn btn-gold">Shop Steam Eye Mask &rarr;</a>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Site Footer (COMMON WITH INDEX) -->
+  <!-- Site Footer (Shared 3-Column) -->
   <footer class="site-footer">
     <div class="container footer-container">
-      <!-- Column 1: Brand Info -->
       <div class="footer-brand">
         <img src="logo-sm.jpg?v=2" alt="Soothe & Drift Logo" class="footer-logo" width="64" height="64" loading="lazy" decoding="async">
         <p>Premium sleep products engineered to balance body, mind, and circadian rhythms.</p>
       </div>
 
-      <!-- Column 3: Support -->
       <div class="footer-links">
         <h4>Support</h4>
         <a href="about.html">About Us</a>
-         <a href="faq.html">FAQs</a>
-        <a href="#">Shipping & Returns</a>
-        <a href="#">30-Day Guarantee</a>
-        <a href="#">Help Center</a>
-        <a href="#">Contact Us</a>
+        <a href="faq.html">FAQs</a>
+        <a href="index.html#guarantee">Shipping &amp; Returns</a>
+        <a href="index.html#guarantee">30-Day Guarantee</a>
+        <a href="faq.html">Help Center</a>
+        <a href="mailto:hello@sootheanddrift.com">Contact Us</a>
       </div>
 
-      <!-- Column 4: Newsletter -->
       <div class="footer-newsletter-col">
         <h4>Stay Updated</h4>
         <p>Sign up to receive sleep hygiene tips, product updates, and special offers.</p>
@@ -1924,9 +1482,8 @@
       </div>
     </div>
 
-    <!-- Bottom Bar -->
     <div class="container footer-bottom">
-      <p>&copy; 2026 Soothe & Drift. All rights reserved. | Made with <svg viewBox="0 0 24 24" fill="#ef4444" width="14" height="14" style="display: inline-block; vertical-align: middle; margin: 0 4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> by <a href="http://www.theupliv.com" target="_blank" style="color: var(--color-gold); text-decoration: none;">UPliv</a></p>
+      <p>&copy; 2026 Soothe &amp; Drift. All rights reserved. | Made with <svg viewBox="0 0 24 24" fill="#ef4444" width="14" height="14" style="display: inline-block; vertical-align: middle; margin: 0 4px;"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> by <a href="http://www.theupliv.com" target="_blank" style="color: var(--color-gold); text-decoration: none;">UPliv</a></p>
       <div class="footer-legal">
         <a href="privacy.html">Privacy Policy</a>
         <a href="terms.html">Terms of Service</a>
@@ -1934,100 +1491,7 @@
     </div>
   </footer>
 
-  <!-- Scripts -->
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // 1. Mobile Menu Toggle
-      const mobileToggle = document.getElementById('mobileToggle');
-      const navMenu = document.getElementById('navMenu');
-
-      if (mobileToggle && navMenu) {
-        mobileToggle.addEventListener('click', () => {
-          navMenu.classList.toggle('active');
-          mobileToggle.classList.toggle('active');
-        });
-      }
-
-      // 2. Header Scroll Effect
-      const header = document.getElementById('header');
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 50) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-      });
-
-      // 3. Scroll Animations
-      const revealElements = document.querySelectorAll('.reveal-fade-up, .reveal-fade-left, .reveal-fade-right');
-      const revealCallback = (entries, observer) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('revealed');
-            observer.unobserve(entry.target);
-          }
-        });
-      };
-      const revealObserver = new IntersectionObserver(revealCallback, {
-        root: null,
-        threshold: 0.15,
-        rootMargin: '0px 0px -50px 0px'
-      });
-      revealElements.forEach(element => {
-        revealObserver.observe(element);
-      });
-
-      // Discount Popup Logic
-      const discountPopup = document.getElementById('discountPopup');
-      const closeDiscountPopupBtn = document.getElementById('closeDiscountPopup');
-      const discountForm = document.getElementById('discountForm');
-      const discountSuccessMsg = document.getElementById('discountSuccessMessage');
-
-      if (discountPopup) {
-        setTimeout(() => {
-          discountPopup.style.display = 'flex';
-          setTimeout(() => {
-            discountPopup.classList.add('active');
-          }, 10);
-        }, 5000);
-      }
-
-      const closeDiscountPopup = () => {
-        if (discountPopup) {
-          discountPopup.classList.remove('active');
-          setTimeout(() => {
-            discountPopup.style.display = 'none';
-          }, 500);
-        }
-      };
-
-      if (closeDiscountPopupBtn) {
-        closeDiscountPopupBtn.addEventListener('click', closeDiscountPopup);
-      }
-
-      if (discountPopup) {
-        discountPopup.addEventListener('click', (e) => {
-          if (e.target === discountPopup) {
-            closeDiscountPopup();
-          }
-        });
-      }
-
-      if (discountForm) {
-        discountForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          discountForm.style.display = 'none';
-          if (discountSuccessMsg) {
-            discountSuccessMsg.style.display = 'flex';
-          }
-          localStorage.setItem('discountClaimed', 'true');
-          setTimeout(closeDiscountPopup, 4000);
-        });
-      }
-    });
-  </script>
-
-  <!-- Mystery Gift Discount Popup (Body Restore Style) -->
+  <!-- Mystery Gift Discount Popup -->
   <div id="discountPopup" class="discount-popup-overlay" aria-hidden="true" style="display: none;">
     <div class="discount-popup-card mystery-card">
       <div class="mystery-stars-layer" aria-hidden="true">
@@ -2078,23 +1542,17 @@
             </linearGradient>
           </defs>
           <ellipse cx="100" cy="176" rx="58" ry="10" fill="rgba(229,192,123,0.16)"/>
-          <!-- Sparkles -->
           <path d="M36 62 L39 70 L47 73 L39 76 L36 84 L33 76 L25 73 L33 70 Z" fill="#f6ebd0" opacity="0.85"/>
           <path d="M164 56 L166 62 L172 64 L166 66 L164 72 L162 66 L156 64 L162 62 Z" fill="#e5c07b" opacity="0.9"/>
           <circle cx="168" cy="108" r="5" fill="#e5c07b" opacity="0.35"/>
           <circle cx="32" cy="122" r="4" fill="#f6ebd0" opacity="0.4"/>
-          <!-- Gift Box Base -->
           <rect x="44" y="88" width="112" height="80" rx="12" fill="url(#sdBoxBody)" stroke="#e5c07b" stroke-opacity="0.45" stroke-width="1.5"/>
-          <!-- Vertical Gold Ribbon -->
           <rect x="90" y="88" width="20" height="80" fill="url(#sdGoldRibbon)"/>
-          <!-- Gift Box Lid -->
           <rect x="36" y="64" width="128" height="28" rx="9" fill="url(#sdBoxLid)" stroke="#e5c07b" stroke-opacity="0.55" stroke-width="1.5"/>
           <rect x="90" y="64" width="20" height="28" fill="url(#sdGoldRibbon)"/>
-          <!-- Luxury Bow -->
           <path d="M100 66 C82 32, 46 38, 60 64 C66 72, 86 68, 100 66 Z" fill="url(#sdGoldRibbon)"/>
           <path d="M100 66 C118 32, 154 38, 140 64 C134 72, 114 68, 100 66 Z" fill="url(#sdGoldRibbon)"/>
           <circle cx="100" cy="64" r="9" fill="#f6ebd0" stroke="#b89858" stroke-width="2"/>
-          <!-- Hanging ? Tag -->
           <line x1="108" y1="68" x2="122" y2="96" stroke="#f6ebd0" stroke-width="2"/>
           <g transform="rotate(-10 126 116)">
             <rect x="110" y="92" width="36" height="46" rx="7" fill="#f6ebd0" stroke="#b89858" stroke-width="1.5"/>
@@ -2126,7 +1584,6 @@
       <button type="button" class="mystery-dismiss" onclick="document.getElementById('closeDiscountPopup').click()">No thanks, I&rsquo;ll pay full price</button>
     </div>
   </div>
-  </div>
 
   <!-- Mobile Bottom Navigation Bar -->
   <nav class="mobile-bottom-nav">
@@ -2142,11 +1599,76 @@
       <svg class="bottom-nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>
       <span>About</span>
     </a>
-      <a href="faq.html" class="bottom-nav-item">
+    <a href="faq.html" class="bottom-nav-item">
       <svg class="bottom-nav-icon" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
       <span>FAQs</span>
     </a>
   </nav>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const mobileToggle = document.getElementById('mobileToggle');
+      const navMenu = document.getElementById('navMenu');
+      if (mobileToggle && navMenu) {
+        mobileToggle.addEventListener('click', () => {
+          navMenu.classList.toggle('active');
+          mobileToggle.classList.toggle('active');
+        });
+      }
+
+      const header = document.getElementById('header');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) header.classList.add('scrolled');
+        else header.classList.remove('scrolled');
+      });
+
+      const revealElements = document.querySelectorAll('.reveal-fade-up');
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      revealElements.forEach(el => revealObserver.observe(el));
+
+      const discountPopup = document.getElementById('discountPopup');
+      const closeDiscountPopupBtn = document.getElementById('closeDiscountPopup');
+      const discountForm = document.getElementById('discountForm');
+      const discountSuccessMsg = document.getElementById('discountSuccessMessage');
+
+      if (discountPopup) {
+        setTimeout(() => {
+          discountPopup.style.display = 'flex';
+          setTimeout(() => discountPopup.classList.add('active'), 10);
+        }, 5000);
+      }
+
+      const closeDiscountPopup = () => {
+        if (discountPopup) {
+          discountPopup.classList.remove('active');
+          setTimeout(() => { discountPopup.style.display = 'none'; }, 350);
+        }
+      };
+
+      if (closeDiscountPopupBtn) closeDiscountPopupBtn.addEventListener('click', closeDiscountPopup);
+      if (discountPopup) {
+        discountPopup.addEventListener('click', (e) => {
+          if (e.target === discountPopup) closeDiscountPopup();
+        });
+      }
+      if (discountForm) {
+        discountForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          discountForm.style.display = 'none';
+          if (discountSuccessMsg) discountSuccessMsg.style.display = 'flex';
+          localStorage.setItem('discountClaimed', 'true');
+          setTimeout(closeDiscountPopup, 4000);
+        });
+      }
+    });
+  </script>
   <script defer src="analytics.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
 </body>
