@@ -1784,13 +1784,20 @@
       right: 0;
       background: rgba(5, 11, 22, 0.94);
       backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid rgba(229, 192, 123, 0.25);
       padding: 0.75rem 1.25rem;
       z-index: 900;
       transform: translateY(100%);
-      transition: transform 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s ease, opacity 0.3s ease;
     }
-    .sticky-atc.visible { transform: translateY(0); }
+    .sticky-atc.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
     .sticky-atc-inner {
       max-width: 1180px;
       margin: 0 auto;
@@ -1798,6 +1805,44 @@
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
+    }
+    @media (max-width: 768px) {
+      .sticky-atc {
+        bottom: 94px;
+        left: 5%;
+        right: 5%;
+        max-width: 400px;
+        margin: 0 auto;
+        border-radius: 18px;
+        border: 1px solid rgba(229, 192, 123, 0.34);
+        padding: 0.65rem 0.9rem;
+        z-index: 99998;
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+        transform: translateY(160px);
+      }
+      .sticky-atc-inner {
+        gap: 0.65rem;
+      }
+      .sticky-atc-inner > div:first-child {
+        min-width: 0;
+        flex: 1;
+      }
+      .sticky-atc-inner strong {
+        font-size: 0.8rem !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .sticky-atc-inner #stickyPackText {
+        font-size: 0.72rem !important;
+        display: block;
+        white-space: nowrap;
+      }
+      .sticky-atc .dtc-btn-buy {
+        padding: 0.55rem 1rem !important;
+        font-size: 0.78rem !important;
+        flex-shrink: 0;
+      }
     }
 
     @media (max-width: 968px) {
