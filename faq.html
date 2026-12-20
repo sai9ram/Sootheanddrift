@@ -501,6 +501,86 @@
         letter-spacing: 0.05em !important;
       }
     }
+  
+    /* Festive Christmas Santa Hat on Brand Logos */
+    .logo-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      overflow: visible !important;
+    }
+    .logo-link::after {
+      content: '';
+      position: absolute;
+      top: -13px;
+      right: -11px;
+      width: 34px;
+      height: 28px;
+      background: url('christmas-hat.svg') no-repeat center / contain;
+      transform: rotate(16deg);
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
+    }
+    @media (max-width: 768px) {
+      .logo-link::after {
+        top: -17px;
+        right: -14px;
+        width: 48px;
+        height: 40px;
+      }
+    }
+    .xmas-footer-logo {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      line-height: 0;
+    }
+    .xmas-footer-logo .footer-logo {
+      margin-bottom: 0 !important;
+    }
+    .xmas-footer-logo::after {
+      content: '';
+      position: absolute;
+      top: -16px;
+      right: -14px;
+      width: 44px;
+      height: 36px;
+      background: url('christmas-hat.svg') no-repeat center / contain;
+      transform: rotate(16deg);
+      pointer-events: none;
+      z-index: 5;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+    }
+    .splash-logo-stage::after {
+      content: '';
+      position: absolute;
+      top: -8px;
+      right: -2px;
+      width: 72px;
+      height: 60px;
+      background: url('christmas-hat.svg') no-repeat center / contain;
+      transform: rotate(18deg);
+      pointer-events: none;
+      z-index: 8;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.55));
+    }
+    .mystery-brand {
+      position: relative;
+    }
+    .mystery-brand::before {
+      content: '';
+      position: absolute;
+      top: -9px;
+      left: 11px;
+      width: 22px;
+      height: 18px;
+      background: url('christmas-hat.svg') no-repeat center / contain;
+      transform: rotate(16deg);
+      pointer-events: none;
+      z-index: 5;
+    }
+
   </style>
 </head>
 <body>

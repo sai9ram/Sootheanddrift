@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 96" fill="none">
+  <defs>
+    <linearGradient id="hatRed" x1="18" y1="68" x2="96" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#991b1b"/>
+      <stop offset="48%" stop-color="#dc2626"/>
+      <stop offset="100%" stop-color="#ef4444"/>
+    </linearGradient>
+    <linearGradient id="hatShade" x1="60" y1="20" x2="108" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#b91c1c"/>
+      <stop offset="100%" stop-color="#7f1d1d"/>
+    </linearGradient>
+    <linearGradient id="furWhite" x1="12" y1="62" x2="92" y2="86" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="65%" stop-color="#f6f1e7"/>
+      <stop offset="100%" stop-color="#e5dcc8"/>
+    </linearGradient>
+    <radialGradient id="pomWhite" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#f6f1e7"/>
+      <stop offset="100%" stop-color="#dfd4bc"/>
+    </radialGradient>
+    <filter id="hatShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#02050b" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <g filter="url(#hatShadow)">
+    <!-- Drooping tail of Santa hat -->
+    <path d="M72 18 C92 14, 108 26, 106 46 C100 42, 92 38, 84 40 C86 30, 80 22, 72 18 Z" fill="url(#hatShade)"/>
+    <!-- Main velvet cone -->
+    <path d="M18 68 C22 36, 46 12, 76 16 C88 18, 96 28, 92 40 C84 48, 86 58, 86 68 Z" fill="url(#hatRed)"/>
+    <!-- Subtle silk highlight -->
+    <path d="M30 60 C34 38, 50 22, 70 21 C54 27, 42 41, 38 60 Z" fill="#fca5a5" opacity="0.28"/>
+    <!-- Fluffy white cuff trim -->
+    <path d="M12 66 C12 58, 22 55, 32 57 C42 54, 58 54, 68 57 C78 55, 92 58, 92 68 C92 77, 82 81, 70 79 C58 82, 42 82, 30 79 C19 81, 12 75, 12 66 Z" fill="url(#furWhite)" stroke="#e5c07b" stroke-opacity="0.3" stroke-width="1"/>
+    <!-- Fluffy pom-pom -->
+    <circle cx="104" cy="48" r="11.5" fill="url(#pomWhite)" stroke="#e5c07b" stroke-opacity="0.35" stroke-width="1"/>
+  </g>
+</svg>
